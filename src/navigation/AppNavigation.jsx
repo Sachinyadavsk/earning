@@ -1,0 +1,122 @@
+import { View, Text, StyleSheet, Platform } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
+import HomeScreen from "../screens/HomeScreen";
+import OfferScreen from "../screens/OfferScreen";
+import ProfileScreen from "../screens/ProfileScreen";
+import LeadsScreen from "../screens/LeadsScreen";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import Ionicons from '@react-native-vector-icons/ionicons';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import ReferScreen from '../screens/ReferScreen';
+import TransactionsScreen from '../screens/TransactionsScreen';
+import PaymentsScreen from '../screens/PaymentsScreen';
+import RedeemScreen from '../screens/RedeemScreen';
+import SettingsScreen from '../screens/SettingsScreen';
+import WithdrawScreen from '../screens/WithdrawScreen';
+import LoginScreen from '../screens/LoginScreen';
+import RegisterScreen from '../screens/RegisterScreen';
+
+
+const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+
+const TabNavigation = () => {
+    const insets = useSafeAreaInsets();
+    return (
+        <Tab.Navigator
+            screenOptions={{
+                headerShown: false,
+                tabBarActiveTintColor: "#2563EB",
+                tabBarInactiveTintColor: "#080b0f",
+                tabBarLabelStyle: {
+                    fontSize: 11,
+                    fontWeight: "600",
+                    marginTop: 2,
+                },
+                tabBarStyle: {
+                    height: 58 + insets.bottom,
+                    paddingTop: 7,
+                    paddingBottom: Math.max(insets.bottom, 8),
+                    backgroundColor: '#FFFFFF',
+                    borderTopWidth: StyleSheet.hairlineWidth,
+                    borderTopColor: '#E5E7EB',
+                    elevation: Platform.OS === 'android' ? 8 : 0,
+                },
+                tabBarIconStyle: {
+                    paddingVertical: 2,
+                },
+            }}
+        >
+            <Tab.Screen
+                name="Home"
+                component={HomeScreen}
+                options={{
+                    title: 'Home',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name='home-outline' color={color} size={size} />
+                    ),
+                }}
+            />
+            <Tab.Screen
+                name="Offer"
+                component={OfferScreen}
+                options={{
+                    title: 'Offer',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name='list-circle-outline' color={color} size={size} />
+                    ),
+                }}
+            />
+            <Tab.Screen
+                name="Profile"
+                component={ProfileScreen}
+                options={{
+                    title: 'Profile',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name='person-outline' color={color} size={size} />
+                    ),
+                }}
+            />
+        </Tab.Navigator>
+    );
+};
+
+// Stack Navigation
+const AppStack = () => {
+    return (
+        <Stack.Navigator
+            screenOptions={{
+                headerShown: false,
+                animation: 'slide_from_right',
+            }}
+        >
+            <Stack.Screen
+                name='MainTabs'
+                component={TabNavigation}
+            />
+            <Stack.Screen name='Leads' component={LeadsScreen} />
+            <Stack.Screen name='Refer' component={ReferScreen} />
+            <Stack.Screen name='Transactions' component={TransactionsScreen} />
+            <Stack.Screen name='Payments' component={PaymentsScreen} />
+            <Stack.Screen name='Redeem' component={RedeemScreen} />
+            <Stack.Screen name='Settings' component={SettingsScreen} />
+            <Stack.Screen name='Withdraw' component={WithdrawScreen} />
+            <Stack.Screen name='Login' component={LoginScreen} />
+            <Stack.Screen name='Register' component={RegisterScreen} />
+
+
+        </Stack.Navigator>
+    );
+};
+
+const AppNavigation = () => {
+    return (
+        <NavigationContainer>
+            <AppStack />
+        </NavigationContainer>
+    );
+};
+
+export default AppNavigation;
