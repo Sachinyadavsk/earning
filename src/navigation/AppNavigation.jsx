@@ -17,10 +17,16 @@ import SettingsScreen from '../screens/SettingsScreen';
 import WithdrawScreen from '../screens/WithdrawScreen';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
+import PaymentDetailsScreen from '../screens/PaymentDetailsScreen';
+import PaymentMethodsScreen from '../screens/PaymentMethodsScreen';
+import MyEarningScreen from '../screens/MyEarningScreen';
+import { useAuth } from '../context/AuthContext';
+import Colors from '../theme/Color';
 
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
+
 
 const TabNavigation = () => {
     const insets = useSafeAreaInsets();
@@ -28,7 +34,7 @@ const TabNavigation = () => {
         <Tab.Navigator
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: "#2563EB",
+                tabBarActiveTintColor: Colors.primary,
                 tabBarInactiveTintColor: "#080b0f",
                 tabBarLabelStyle: {
                     fontSize: 11,
@@ -70,6 +76,16 @@ const TabNavigation = () => {
                 }}
             />
             <Tab.Screen
+                name="MyEarning"
+                component={MyEarningScreen}
+                options={{
+                    title: 'Earning',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name='trending-up-outline' color={color} size={size} />
+                    ),
+                }}
+            />
+            <Tab.Screen
                 name="Profile"
                 component={ProfileScreen}
                 options={{
@@ -85,6 +101,10 @@ const TabNavigation = () => {
 
 // Stack Navigation
 const AppStack = () => {
+    const { loading, isAuthenticated } = useAuth();
+
+    if (loading) return null;
+
     return (
         <Stack.Navigator
             screenOptions={{
@@ -92,21 +112,31 @@ const AppStack = () => {
                 animation: 'slide_from_right',
             }}
         >
-            <Stack.Screen
-                name='MainTabs'
-                component={TabNavigation}
-            />
-            <Stack.Screen name='Leads' component={LeadsScreen} />
-            <Stack.Screen name='Refer' component={ReferScreen} />
-            <Stack.Screen name='Transactions' component={TransactionsScreen} />
-            <Stack.Screen name='Payments' component={PaymentsScreen} />
-            <Stack.Screen name='Redeem' component={RedeemScreen} />
-            <Stack.Screen name='Settings' component={SettingsScreen} />
-            <Stack.Screen name='Withdraw' component={WithdrawScreen} />
-            <Stack.Screen name='Login' component={LoginScreen} />
-            <Stack.Screen name='Register' component={RegisterScreen} />
+            {isAuthenticated ? (
+                <>
+                    <Stack.Screen
+                        name="MainTabs"
+                        component={TabNavigation}
+                    />
 
-
+                    <Stack.Screen name="Leads" component={LeadsScreen} />
+                    <Stack.Screen name="Refer" component={ReferScreen} />
+                    <Stack.Screen name="Transactions" component={TransactionsScreen} />
+                    <Stack.Screen name="Payments" component={PaymentsScreen} />
+                    <Stack.Screen name="Redeem" component={RedeemScreen} />
+                    <Stack.Screen name="Settings" component={SettingsScreen} />
+                    <Stack.Screen name="Withdraw" component={WithdrawScreen} />
+                    <Stack.Screen name="PaymentDetails" component={PaymentDetailsScreen} />
+                    <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} />
+                    <Stack.Screen name="MyEarning" component={MyEarningScreen} />
+                    
+                </>
+            ) : (
+                <>
+                    <Stack.Screen name="Login" component={LoginScreen} />
+                    <Stack.Screen name="Register" component={RegisterScreen} />
+                </>
+            )}
         </Stack.Navigator>
     );
 };

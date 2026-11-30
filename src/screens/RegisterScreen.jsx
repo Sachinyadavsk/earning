@@ -1,25 +1,74 @@
+
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+import {
+    Alert,
+    ActivityIndicator,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+
+import { useAuth } from '../context/AuthContext';
+import { validateRegister } from '../utils/validation';
 
 const RegisterScreen = () => {
     const navigation = useNavigation();
+    const { register } = useAuth();
+
     const [name, setName] = useState("");
+    // const [phone, setPhone] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
 
-    const handleRegister = () => {
-        if (!email.trim() || !password.trim()) {
-            Alert.alert("Error", "Please enter email and password");
+
+    const handleRegister = async () => {
+
+        // Prevent multiple requests
+        if (loading) return;
+        // Validation
+        const error = validateRegister({ name, email, password, confirmPassword });
+        if (error) {
+            Alert.alert('Error', error);
             return;
         }
 
-        //Demo Login. Replace with API authentication.
-        navigation.navigate('Login');
-    }
+        try {
+            setLoading(true);
+            // PHP API authentication
+            const formData = new FormData();
+            formData.append('name', name.trim());
+            formData.append('email', email.trim());
+            formData.append('password', password);
+
+
+            const response = await register(formData);
+            if (!response.success) {
+                Alert.alert('Register Failed', response.message);
+                return;
+            }
+
+            navigation.navigate('Login');
+            // No need to navigate manually.
+            // AuthContext updates authentication state.
+            // AppNavigator automatically opens Home.
+
+        } catch (error) {
+            Alert.alert('Error', 'Something went wrong. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <KeyboardAvoidingView
@@ -28,7 +77,7 @@ const RegisterScreen = () => {
         >
             <View style={styles.content}>
                 <View style={styles.logo}>
-                    <Ionicons name="person" size={35} color="#2563eb" />
+                    <Ionicons name="person" size={35} color="#6C63FF" />
                 </View>
 
                 <Text style={styles.title}>Create the New Account</Text>
@@ -45,6 +94,18 @@ const RegisterScreen = () => {
                         onChangeText={setName}
                     />
                 </View>
+                {/* <Text style={styles.label}>Contact Number</Text>
+                <View style={styles.inputContainer}>
+                    <Ionicons name="call-outline" size={20} color="#64748b" />
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Enter your contact number"
+                        keyboardType="numeric"
+                        autoCapitalize="none"
+                        value={phone}
+                        onChangeText={setPhone}
+                    />
+                </View> */}
                 <Text style={styles.label}>Emal Addresss</Text>
                 <View style={styles.inputContainer}>
                     <Ionicons name="mail-outline" size={20} color="#64748b" />
@@ -77,6 +138,28 @@ const RegisterScreen = () => {
                         />
                     </TouchableOpacity>
                 </View>
+                <Text style={styles.label}>Confirm Password</Text>
+                <View style={styles.inputContainer}>
+                    <Ionicons name="lock-closed-outline" size={20} color="#647486" />
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Enter your confirm password"
+                        secureTextEntry={!showPassword}
+                        value={confirmPassword}
+                        onChangeText={setConfirmPassword}
+                    />
+                    <TouchableOpacity
+                        onPress={() => setShowPassword(!showPassword)}
+                    >
+                        <Ionicons
+                            name={showPassword ? "eye-off-outline" : "eye-outline"}
+                            size={20}
+                            color="#64748b"
+                        />
+                    </TouchableOpacity>
+                </View>
+
+
 
 
                 <TouchableOpacity style={styles.loginButton} onPress={handleRegister}>
@@ -116,7 +199,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         alignSelf: 'center',
-        marginBottom: 25,
+        marginBottom: 8,
     },
     title: {
         fontSize: 28,
@@ -128,8 +211,8 @@ const styles = StyleSheet.create({
         fontSize: 15,
         color: "#64748b",
         textAlign: 'center',
-        marginTop: 8,
-        marginBottom: 25,
+        marginTop: 3,
+        marginBottom: 15,
     },
     label: {
         fontSize: 14,
@@ -156,7 +239,7 @@ const styles = StyleSheet.create({
 
     loginButton: {
         height: 55,
-        backgroundColor: "#2565eb",
+        backgroundColor: "#6C63FF",
         borderRadius: 12,
         alignItems: 'center',
         justifyContent: 'center',
@@ -169,13 +252,13 @@ const styles = StyleSheet.create({
     registerRow: {
         flexDirection: 'row',
         justifyContent: "center",
-        marginTop: 25,
+        marginTop: 10,
     },
     registerText: {
         color: "#64748b",
     },
     registerLink: {
-        color: "#2563eb",
+        color: "#6C63FF",
         fontWeight: "bold",
     }
 })
