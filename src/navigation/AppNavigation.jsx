@@ -22,6 +22,7 @@ import PaymentMethodsScreen from '../screens/PaymentMethodsScreen';
 import MyEarningScreen from '../screens/MyEarningScreen';
 import { useAuth } from '../context/AuthContext';
 import Colors from '../theme/Color';
+import QuickScreen from '../screens/QuickScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -76,12 +77,12 @@ const TabNavigation = () => {
                 }}
             />
             <Tab.Screen
-                name="MyEarning"
-                component={MyEarningScreen}
+                name="Quick"
+                component={QuickScreen}
                 options={{
-                    title: 'Earning',
+                    title: 'Quick',
                     tabBarIcon: ({ color, size }) => (
-                        <Ionicons name='trending-up-outline' color={color} size={size} />
+                        <Ionicons name='menu-outline' color={color} size={size} />
                     ),
                 }}
             />
@@ -129,7 +130,8 @@ const AppStack = () => {
                     <Stack.Screen name="PaymentDetails" component={PaymentDetailsScreen} />
                     <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} />
                     <Stack.Screen name="MyEarning" component={MyEarningScreen} />
-                    
+                    <Stack.Screen name="Quick" component={QuickScreen} />
+
                 </>
             ) : (
                 <>

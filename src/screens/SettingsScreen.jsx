@@ -190,7 +190,7 @@ const SettingsScreen = () => {
                 </Card>
 
                 <TouchableOpacity style={s.logout}
-                    onPress={() => setLogoutVisible(true)}>
+                    onPress={handleLogout}>
                     <Ionicons name="log-out-outline" size={21} color="#EF4444" />
                     <Text style={s.logoutText}>Logout</Text>
                 </TouchableOpacity>

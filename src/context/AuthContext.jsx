@@ -131,20 +131,27 @@ export const AuthProvider = ({ children }) => {
 
     // Logout
     const logout = async () => {
+        if (isLoggingOut.current) return;
+
         isLoggingOut.current = true;
+
         const oldToken = token;
 
         try {
+            // Clear local session first
             await storage.clear();
+
             setToken(null);
             setUser(null);
-            if (oldToken) {
+
+            // Call logout API only if it exists
+            if (oldToken && typeof authApi.logout === 'function') {
                 await authApi.logout(oldToken);
             }
+
         } catch (error) {
-            console.log('Logout Error:', error.message);
+            console.log('Logout Error:', error?.message || error);
         } finally {
-            await storage.clear();
             setToken(null);
             setUser(null);
         }
