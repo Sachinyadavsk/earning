@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import BackHeader from '../components/BackHeader';
 import { demoUser, rewards } from '../data/demoData';
+import Colors from '../theme/Color';
 
 const RedeemScreen = () => {
     return (
@@ -31,12 +32,12 @@ export default RedeemScreen
 
 const styles = StyleSheet.create({
     page: { flex: 1, backgroundColor: '#F4F4FA', marginTop: 48 },
-    balance: { backgroundColor: '#6854E8', flexDirection: 'row', alignItems: 'center', padding: 16 },
+    balance: { backgroundColor: Colors.primary, flexDirection: 'row', alignItems: 'center', padding: 16 },
     coin: { color: '#FFD23F', fontSize: 23, marginRight: 10 },
     small: { color: '#DCD5FF', fontSize: 10 },
     amount: { color: '#FFFFFF', fontSize: 18, fontWeight: '900', marginTop: 2 },
     grid: { padding: 13, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-    card: { width: '48.5%', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 12, marginBottom: 12, borderWidth: 1, borderColor: '#E8E5F8', minHeight: 155 },
+    card: { width: '48.5%', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 12, marginBottom: 12, borderWidth: 1, borderColor: '#E8E5F8', minHeight: 155, alignItems: 'center', justifyContent: 'center' },
     rewardIcon: { width: 42, height: 42, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
     emoji: { fontSize: 24, fontWeight: '900', color: '#FFFFFF' },
     name: { color: '#282541', fontSize: 12, fontWeight: '800' },

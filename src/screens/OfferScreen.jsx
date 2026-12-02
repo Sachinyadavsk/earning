@@ -9,7 +9,8 @@ import {
     Image,
     ActivityIndicator,
     RefreshControl,
-    Linking
+    Linking,
+    Modal
 } from 'react-native';
 
 import BackHeader from '../components/BackHeader';
@@ -17,24 +18,86 @@ import { useAuth } from '../context/AuthContext';
 import axios from "axios";
 import { useCallback, useEffect, useState } from 'react';
 import Colors from '../theme/Color';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 // Replace with your actual backend image folder URL
 const IMAGE_BASE_URL = 'https://reapbucks.com/admin/images/offers/';
 const API_URL = "https://reapbucks.com/api/v1/offers.php";
+const APPLY_API_URL = "https://reapbucks.com/api/v1/offers_apply.php";
 const BLUE = Colors.primary;
 
 const OfferScreen = () => {
+    const {
+        token,
+        loading: authLoading,
+        isAuthenticated
+    } = useAuth();
 
     const [offers, setOffers] = useState([]);
     const [loading, setLoading] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState("");
 
-    const {
-        token,
-        loading: authLoading,
-        isAuthenticated
-    } = useAuth();
+    const [selectedOffer, setSelectedOffer] = useState(null);
+    const [modalVisible, setModalVisible] = useState(false);
+    const [applying, setApplying] = useState(false);
+
+    const openOfferModal = (offer) => {
+        setSelectedOffer(offer);
+        setModalVisible(true);
+    };
+
+    const closeOfferModal = () => {
+        setModalVisible(false);
+        setSelectedOffer(null);
+    };
+
+
+    const handleStartOffer = async (offer) => {
+        if (!offer?.id) {
+            Alert.alert("Error", "Invalid offer selected.");
+            return;
+        }
+
+        if (!token || !isAuthenticated) {
+            Alert.alert("Login Required", "Please login to continue.");
+            return;
+        }
+
+        try {
+            setApplying(true);
+            const formData = new URLSearchParams();
+            formData.append("offer_id", String(offer.id));
+            const response = await axios.post(
+                APPLY_API_URL,
+                formData.toString(),
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: "application/json",
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                }
+            );
+
+            console.log("Apply Offer Response:", response.data);
+            if (response.data?.status === true) {
+                closeOfferModal();
+                Alert.alert("Success", response.data.message || "Offer applied successfully.");
+            } else {
+                Alert.alert("Offer", response.data?.message || "Unable to apply for this offer.");
+            }
+
+        } catch (error) {
+            console.log("Apply Offer Error:", error.response?.data || error.message);
+            Alert.alert("Error", error.response?.data?.message || "Something went wrong."
+            );
+        } finally {
+            setApplying(false);
+        }
+    };
+
+
 
     // Fetch Offers API
     const getOffers = useCallback(async () => {
@@ -118,94 +181,171 @@ const OfferScreen = () => {
     };
 
     return (
-
-        <ScrollView
-            contentContainerStyle={styles.content}
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-                <RefreshControl
-                    refreshing={refreshing}
-                    onRefresh={onRefresh}
-                    colors={[BLUE]}
+        <View >
+            <ScrollView contentContainerStyle={styles.content}
+                showsVerticalScrollIndicator={false}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        colors={[BLUE]}
+                    />
+                }
+            >
+                <BackHeader
+                    title="Offers"
+                    subtitle="View your Offers List"
                 />
-            }
-        >
 
-            <BackHeader
-                title="Offers"
-                subtitle="View your Offers List"
-            />
-            <View style={styles.body}>
-                <Text style={styles.section}>Earn points</Text>
+                <View style={styles.body}>
+                    <Text style={styles.section}>Earn points</Text>
 
-                {/* Error */}
-                {!!error && !loading && (
-                    <Card padding={15}>
-                        <Text style={s.error}>{error}</Text>
-                        <TouchableOpacity style={styles.retryButton} onPress={getOffers}>
-                            <Text style={styles.retryText}>Try Again</Text>
+                    {/* Error */}
+                    {!!error && !loading && (
+                        <Card padding={15}>
+                            <Text style={s.error}>{error}</Text>
+                            <TouchableOpacity style={styles.retryButton} onPress={getOffers}>
+                                <Text style={styles.retryText}>Try Again</Text>
+                            </TouchableOpacity>
+                        </Card>
+                    )}
+
+                    {/* Loading */}
+                    {loading && !refreshing ? (
+                        <View style={styles.loader}>
+                            <ActivityIndicator size="large" color="#6C4CF1" />
+                            <Text style={styles.loadingText}>Loading offers...</Text>
+                        </View>
+
+                    ) : offers.length === 0 ? (
+                        /* Empty Offers */
+                        <View style={styles.emptyContainer}>
+                            <Text style={styles.emptyIcon}>🎁</Text>
+                            <Text style={styles.emptyTitle}>No Offers Available</Text>
+                            <Text style={styles.emptyText}>Please check again later.</Text>
+                        </View>
+
+                    ) : (
+                        /* Offers List */
+                        offers.map((offer) => (
+                            <View key={offer.id.toString()} style={styles.offer}>
+                                {/* Offer Icon */}
+                                <View style={styles.offerIcon}>
+                                    {offer.icon_url ? (
+                                        <Image
+                                            source={{
+                                                uri: `${IMAGE_BASE_URL}${offer.icon_url}`
+                                            }}
+                                            style={styles.iconImage}
+                                            resizeMode="contain"
+                                        />
+
+                                    ) : (
+                                        <Text style={{ fontSize: 22 }}>🎁</Text>
+                                    )}
+
+                                </View>
+
+                                {/* Offer Details */}
+                                <View style={styles.offerContent}>
+                                    <Text style={styles.category}>{offer.category}</Text>
+                                    <Text style={styles.offerName} numberOfLines={2}>{offer.name}</Text>
+                                    <Text style={styles.offerDesc} numberOfLines={3}>{offer.description}</Text>
+                                    <Text style={styles.pointStatus}>Status: {offer.point_status}</Text>
+                                </View>
+
+                                {/* Points Button */}
+                                <TouchableOpacity
+                                    style={styles.earn}
+                                    onPress={() => openOfferModal(offer)}
+                                >
+                                    <Text style={styles.earnText}>{offer.points} pts</Text>
+                                </TouchableOpacity>
+                            </View>
+                        ))
+                    )}
+                </View>
+
+            </ScrollView>
+            <Modal
+                visible={modalVisible}
+                transparent={true}
+                animationType="slide"
+                onRequestClose={closeOfferModal}
+            >
+                <View style={styles.modalOverlay}>
+                    <View style={styles.modalContainer}>
+
+                        {/* Close Icon */}
+                        <TouchableOpacity style={styles.closeButton} onPress={closeOfferModal}>
+                            <Ionicons name="close" size={24} color="#555" />
                         </TouchableOpacity>
-                    </Card>
-                )}
 
-                {/* Loading */}
-                {loading && !refreshing ? (
-                    <View style={styles.loader}>
-                        <ActivityIndicator size="large" color="#6C4CF1" />
-                        <Text style={styles.loadingText}>Loading offers...</Text>
-                    </View>
+                        {/* Offer Icon */}
+                        <View style={styles.modalIconContainer}>
+                            {selectedOffer?.icon_url ? (
+                                <Image
+                                    source={{
+                                        uri: `${IMAGE_BASE_URL}${selectedOffer.icon_url}`
+                                    }}
+                                    style={styles.modalIcon}
+                                    resizeMode="contain"
+                                />
+                            ) : (
+                                <Text style={{ fontSize: 45 }}>🎁</Text>
+                            )}
+                        </View>
 
-                ) : offers.length === 0 ? (
-                    /* Empty Offers */
-                    <View style={styles.emptyContainer}>
-                        <Text style={styles.emptyIcon}>🎁</Text>
-                        <Text style={styles.emptyTitle}>No Offers Available</Text>
-                        <Text style={styles.emptyText}>Please check again later.</Text>
-                    </View>
+                        {/* Offer Name */}
+                        <Text style={styles.modalTitle}>{selectedOffer?.name}</Text>
+                        {/* Points */}
+                        <View style={styles.pointsBadge}>
+                            <Ionicons name="star" size={18} color="#FFB900" />
+                            <Text style={styles.pointsText}>{selectedOffer?.points} Points</Text>
+                        </View>
 
-                ) : (
-                    /* Offers List */
-                    offers.map((offer) => (
-                        <View key={offer.id.toString()} style={styles.offer}>
-                            {/* Offer Icon */}
-                            <View style={styles.offerIcon}>
-                                {offer.icon_url ? (
-                                    <Image
-                                        source={{
-                                            uri: `${IMAGE_BASE_URL}${offer.icon_url}`
-                                        }}
-                                        style={styles.iconImage}
-                                        resizeMode="contain"
-                                    />
+                        {/* Description */}
+                        <Text style={styles.descriptionTitle}>Offer Description</Text>
+                        <Text style={styles.modalDescription}>{selectedOffer?.description}</Text>
+                        {/* Offer ID (optional) */}
+                        <Text style={styles.offerId}>Offer ID: {selectedOffer?.id}</Text>
 
-                                ) : (
-                                    <Text style={{ fontSize: 22 }}>🎁</Text>
-                                )}
+                        {/* Buttons */}
+                        <View style={styles.modalButtonRow}>
+                            <TouchableOpacity style={styles.cancelButton} onPress={closeOfferModal}>
+                                <Text style={styles.cancelButtonText}>Cancel</Text>
+                            </TouchableOpacity>
 
-                            </View>
-
-                            {/* Offer Details */}
-                            <View style={styles.offerContent}>
-                                <Text style={styles.category}>{offer.category}</Text>
-                                <Text style={styles.offerName} numberOfLines={2}>{offer.name}</Text>
-                                <Text style={styles.offerDesc} numberOfLines={3}>{offer.description}</Text>
-                                <Text style={styles.pointStatus}>Status: {offer.point_status}</Text>
-                            </View>
-
-                            {/* Points Button */}
                             <TouchableOpacity
-                                style={styles.earn}
-                                activeOpacity={0.8}
-                                onPress={() => handleOfferPress(offer.preview_link)}
+                                style={[
+                                    styles.startButton,
+                                    applying && { opacity: 0.6 }
+                                ]}
+                                onPress={() => handleStartOffer(selectedOffer)}
+                                disabled={applying}
                             >
-                                <Text style={styles.earnText}>+{offer.points}</Text>
-                                <Text style={styles.pointLabel}>Points</Text>
+                                {applying ? (
+                                    <ActivityIndicator color="#FFFFFF" />
+                                ) : (
+                                    <>
+                                        <Text style={styles.startButtonText}>
+                                            Start Now
+                                        </Text>
+                                        <Ionicons
+                                            name="arrow-forward"
+                                            size={17}
+                                            color="#FFFFFF"
+                                        />
+                                    </>
+                                )}
                             </TouchableOpacity>
                         </View>
-                    ))
-                )}
-            </View>
-        </ScrollView>
+                    </View>
+                </View>
+            </Modal>
+
+        </View>
+
     );
 };
 
@@ -346,5 +486,126 @@ const styles = StyleSheet.create({
         color: "#FFF",
         fontWeight: "700"
     },
+    // Offer Modal
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.55)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
 
+    modalContainer: {
+        width: '100%',
+        backgroundColor: '#FFFFFF',
+        borderRadius: 22,
+        padding: 22,
+        alignItems: 'center',
+    },
+
+    closeButton: {
+        alignSelf: 'flex-end',
+        padding: 5,
+    },
+
+    modalIconContainer: {
+        width: 90,
+        height: 90,
+        borderRadius: 22,
+        backgroundColor: '#F3F0FF',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 5,
+        marginBottom: 15,
+    },
+
+    modalIcon: {
+        width: 65,
+        height: 65,
+    },
+
+    modalTitle: {
+        fontSize: 20,
+        fontWeight: '800',
+        color: '#24213D',
+        textAlign: 'center',
+    },
+
+    pointsBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#FFF8E5',
+        paddingHorizontal: 16,
+        paddingVertical: 9,
+        borderRadius: 20,
+        marginTop: 12,
+    },
+
+    pointsText: {
+        color: '#D99A00',
+        fontSize: 14,
+        fontWeight: '800',
+        marginLeft: 7,
+    },
+
+    descriptionTitle: {
+        alignSelf: 'flex-start',
+        color: '#24213D',
+        fontSize: 14,
+        fontWeight: '800',
+        marginTop: 22,
+    },
+
+    modalDescription: {
+        alignSelf: 'flex-start',
+        color: '#77758A',
+        fontSize: 13,
+        lineHeight: 21,
+        marginTop: 8,
+    },
+
+    offerId: {
+        alignSelf: 'flex-start',
+        color: '#AAA',
+        fontSize: 11,
+        marginTop: 15,
+    },
+
+    modalButtonRow: {
+        flexDirection: 'row',
+        width: '100%',
+        marginTop: 25,
+        gap: 10,
+    },
+
+    cancelButton: {
+        flex: 1,
+        paddingVertical: 14,
+        borderRadius: 12,
+        backgroundColor: '#F1F1F5',
+        alignItems: 'center',
+    },
+
+    cancelButtonText: {
+        color: '#555',
+        fontSize: 13,
+        fontWeight: '700',
+    },
+
+    startButton: {
+        flex: 1.5,
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 8,
+        paddingVertical: 14,
+        borderRadius: 12,
+        backgroundColor: BLUE,
+    },
+
+    startButtonText: {
+        color: '#FFF',
+        fontSize: 13,
+        fontWeight: '800',
+    },
 });

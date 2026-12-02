@@ -1,37 +1,38 @@
-import { ActivityIndicator, Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import PageHeader from '../components/PageHeader';
-import { demoUser } from '../data/demoData';
-import { useNavigation } from '@react-navigation/native';
-import Colors from '../theme/Color';
-import BackHeader from '../components/BackHeader';
-import { useCallback, useEffect } from 'react';
-import { useState } from 'react';
-
-const supportItems = [
-    ['♫', 'Contact Support', 'Get help from our team'],
-    ['⚑', 'Report an Issue', 'Tell us what went wrong'],
-];
-
-const ItemsLink = [
-    ['ⓘ', 'Redeem', 'Redeem Screen', 'Redeem'],
-    ['♫', 'Refer', 'Refer Screen', 'Refer'],
-    ['⚑', 'Transactions', 'Transactions Screen', 'Transactions'],
-];
-
-
-import { userApi } from '../api/userApi';
+import { useCallback, useEffect, useState } from "react";
+import {
+    ActivityIndicator,
+    Alert,
+    RefreshControl,
+    ScrollView,
+    StyleSheet, Switch,
+    Text,
+    TouchableOpacity,
+    View
+} from "react-native";
+import BackHeader from "../components/BackHeader";
+import Card from "../components/ui/Card";
+import Modal from "../components/ui/Modal";
+import { useNavigation } from "@react-navigation/native";
+import Ionicons from "@react-native-vector-icons/ionicons";
+import { userApi } from "../api/userApi";
 import { useAuth } from '../context/AuthContext';
 
 const ProfileScreen = () => {
+    const { logout } = useAuth();
     const navigation = useNavigation();
-    const navigateTo = (route) => {
-        navigation.navigate(route);
-    };
-    const openItem = (title) => Alert.alert(title, 'Demo screen — connect your own page or URL here.');
+    const [notifications, setNotifications] = useState(true);
 
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(true);
     const [profile, setProfile] = useState(null);
+
+    const menu = [
+        { icon: "settings-outline", title: "Settings", subtitle: "Manage your account preferences", route: "Settings" },
+        { icon: "share-outline", title: "Refer", subtitle: "Refer friends and earn rewards", route: "Refer" },
+        { icon: "list-outline", title: "Transactions", subtitle: "View your transaction history", route: "Transactions" },
+        { icon: "help-circle-outline", title: "Contact Support", subtitle: "Get help with your account", route: "/" },
+        { icon: "document-text-outline", title: "Report an Issue", subtitle: "Report a problem or bug", route: "/" },
+    ];
 
     //Get Profile API
     const getProfile = useCallback(async (refresh = false) => {
@@ -43,17 +44,12 @@ const ProfileScreen = () => {
             }
 
             const response = await userApi.getProfile();
-            if (response.status !== true || !response.user) {
-                throw new Error(
-                    response.message || 'Unable to fetch profile'
-                );
+            if (response.status === true && response.user) {
+                setProfile(response.user);
             }
 
-            const data = response.user;
-            setProfile(data);
-
         } catch (error) {
-            Alert.alert('Error', error.message?.data?.message || error.message || 'Something went wrong');
+            Alert.alert('Error', 'Unable to fetch profile');
         } finally {
             setLoading(false);
             setRefreshing(false);
@@ -64,15 +60,48 @@ const ProfileScreen = () => {
         getProfile();
     }, [getProfile]);
 
+    // Logout
+    const handleLogout = () => {
+
+        Alert.alert(
+            'Logout',
+            'Are you sure you want to logout?',
+            [
+                {
+                    text: 'Cancel',
+                    style: 'cancel',
+                },
+                {
+                    text: 'Logout',
+                    style: 'destructive',
+                    onPress: async () => {
+                        try {
+                            await logout();
+                        } catch (error) {
+                            console.log('Logout error:', error);
+
+                            Alert.alert(
+                                'Error',
+                                'Local logout completed, but server logout failed.'
+                            );
+
+                        }
+
+                    },
+                },
+            ]
+        );
+    };
+
     // Loading condition
     if (loading) {
         return (
-            <View style={styles.loader}>
+            <View style={s.loader}>
                 <ActivityIndicator
                     size="large"
                     color="#6C63FF"
                 />
-                <Text style={styles.loadingText}>
+                <Text style={s.loadingText}>
                     Loading profile...
                 </Text>
             </View>
@@ -80,25 +109,13 @@ const ProfileScreen = () => {
     }
 
     return (
-        <View style={styles.page}>
+        <View style={s.container}>
             <BackHeader
                 title="Profile"
-                subtitle="Manage your account"
+                subtitle="Manage your profile information"
             />
-            <View style={styles.profile}>
-                <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>
-                        {profile?.name?.trim()?.charAt(0)?.toUpperCase() || 'U'}
-                    </Text>
-                    <View style={styles.online} /></View>
-                <View>
-                    <Text style={styles.name}>{profile?.name || 'User'}</Text>
-                    <Text style={styles.handle}>{profile?.email || 'User@gmail.com'}</Text>
-                    <Text style={styles.mask}>{profile?.phone || '000000000'}</Text>
-                </View>
-            </View>
-
-            <ScrollView showsVerticalScrollIndicator={false}
+            <ScrollView contentContainerStyle={s.content}
+                showsVerticalScrollIndicator={false}
                 refreshControl={
                     <RefreshControl
                         refreshing={refreshing}
@@ -107,52 +124,119 @@ const ProfileScreen = () => {
                     />
                 }
             >
-                <Text style={styles.section}>Quick Links</Text>
-                <View style={styles.group}>
-                    {ItemsLink.map(([icon, title, desc, route]) => (
-                        <TouchableOpacity
-                            key={title}
-                            style={styles.item}
-                            onPress={() => navigation.navigate(route)}
+                <Card padding={18}>
+                    <View style={s.profile}>
+                        <View style={s.avatar}>
+                            <Text style={s.avatarText}>
+                                {profile?.name
+                                    ?.trim()
+                                    ?.split(/\s+/)
+                                    .map(name => name.charAt(0).toUpperCase())
+                                    .slice(0, 2)
+                                    .join('') || 'U'}
+                            </Text>
+                        </View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={s.name}> {profile?.name || 'User'}</Text>
+                            <Text style={s.email}>{profile?.email || 'User@gmail.com'}</Text>
+                            <Text style={s.verified}>✓ Verified Account</Text>
+                        </View>
+                    </View>
+                </Card>
+
+                <Text style={s.section}>Quick Links</Text>
+
+                <Card padding={15}>
+                    {menu.slice(0, 3).map((item, index) => (
+                        <TouchableOpacity key={index} style={s.menu}
                             activeOpacity={0.7}
-                        >
-                            <View style={styles.itemIcon}>
-                                <Text style={{ color: '#7159E8' }}>{icon}</Text>
-                            </View>
-
-                            <View style={{ flex: 1 }}>
-                                <Text style={styles.itemTitle}>{title}</Text>
-                                <Text style={styles.itemDesc}>{desc}</Text>
-                            </View>
-
-                            <Text style={styles.arrow}>›</Text>
-                        </TouchableOpacity>
-                    ))}
-                </View>
-                <Text style={styles.section}>Support</Text>
-                <View style={styles.group}>
-                    {supportItems.map(([icon, title, desc]) => (
-                        <TouchableOpacity key={title} style={styles.item} onPress={() => openItem(title)}>
-                            <View style={styles.itemIcon}>
-                                <Text style={{ color: '#7159E8' }}>{icon}</Text>
+                            onPress={() => navigation.navigate(item.route)}>
+                            <View style={s.menuIcon}>
+                                <Ionicons name={item.icon} size={21} color="#6C63FF" />
                             </View>
                             <View style={{ flex: 1 }}>
-                                <Text style={styles.itemTitle}>{title}</Text>
-                                <Text style={styles.itemDesc}>{desc}</Text>
+                                <Text style={s.menuTitle}>{item.title}</Text>
+                                <Text style={s.menuSubtitle}>{item.subtitle}</Text>
                             </View>
-                            <Text style={styles.arrow}>›</Text>
+                            <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
                         </TouchableOpacity>
                     ))}
-                </View>
+                </Card>
+
+                <Text style={s.section}>Preferences</Text>
+
+                <Card padding={15}>
+                    <View style={s.menu}>
+                        <View style={s.menuIcon}>
+                            <Ionicons name="notifications-outline" size={21} color="#6C63FF" />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={s.menuTitle}>Push Notifications</Text>
+                            <Text style={s.menuSubtitle}>Receive important updates</Text>
+                        </View>
+                        <Switch
+                            value={notifications}
+                            onValueChange={setNotifications}
+                            trackColor={{ false: "#CBD5E1", true: "#93C5FD" }}
+                            thumbColor={notifications ? "#6C63FF" : "#FFFFFF"}
+                        />
+                    </View>
+                </Card>
+
+                <Text style={s.section}>Support</Text>
+
+                <Card padding={15}>
+                    {menu.slice(3).map((item, index) => (
+                        <TouchableOpacity key={index} style={s.menu}
+                            onPress={() => Alert.alert(item.title, "Connect your support or legal page here.")}>
+                            <View style={s.menuIcon}>
+                                <Ionicons name={item.icon} size={21} color="#6C63FF" />
+                            </View>
+                            <View style={{ flex: 1 }}>
+                                <Text style={s.menuTitle}>{item.title}</Text>
+                                <Text style={s.menuSubtitle}>{item.subtitle}</Text>
+                            </View>
+                            <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
+                        </TouchableOpacity>
+                    ))}
+                </Card>
+
+                <TouchableOpacity style={s.logout}
+                    onPress={handleLogout}>
+                    <Ionicons name="log-out-outline" size={21} color="#EF4444" />
+                    <Text style={s.logoutText}>Logout</Text>
+                </TouchableOpacity>
+
+                <Text style={s.version}>Version 1.0.0</Text>
             </ScrollView>
         </View>
-
     )
 }
 
 export default ProfileScreen
 
-const styles = StyleSheet.create({
+const s = StyleSheet.create({
+    container: { flex: 1, backgroundColor: "#F5F7FB", marginTop: 45 },
+    content: { padding: 18, paddingTop: 10, paddingBottom: 110 },
+    profile: { flexDirection: "row", alignItems: "center", gap: 13 },
+    avatar: { width: 57, height: 57, borderRadius: 18, backgroundColor: "#DBEAFE", justifyContent: "center", alignItems: "center" },
+    avatarText: { color: "#6C63FF", fontSize: 21, fontWeight: "900" },
+    name: { color: "#172033", fontSize: 16, fontWeight: "800" },
+    email: { color: "#8490A3", fontSize: 11, marginTop: 4 },
+    verified: { color: "#16A34A", fontSize: 11, fontWeight: "700", marginTop: 5 },
+    section: { fontSize: 16, color: "#172033", fontWeight: "800", marginTop: 15, marginBottom: 10 },
+    menu: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: "#EDF0F5" },
+    menuIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: "#EFF6FF", alignItems: "center", justifyContent: "center" },
+    menuTitle: { color: "#172033", fontSize: 13, fontWeight: "700" },
+    menuSubtitle: { color: "#8490A3", fontSize: 10, marginTop: 4 },
+    logout: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10, backgroundColor: "#FEE2E2", borderRadius: 14, padding: 16, marginTop: 18 },
+    logoutText: { color: "#EF4444", fontWeight: "800", fontSize: 14 },
+    version: { textAlign: "center", color: "#94A3B8", fontSize: 11, marginTop: 18 },
+   
+   
+    
+    
+   
     loader: {
         flex: 1,
         justifyContent: 'center',
@@ -164,67 +248,4 @@ const styles = StyleSheet.create({
         marginTop: 12,
         color: '#64748b',
     },
-    page: { flex: 1, backgroundColor: '#F4F4FA', marginTop: 45 },
-    profile: {
-        margin: 14,
-        backgroundColor: Colors.themeColor,
-        borderRadius: 15,
-        padding: 16,
-        flexDirection: 'row',
-        alignItems: 'center'
-    },
-    avatar: {
-        width: 45,
-        height: 45,
-        borderRadius: 13,
-        backgroundColor: Colors.themeColor,
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginRight: 12,
-        borderColor: '#FFFFFF',
-    },
-    avatarText: { color: '#FFFFFF', fontSize: 21, fontWeight: '900' },
-    online: {
-        position: 'absolute',
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: '#20D4A5',
-        right: -2,
-        bottom: -1,
-        borderWidth: 1,
-        borderColor: '#FFFFFF'
-    },
-    name: { color: '#FFFFFF', fontSize: 14, fontWeight: '900' },
-    handle: { color: '#E2DAFF', fontSize: 10, marginTop: 3 },
-    mask: { color: '#D3C8FF', fontSize: 9, marginTop: 4 },
-
-    section: {
-        color: '#77748D',
-        fontSize: 11,
-        fontWeight: '800',
-        marginHorizontal: 17,
-        marginTop: 20,
-        marginBottom: 9
-    },
-    group: { marginHorizontal: 14, backgroundColor: '#FFFFFF', borderRadius: 13, paddingHorizontal: 12 },
-    item: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingVertical: 12,
-        borderBottomWidth: 1,
-        borderBottomColor: '#F1F0F6'
-    },
-    itemIcon: {
-        width: 30,
-        height: 30,
-        borderRadius: 9,
-        backgroundColor: '#F0EDFF',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginRight: 10
-    },
-    itemTitle: { color: '#302D49', fontSize: 11, fontWeight: '800' },
-    itemDesc: { color: '#9A97AA', fontSize: 9, marginTop: 3 },
-    arrow: { color: '#B2AFC0', fontSize: 22, marginLeft: 8 },
 });

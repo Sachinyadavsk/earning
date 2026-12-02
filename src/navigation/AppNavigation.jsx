@@ -23,6 +23,7 @@ import MyEarningScreen from '../screens/MyEarningScreen';
 import { useAuth } from '../context/AuthContext';
 import Colors from '../theme/Color';
 import QuickScreen from '../screens/QuickScreen';
+import ChangePasswordScreen from '../screens/ChangePasswordScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -131,6 +132,8 @@ const AppStack = () => {
                     <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} />
                     <Stack.Screen name="MyEarning" component={MyEarningScreen} />
                     <Stack.Screen name="Quick" component={QuickScreen} />
+                    <Stack.Screen name="Profile" component={ProfileScreen} />
+                    <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
 
                 </>
             ) : (

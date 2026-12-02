@@ -1,63 +1,72 @@
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import BackHeader from '../components/BackHeader';
 import { useNavigation } from '@react-navigation/native';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 const actions = [
     {
         icon: "gift-outline",
-        label: "Leads",
+        name: "Leads",
         color: "#FCE5F1",
         route: "Leads",
         iconColor: "#DB2777",
+        subtitle: "Manage your leads",
     },
     {
         icon: "people-outline",
-        label: "Refer & Earn",
+        name: "Refer & Earn",
         color: "#FFF2D9",
         route: "Refer",
         iconColor: "#D97706",
+        subtitle: "Refer friends and earn rewards",
     },
     {
         icon: "receipt-outline",
-        label: "Transactions",
+        name: "Transactions",
         color: "#EAE6FF",
         route: "Transactions",
         iconColor: "#7C3AED",
+        subtitle: "View your transaction history",
     },
     {
         icon: "wallet-outline",
-        label: "Payments",
+        name: "Payments",
         color: "#DDF4FF",
         route: "Payments",
         iconColor: "#0284C7",
+        subtitle: "Manage your payments",
     },
     {
         icon: "cash-outline",
-        label: "Redeem",
+        name: "Redeem",
         color: "#DCFCE7",
         route: "Redeem",
         iconColor: "#16A34A",
+        subtitle: "Redeem your rewards",
     },
     {
         icon: "settings-outline",
-        label: "Settings",
+        name: "Settings",
         color: "#FFE8DD",
         route: "Settings",
         iconColor: "#EA580C",
+        subtitle: "Manage your account settings",
     },
     {
         icon: "wallet-outline",
-        label: "Withdraw",
+        name: "Withdraw",
         color: "#FFE8DD",
         route: "Withdraw",
         iconColor: "#EA580C",
+        subtitle: "Withdraw your earnings",
     },
     {
         icon: "trending-up-outline",
-        label: "MyEarning",
+        name: "MyEarning",
         color: "#FFE8DD",
         route: "MyEarning",
         iconColor: "#34bbc0",
+        subtitle: "View your earnings",
     },
 
 ];
@@ -70,20 +79,18 @@ const QuickScreen = () => {
                 title="Quick Actions"
                 subtitle="Manage your Quick Actions"
             />
-            <View style={styles.balance}>
-                <Text style={styles.coin}>✹</Text>
-                <View><Text style={styles.small}>Quick Actions management </Text>
-                </View>
-            </View>
+           
             <ScrollView contentContainerStyle={styles.grid} showsVerticalScrollIndicator={false}>
                 {actions.map((item) => (
-                    <TouchableOpacity key={item.label} style={styles.card} activeOpacity={0.85}
+                    <TouchableOpacity key={item.name} style={styles.card} activeOpacity={0.85}
                         onPress={() => navigation.navigate(item.route)}>
-                        <View style={[styles.rewardIcon, { backgroundColor: item.iconColor }]}>
-                            <Text style={styles.emoji}>{item.icon}</Text></View>
-                        <Text style={styles.name}>{item.label}</Text>
-                        <Text style={styles.subtitle}>{item.label}</Text>
-                        <Text style={styles.cost}>✹ {item.label}</Text>
+                        <View style={[styles.rewardIcon]}>
+                            <Text style={styles.emoji}>
+                                <Ionicons name={item.icon} size={35} color={item.iconColor} />
+                            </Text>
+                        </View>
+                        <Text style={styles.name}>{item.name}</Text>
+                        <Text style={styles.subtitle}>{item.subtitle}</Text>
                     </TouchableOpacity>
                 ))}
             </ScrollView>

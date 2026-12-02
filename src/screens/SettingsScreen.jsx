@@ -15,22 +15,19 @@ import Modal from "../components/ui/Modal";
 import { useNavigation } from "@react-navigation/native";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { userApi } from "../api/userApi";
-import { useAuth } from '../context/AuthContext';
+
 
 const SettingsScreen = () => {
-    const { logout } = useAuth();
-    const navigation = useNavigation();
-    const [notifications, setNotifications] = useState(true);
-    const [logoutVisible, setLogoutVisible] = useState(false);
 
+    const navigation = useNavigation();
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(true);
     const [profile, setProfile] = useState(null);
 
     const menu = [
         { icon: "person-outline", title: "Personal Information", subtitle: "Manage your profile", route: "Profile" },
-        { icon: "card-outline", title: "Bank & UPI Details", subtitle: "Manage payment methods", route: "PaymentMethods" },
-        { icon: "lock-closed-outline", title: "Change Password", subtitle: "Update your password", route: "/" },
+        { icon: "card-outline", title: "UPI & PayPal Details", subtitle: "Manage payment methods", route: "PaymentMethods" },
+        { icon: "lock-closed-outline", title: "Change Password", subtitle: "Update your password", route: "ChangePassword" },
         { icon: "help-circle-outline", title: "Help & Support", subtitle: "Get assistance", route: "/" },
         { icon: "document-text-outline", title: "Terms & Conditions", subtitle: "Read our terms", route: "/" },
         { icon: "shield-checkmark-outline", title: "Privacy Policy", subtitle: "Your privacy matters", route: "/" },
@@ -44,9 +41,7 @@ const SettingsScreen = () => {
             } else {
                 setLoading(true);
             }
-
             const response = await userApi.getProfile();
-
             if (response.status === true && response.user) {
                 setProfile(response.user);
             }
@@ -63,43 +58,6 @@ const SettingsScreen = () => {
         getProfile();
     }, [getProfile]);
 
-    // Logout
-    const handleLogout = () => {
-
-        Alert.alert(
-            'Logout',
-            'Are you sure you want to logout?',
-            [
-                {
-                    text: 'Cancel',
-                    style: 'cancel',
-                },
-                {
-                    text: 'Logout',
-                    style: 'destructive',
-
-                    onPress: async () => {
-
-                        try {
-
-                            await logout();
-
-                        } catch (error) {
-
-                            console.log('Logout error:', error);
-
-                            Alert.alert(
-                                'Error',
-                                'Local logout completed, but server logout failed.'
-                            );
-
-                        }
-
-                    },
-                },
-            ]
-        );
-    };
 
     // Loading condition
     if (loading) {
@@ -110,7 +68,7 @@ const SettingsScreen = () => {
                     color="#6C63FF"
                 />
                 <Text style={s.loadingText}>
-                    Loading profile...
+                    Loading Settings...
                 </Text>
             </View>
         );
@@ -149,7 +107,6 @@ const SettingsScreen = () => {
                             <Text style={s.email}>{profile?.email || 'User@gmail.com'}</Text>
                             <Text style={s.verified}>✓ Verified Account</Text>
                         </View>
-                        <Ionicons name="chevron-forward" size={20} color="#94A3B8" />
                     </View>
                 </Card>
 
@@ -172,26 +129,6 @@ const SettingsScreen = () => {
                     ))}
                 </Card>
 
-                <Text style={s.section}>Preferences</Text>
-
-                <Card padding={15}>
-                    <View style={s.menu}>
-                        <View style={s.menuIcon}>
-                            <Ionicons name="notifications-outline" size={21} color="#6C63FF" />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                            <Text style={s.menuTitle}>Push Notifications</Text>
-                            <Text style={s.menuSubtitle}>Receive important updates</Text>
-                        </View>
-                        <Switch
-                            value={notifications}
-                            onValueChange={setNotifications}
-                            trackColor={{ false: "#CBD5E1", true: "#93C5FD" }}
-                            thumbColor={notifications ? "#6C63FF" : "#FFFFFF"}
-                        />
-                    </View>
-                </Card>
-
                 <Text style={s.section}>Support & Legal</Text>
 
                 <Card padding={15}>
@@ -209,41 +146,7 @@ const SettingsScreen = () => {
                         </TouchableOpacity>
                     ))}
                 </Card>
-
-                <TouchableOpacity style={s.logout}
-                    onPress={handleLogout}>
-                    <Ionicons name="log-out-outline" size={21} color="#EF4444" />
-                    <Text style={s.logoutText}>Logout</Text>
-                </TouchableOpacity>
-
-                <Text style={s.version}>Version 1.0.0</Text>
             </ScrollView>
-
-            <Modal
-                visible={logoutVisible}
-                onClose={() => setLogoutVisible(false)}
-                title="Logout Confirmation"
-            >
-                <Text style={s.confirmText}>
-                    Are you sure you want to logout from your account?
-                </Text>
-
-                <View style={s.buttons}>
-                    <TouchableOpacity
-                        style={s.cancelButton}
-                        onPress={() => setLogoutVisible(false)}
-                    >
-                        <Text style={s.cancelText}>Cancel</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                        style={s.confirmButton}
-                        onPress={handleLogout}
-                    >
-                        <Text style={s.confirmButtonText}>Logout</Text>
-                    </TouchableOpacity>
-                </View>
-            </Modal>
         </View>
     )
 }
@@ -264,15 +167,6 @@ const s = StyleSheet.create({
     menuIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: "#EFF6FF", alignItems: "center", justifyContent: "center" },
     menuTitle: { color: "#172033", fontSize: 13, fontWeight: "700" },
     menuSubtitle: { color: "#8490A3", fontSize: 10, marginTop: 4 },
-    logout: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10, backgroundColor: "#FEE2E2", borderRadius: 14, padding: 16, marginTop: 18 },
-    logoutText: { color: "#EF4444", fontWeight: "800", fontSize: 14 },
-    version: { textAlign: "center", color: "#94A3B8", fontSize: 11, marginTop: 18 },
-    confirmText: { color: "#64748B", fontSize: 14, lineHeight: 22 },
-    buttons: { flexDirection: "row", gap: 10, marginTop: 22 },
-    cancelButton: { flex: 1, padding: 14, borderRadius: 12, backgroundColor: "#F1F5F9", alignItems: "center" },
-    cancelText: { color: "#334155", fontWeight: "700" },
-    confirmButton: { flex: 1, padding: 14, borderRadius: 12, backgroundColor: "#EF4444", alignItems: "center" },
-    confirmButtonText: { color: "#FFF", fontWeight: "800" },
     loader: {
         flex: 1,
         justifyContent: 'center',

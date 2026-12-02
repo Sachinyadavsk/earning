@@ -1,0 +1,333 @@
+
+import { useState } from "react";
+import {
+    Alert,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from "react-native";
+
+import BackHeader from "../components/BackHeader";
+import Ionicons from "@react-native-vector-icons/ionicons";
+
+const ChangePasswordScreen = () => {
+
+    const [currentPassword, setCurrentPassword] = useState("");
+    const [newPassword, setNewPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+
+    const [showCurrent, setShowCurrent] = useState(false);
+    const [showNew, setShowNew] = useState(false);
+    const [showConfirm, setShowConfirm] = useState(false);
+
+    const savePassword = () => {
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            Alert.alert("Missing Details", "Please fill in all fields.");
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            Alert.alert(
+                "Weak Password",
+                "Password must be at least 8 characters."
+            );
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            Alert.alert("Password Mismatch", "New passwords do not match.");
+            return;
+        }
+
+        if (currentPassword === newPassword) {
+            Alert.alert(
+                "Invalid Password",
+                "New password must be different from current password."
+            );
+            return;
+        }
+
+        // Connect Change Password API here
+        Alert.alert("Success", "Password validation successful.");
+    };
+
+    const PasswordField = ({
+        label,
+        placeholder,
+        value,
+        onChangeText,
+        visible,
+        onToggle
+    }) => (
+        <View style={styles.field}>
+            <Text style={styles.label}>{label}</Text>
+
+            <View style={styles.inputBox}>
+                <Ionicons
+                    name="lock-closed-outline"
+                    size={19}
+                    color="#94A3B8"
+                />
+
+                <TextInput
+                    style={styles.input}
+                    placeholder={placeholder}
+                    placeholderTextColor="#A0A8B7"
+                    value={value}
+                    onChangeText={onChangeText}
+                    secureTextEntry={!visible}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                />
+
+                <TouchableOpacity onPress={onToggle}>
+                    <Ionicons
+                        name={visible ? "eye-off-outline" : "eye-outline"}
+                        size={21}
+                        color="#8993A4"
+                    />
+                </TouchableOpacity>
+            </View>
+        </View>
+    );
+
+    return (
+        <View style={styles.container}>
+
+            <BackHeader
+                title="Change Password"
+                subtitle="Update your account password"
+            />
+
+            <StatusBar
+                barStyle="dark-content"
+                backgroundColor="#F5F7FB"
+            />
+
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.content}
+            >
+
+                {/* HEADER */}
+                <View style={styles.header}>
+                    <View style={styles.iconBox}>
+                        <Ionicons
+                            name="shield-checkmark-outline"
+                            size={35}
+                            color="#6C63FF"
+                        />
+                    </View>
+
+                    <Text style={styles.title}>
+                        Create New Password
+                    </Text>
+
+                    <Text style={styles.subtitle}>
+                        Keep your account secure by updating your password regularly.
+                    </Text>
+                </View>
+
+                {/* PASSWORD FORM */}
+                <View style={styles.formCard}>
+
+                    <PasswordField
+                        label="Current Password"
+                        placeholder="Enter current password"
+                        value={currentPassword}
+                        onChangeText={setCurrentPassword}
+                        visible={showCurrent}
+                        onToggle={() => setShowCurrent(!showCurrent)}
+                    />
+
+                    <PasswordField
+                        label="New Password"
+                        placeholder="Enter new password"
+                        value={newPassword}
+                        onChangeText={setNewPassword}
+                        visible={showNew}
+                        onToggle={() => setShowNew(!showNew)}
+                    />
+
+                    <PasswordField
+                        label="Confirm New Password"
+                        placeholder="Confirm new password"
+                        value={confirmPassword}
+                        onChangeText={setConfirmPassword}
+                        visible={showConfirm}
+                        onToggle={() => setShowConfirm(!showConfirm)}
+                    />
+
+                    {/* PASSWORD REQUIREMENTS */}
+                    <View style={styles.infoBox}>
+                        <Ionicons
+                            name="information-circle-outline"
+                            size={19}
+                            color="#6C63FF"
+                        />
+
+                        <Text style={styles.infoText}>
+                            Password must contain at least 8 characters.
+                        </Text>
+                    </View>
+
+                </View>
+
+                {/* SAVE BUTTON */}
+                <TouchableOpacity
+                    style={styles.saveButton}
+                    onPress={savePassword}
+                    activeOpacity={0.8}
+                >
+                    <Ionicons
+                        name="lock-closed-outline"
+                        size={20}
+                        color="#FFFFFF"
+                    />
+
+                    <Text style={styles.saveButtonText}>
+                        Update Password
+                    </Text>
+                </TouchableOpacity>
+
+                <Text style={styles.bottomText}>
+                    Never share your password with anyone.
+                </Text>
+
+            </ScrollView>
+
+        </View>
+    );
+};
+
+export default ChangePasswordScreen;
+
+const styles = StyleSheet.create({
+
+    container: {
+        flex: 1,
+        backgroundColor: "#F5F7FB",
+        paddingHorizontal: 20,
+        marginTop: 45
+    },
+
+    content: {
+        paddingBottom: 35
+    },
+
+    header: {
+        alignItems: "center",
+        marginTop: 25,
+        marginBottom: 25
+    },
+
+    iconBox: {
+        width: 75,
+        height: 75,
+        borderRadius: 22,
+        backgroundColor: "#EDE9FE",
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: 15
+    },
+
+    title: {
+        fontSize: 21,
+        fontWeight: "800",
+        color: "#172033"
+    },
+
+    subtitle: {
+        fontSize: 12,
+        color: "#8993A4",
+        textAlign: "center",
+        lineHeight: 19,
+        marginTop: 8,
+        paddingHorizontal: 10
+    },
+
+    formCard: {
+        backgroundColor: "#FFFFFF",
+        borderRadius: 18,
+        padding: 18,
+        borderWidth: 1,
+        borderColor: "#EDF0F5"
+    },
+
+    field: {
+        marginBottom: 19
+    },
+
+    label: {
+        fontSize: 13,
+        fontWeight: "700",
+        color: "#465166",
+        marginBottom: 9
+    },
+
+    inputBox: {
+        height: 53,
+        flexDirection: "row",
+        alignItems: "center",
+        borderWidth: 1,
+        borderColor: "#E5E9F0",
+        borderRadius: 12,
+        paddingHorizontal: 13,
+        backgroundColor: "#FCFCFD",
+        gap: 10
+    },
+
+    input: {
+        flex: 1,
+        color: "#172033",
+        fontSize: 13,
+        paddingVertical: 0
+    },
+
+    infoBox: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: "#EFF6FF",
+        padding: 12,
+        borderRadius: 10,
+        gap: 9,
+        marginTop: 2
+    },
+
+    infoText: {
+        flex: 1,
+        color: "#52647E",
+        fontSize: 11,
+        lineHeight: 17
+    },
+
+    saveButton: {
+        height: 55,
+        backgroundColor: "#6C63FF",
+        borderRadius: 14,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 9,
+        marginTop: 22
+    },
+
+    saveButtonText: {
+        fontSize: 15,
+        fontWeight: "700",
+        color: "#FFFFFF"
+    },
+
+    bottomText: {
+        textAlign: "center",
+        fontSize: 11,
+        color: "#929BAB",
+        marginTop: 17
+    }
+
+});
