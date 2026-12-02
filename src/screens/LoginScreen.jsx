@@ -30,52 +30,38 @@ const LoginScreen = () => {
     const [loading, setLoading] = useState(false);
 
     const handleLogin = async () => {
-
-        // Prevent multiple requests
         if (loading) return;
 
-        // Validation
+        // Validate input
         const error = validateLogin({
             email,
             password,
         });
 
         if (error) {
-            Alert.alert('Error', error);
+            Alert.alert('Validation Error', error);
             return;
         }
 
         try {
-
             setLoading(true);
+            // Call PHP Login API through AuthContext
+            const response = await login({
+                email: email.trim(),
+                password: password,
+            });
 
-            // PHP API authentication
-            const formData = new FormData();
-
-            formData.append('email', email.trim());
-            formData.append('password', password);
-
-            const response = await login(formData);
-
-            if (!response.success) {
-                Alert.alert(
-                    'Login Failed',
-                    response.message
-                );
+            if (!response?.status) {
+                Alert.alert('Login Failed', response?.message || 'Invalid email or password');
                 return;
             }
 
-            // No need to navigate manually.
-            // AuthContext updates authentication state.
-            // AppNavigator automatically opens Home.
+            // Login successful.
+            // AuthContext updates token and user.
+            // AppNavigator automatically navigates to Home.
 
         } catch (error) {
-
-            Alert.alert(
-                'Error',
-                'Something went wrong. Please try again.'
-            );
-
+            Alert.alert('Login Failed', error?.message || 'Something went wrong. Please try again.');
         } finally {
             setLoading(false);
         }

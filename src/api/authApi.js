@@ -1,48 +1,57 @@
-import api from './axios';
 
-import { API_ENDPOINTS } from '../config/constants';
+import api from './api';
+import { storage } from '../utils/storage';
 
 export const authApi = {
 
     // Login
-    login: async (formData) => {
+    login: async (data) => {
+
         const response = await api.post(
-            API_ENDPOINTS.LOGIN,
-            formData,
-            {
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                },
-            }
+            'v1/login.php',
+            data
         );
-        return response.data;
+
+        const result = response.data;
+
+        if (result.status && result.token && result.user) {
+
+            // Save new user session
+            await storage.setToken(result.token);
+            await storage.setUser(result.user);
+
+        }
+
+        return result;
     },
 
     // Register
     register: async (data) => {
+
         const response = await api.post(
-            API_ENDPOINTS.REGISTER,
-            {
-                name: data.name,
-                email: data.email,
-                password: data.password,
-            }
+            'v1/register.php',
+            data
         );
+
         return response.data;
     },
 
     // Logout
-    logout: async (token) => {
-        const response = await api.post(
-            API_ENDPOINTS.LOGOUT,
-            {},
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        );
+    logout: async () => {
 
-        return response.data;
+        try {
+
+            const response = await api.post(
+                'v1/logout.php'
+            );
+
+            return response.data;
+
+        } finally {
+
+            // Always clear old account details
+            await storage.clear();
+
+        }
     },
 };

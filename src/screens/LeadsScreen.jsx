@@ -1,5 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react";
+
 import {
     ScrollView,
     StyleSheet,
@@ -24,24 +25,19 @@ const API_URL = "https://reapbucks.com/api/v1/leads.php";
 
 const LeadsScreen = () => {
 
-    const {
-        token,
-        loading: authLoading,
-        isAuthenticated
-    } = useAuth();
-    // States
+    const { token, loading: authLoading, isAuthenticated } = useAuth();
+
     const [leads, setLeads] = useState([]);
     const [search, setSearch] = useState("");
-    const [filter, setFilter] = useState("All");
     const [selected, setSelected] = useState(null);
 
     const [loading, setLoading] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState("");
-    const filters = ["All", "Approved", "Pending", "Rejected"];
 
     // GET LEADS API
     const getLeads = useCallback(async () => {
+
         if (authLoading) return;
         if (!token || !isAuthenticated) {
             setLeads([]);
@@ -49,35 +45,32 @@ const LeadsScreen = () => {
         }
 
         try {
-            setError("");
             setLoading(true);
+            setError("");
+
             const response = await axios.get(API_URL, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     Accept: "application/json",
-                },
+                    'Cache-Control': 'no-cache',
+                }
             });
 
-            console.log("Leads API Response:", response.data);
-            // Handle different API response structures
             const responseData = response.data;
-
             const leadsData = Array.isArray(responseData)
                 ? responseData
-                : responseData?.leads ||
-                [];
+                : responseData?.leads || [];
 
             if (!Array.isArray(leadsData)) {
                 throw new Error("Invalid leads API response");
             }
 
-            // Set API data into state
             const formattedLeads = leadsData.map((item, index) => ({
                 id: String(item.id ?? index),
-                offer_id: String(item.offer_id ?? "0",),
+                offer_id: String(item.offer_id ?? "0"),
                 offername: item.offer_name ?? "N/A",
-                offerpoints: item.offer_points ?? "0",
-                status: normalizeStatus(item.status),
+                offerpoints: String(item.offer_points ?? "0"),
+                status: String(item.status ?? "0"),
                 date: item.timestamp ?? "N/A",
             }));
 
@@ -91,51 +84,48 @@ const LeadsScreen = () => {
             setRefreshing(false);
         }
 
-    }, [token, isAuthenticated]);
+    }, [token, isAuthenticated, authLoading]);
 
-    // Normalize status
-    const normalizeStatus = (status) => {
-        const value = String(status || "Pending").toLowerCase();
-        if (value === "approved" || value === "1") {
-            return "Approved";
-        }
-
-        if (value === "rejected" || value === "2") {
-            return "Rejected";
-        }
-        return "Pending";
-    };
-
-    // GET API when authentication is ready
+    // GET DATA
     useEffect(() => {
         if (!authLoading && isAuthenticated && token) {
             getLeads();
+        } else if (!authLoading) {
+            setLeads([]);
         }
     }, [authLoading, isAuthenticated, token, getLeads]);
 
-    // Pull to refresh
+    // REFRESH
     const onRefresh = () => {
         setRefreshing(true);
         getLeads();
     };
 
-    // Search and filter
-    const filtered = leads.filter(item => {
-        const matchesFilter = filter === "All" || item.status === filter;
+    // SEARCH
+    const filteredLeads = leads.filter(item => {
         const searchText = search.toLowerCase();
-        const matchesSearch =
+        return (
             item.offername.toLowerCase().includes(searchText) ||
-            item.id.toLowerCase().includes(searchText);
-
-        return matchesFilter && matchesSearch;
+            item.id.toLowerCase().includes(searchText)
+        );
     });
 
-    // Status colors
-    const statusColor = (status) =>
-        status === "Approved" ? "#16A34A" :
-            status === "Rejected" ? "#EF4444" : "#F59E0B";
+    // STATUS COLOR
+    const statusColor = (status) => {
+        const value = String(status).toLowerCase();
+        if (value === "approved" || value === "1") {
+            return "#16A34A";
+        }
+        if (value === "pending" || value === "0") {
+            return "#F59E0B";
+        }
+        if (value === "rejected" || value === "2") {
+            return "#EF4444";
+        }
+        return "#64748B";
+    };
 
-    // Authentication loading
+    // AUTH LOADING
     if (authLoading) {
         return (
             <View style={s.center}>
@@ -144,7 +134,7 @@ const LeadsScreen = () => {
         );
     }
 
-    // Not authenticated
+    // NOT LOGIN
     if (!isAuthenticated || !token) {
         return (
             <View style={s.container}>
@@ -152,8 +142,11 @@ const LeadsScreen = () => {
                     title="All Leads"
                     subtitle="Manage and track your leads"
                 />
+
                 <View style={s.center}>
-                    <Text style={s.empty}>Please login to view your leads.</Text>
+                    <Text style={s.empty}>
+                        Please login to view your leads.
+                    </Text>
                 </View>
             </View>
         );
@@ -161,6 +154,7 @@ const LeadsScreen = () => {
 
     return (
         <View style={s.container}>
+
             <BackHeader
                 title="All Leads"
                 subtitle="Manage and track your leads"
@@ -178,9 +172,14 @@ const LeadsScreen = () => {
                 }
             >
 
-                {/* Search */}
+                {/* SEARCH */}
                 <View style={s.search}>
-                    <Ionicons name="search" size={20} color="#94A3B8" />
+                    <Ionicons
+                        name="search"
+                        size={20}
+                        color="#94A3B8"
+                    />
+
                     <TextInput
                         value={search}
                         onChangeText={setSearch}
@@ -191,71 +190,70 @@ const LeadsScreen = () => {
 
                     {!!search && (
                         <TouchableOpacity onPress={() => setSearch("")}>
-                            <Ionicons name="close-circle" size={20} color="#94A3B8" />
+                            <Ionicons
+                                name="close-circle"
+                                size={20}
+                                color="#94A3B8"
+                            />
                         </TouchableOpacity>
                     )}
                 </View>
 
-                {/* Filters */}
-                <View style={s.filterRow}>
-                    {filters.map(item => (
-                        <TouchableOpacity
-                            key={item}
-                            onPress={() => setFilter(item)}
-                            style={[
-                                s.filter,
-                                filter === item && s.activeFilter
-                            ]}
-                        >
-                            <Text
-                                style={[
-                                    s.filterText,
-                                    filter === item && s.activeText
-                                ]}
-                            >
-                                {item}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </View>
+                {/* LEADS COUNT */}
+                <Text style={s.count}>
+                    {filteredLeads.length} Leads Found
+                </Text>
 
-                {/* Leads count */}
-                <Text style={s.count}>{filtered.length} Leads Found</Text>
-
-                {/* Loading */}
+                {/* LOADING */}
                 {loading && !refreshing && (
                     <View style={s.center}>
                         <ActivityIndicator size="large" color={BLUE} />
-                        <Text style={s.muted}> Loading leads...</Text>
+                        <Text style={s.muted}>Loading leads...</Text>
                     </View>
                 )}
 
-                {/* Error */}
+                {/* ERROR */}
                 {!!error && !loading && (
                     <Card padding={15}>
                         <Text style={s.error}>{error}</Text>
-                        <TouchableOpacity style={s.retryButton} onPress={getLeads}>
+
+                        <TouchableOpacity
+                            style={s.retryButton}
+                            onPress={getLeads}
+                        >
                             <Text style={s.retryText}>Try Again</Text>
                         </TouchableOpacity>
                     </Card>
                 )}
 
-                {/* Leads List */}
-                {!loading && !error && filtered.map(item => (
+                {/* LEADS LIST */}
+                {!loading && !error && filteredLeads.map(item => (
+
                     <TouchableOpacity
                         key={item.id}
                         activeOpacity={0.8}
                         onPress={() => setSelected(item)}
                     >
                         <Card padding={15}>
+
                             <View style={s.leadRow}>
+
                                 <View style={s.avatar}>
-                                    <Ionicons name="person" size={21} color={BLUE} />
+                                    <Ionicons
+                                        name="person"
+                                        size={21}
+                                        color={BLUE}
+                                    />
                                 </View>
 
                                 <View style={{ flex: 1 }}>
-                                    <Text style={s.name}>{item.offername}</Text>
-                                    <Text style={s.muted}>{item.offerpoints} Points</Text>
+                                    <Text style={s.name}>
+                                        {item.offername}
+                                    </Text>
+
+                                    <Text style={s.muted}>
+                                        {item.offerpoints} Points
+                                    </Text>
                                 </View>
 
                                 <View
@@ -267,7 +265,13 @@ const LeadsScreen = () => {
                                         }
                                     ]}
                                 >
-                                    <Text style={{ color: statusColor(item.status), fontSize: 10, fontWeight: "800" }}>
+                                    <Text
+                                        style={{
+                                            color: statusColor(item.status),
+                                            fontSize: 10,
+                                            fontWeight: "800"
+                                        }}
+                                    >
                                         {item.status}
                                     </Text>
                                 </View>
@@ -275,17 +279,25 @@ const LeadsScreen = () => {
                             </View>
 
                             <View style={s.footer}>
-                                <Text style={s.muted}>ID: {item.id}</Text>
-                                <Text style={s.muted}>Offer ID: {item.offer_id}</Text>
-                                <Text style={s.muted}>{item.date}</Text>
+                                <Text style={s.muted}>
+                                    ID: {item.id}
+                                </Text>
+
+                                <Text style={s.muted}>
+                                    Offer ID: {item.offer_id}
+                                </Text>
+
+                                <Text style={s.muted}>
+                                    {item.date}
+                                </Text>
                             </View>
+
                         </Card>
                     </TouchableOpacity>
-
                 ))}
 
-                {/* Empty data */}
-                {!loading && !error && filtered.length === 0 && (
+                {/* EMPTY */}
+                {!loading && !error && filteredLeads.length === 0 && (
                     <Card>
                         <Text style={s.empty}>
                             {leads.length === 0
@@ -297,29 +309,51 @@ const LeadsScreen = () => {
 
             </ScrollView>
 
-            {/* Lead Details Modal */}
-            <Modal visible={!!selected}
+            {/* DETAILS MODAL */}
+            <Modal
+                visible={!!selected}
                 onClose={() => setSelected(null)}
                 title="Lead Details"
             >
 
                 {selected && (
                     <View>
+
                         <Text style={s.detailLabel}>Offer Name</Text>
-                        <Text style={s.detailValue}>{selected.offername}</Text>
+                        <Text style={s.detailValue}>
+                            {selected.offername}
+                        </Text>
+
                         <Text style={s.detailLabel}>Offer Points</Text>
-                        <Text style={s.detailValue}>{selected.offerpoints}</Text>
+                        <Text style={s.detailValue}>
+                            {selected.offerpoints}
+                        </Text>
+
                         <Text style={s.detailLabel}>Offer ID</Text>
-                        <Text style={s.detailValue}>{selected.offer_id}</Text>
+                        <Text style={s.detailValue}>
+                            {selected.offer_id}
+                        </Text>
+
                         <Text style={s.detailLabel}>Date</Text>
-                        <Text style={s.detailValue}>{selected.date}</Text>
+                        <Text style={s.detailValue}>
+                            {selected.date}
+                        </Text>
+
                         <Text style={s.detailLabel}>Status</Text>
-                        <Text style={[s.detailValue, { color: statusColor(selected.status) }]}>
+                        <Text
+                            style={[
+                                s.detailValue,
+                                { color: statusColor(selected.status) }
+                            ]}
+                        >
                             {selected.status}
                         </Text>
+
                     </View>
                 )}
+
             </Modal>
+
         </View>
     );
 };
@@ -327,22 +361,26 @@ const LeadsScreen = () => {
 export default LeadsScreen;
 
 const s = StyleSheet.create({
+
     container: {
         flex: 1,
         backgroundColor: "#F5F7FB",
         marginTop: 45
     },
+
     center: {
         flex: 1,
         alignItems: "center",
         justifyContent: "center",
         padding: 20
     },
+
     content: {
         padding: 18,
         paddingTop: 10,
         paddingBottom: 110
     },
+
     search: {
         flexDirection: "row",
         alignItems: "center",
@@ -352,46 +390,27 @@ const s = StyleSheet.create({
         borderWidth: 1,
         borderColor: "#EDF0F5"
     },
+
     input: {
         flex: 1,
         height: 48,
         marginLeft: 10,
         color: "#172033"
     },
-    filterRow: {
-        flexDirection: "row",
-        flexWrap: "wrap",
-        gap: 7,
-        marginVertical: 18
-    },
-    filter: {
-        backgroundColor: "#FFF",
-        borderRadius: 20,
-        paddingHorizontal: 12,
-        paddingVertical: 10
-    },
-    activeFilter: {
-        backgroundColor: BLUE
-    },
-    filterText: {
-        color: "#64748B",
-        fontSize: 11,
-        fontWeight: "700"
-    },
-    activeText: {
-        color: "#FFF"
-    },
+
     count: {
         color: "#172033",
         fontWeight: "800",
-        marginBottom: 12,
+        marginVertical: 18,
         fontSize: 14
     },
+
     leadRow: {
         flexDirection: "row",
         alignItems: "center",
         gap: 12
     },
+
     avatar: {
         width: 43,
         height: 43,
@@ -400,21 +419,25 @@ const s = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center"
     },
+
     name: {
         color: "#172033",
         fontWeight: "800",
         fontSize: 14
     },
+
     muted: {
         color: "#8490A3",
         fontSize: 11,
         marginTop: 5
     },
+
     badge: {
         paddingHorizontal: 9,
         paddingVertical: 6,
         borderRadius: 20
     },
+
     footer: {
         flexDirection: "row",
         justifyContent: "space-between",
@@ -423,16 +446,19 @@ const s = StyleSheet.create({
         paddingTop: 12,
         marginTop: 14
     },
+
     empty: {
         textAlign: "center",
         color: "#8490A3",
         padding: 15
     },
+
     error: {
         color: "#EF4444",
         fontSize: 13,
         textAlign: "center"
     },
+
     retryButton: {
         backgroundColor: BLUE,
         padding: 12,
@@ -440,19 +466,23 @@ const s = StyleSheet.create({
         marginTop: 12,
         alignItems: "center"
     },
+
     retryText: {
         color: "#FFF",
         fontWeight: "700"
     },
+
     detailLabel: {
         color: "#8490A3",
         fontSize: 12,
         marginTop: 13
     },
+
     detailValue: {
         color: "#172033",
         fontSize: 15,
         fontWeight: "700",
         marginTop: 4
     }
+
 });

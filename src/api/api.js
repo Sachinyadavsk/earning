@@ -1,18 +1,12 @@
 import axios from 'axios';
-
-import {
-    API_BASE_URL,
-    REQUEST_TIMEOUT,
-} from '../config/constants';
-
 import { storage } from '../utils/storage';
 
 const api = axios.create({
-    baseURL: API_BASE_URL,
-    timeout: REQUEST_TIMEOUT,
+    baseURL: 'https://reapbucks.com/api/',
+    timeout: 30000,
     headers: {
-        Accept: 'application/json',
         'Content-Type': 'application/json',
+        Accept: 'application/json',
     },
 });
 
@@ -20,11 +14,9 @@ const api = axios.create({
 api.interceptors.request.use(
     async (config) => {
         const token = await storage.getToken();
-
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
-
         return config;
     },
     (error) => Promise.reject(error)
@@ -37,7 +29,6 @@ api.interceptors.response.use(
         if (error.response?.status === 401) {
             await storage.clear();
         }
-
         return Promise.reject(error);
     }
 );

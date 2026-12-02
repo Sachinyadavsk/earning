@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import BackHeader from '../components/BackHeader';
+import { useNavigation } from '@react-navigation/native';
 
 const actions = [
     {
@@ -51,10 +52,18 @@ const actions = [
         route: "Withdraw",
         iconColor: "#EA580C",
     },
+    {
+        icon: "trending-up-outline",
+        label: "MyEarning",
+        color: "#FFE8DD",
+        route: "MyEarning",
+        iconColor: "#34bbc0",
+    },
 
 ];
 
 const QuickScreen = () => {
+    const navigation = useNavigation();
     return (
         <View style={styles.page}>
             <BackHeader
@@ -68,7 +77,8 @@ const QuickScreen = () => {
             </View>
             <ScrollView contentContainerStyle={styles.grid} showsVerticalScrollIndicator={false}>
                 {actions.map((item) => (
-                    <TouchableOpacity key={item.label} style={styles.card} activeOpacity={0.85}>
+                    <TouchableOpacity key={item.label} style={styles.card} activeOpacity={0.85}
+                        onPress={() => navigation.navigate(item.route)}>
                         <View style={[styles.rewardIcon, { backgroundColor: item.iconColor }]}>
                             <Text style={styles.emoji}>{item.icon}</Text></View>
                         <Text style={styles.name}>{item.label}</Text>

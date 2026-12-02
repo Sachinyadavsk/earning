@@ -46,17 +46,13 @@ const SettingsScreen = () => {
             }
 
             const response = await userApi.getProfile();
-            if (response.status !== true || !response.user) {
-                throw new Error(
-                    response.message || 'Unable to fetch profile'
-                );
+
+            if (response.status === true && response.user) {
+                setProfile(response.user);
             }
 
-            const data = response.user;
-            setProfile(data);
-
         } catch (error) {
-            Alert.alert('Error', error.message?.data?.message || error.message || 'Something went wrong');
+            Alert.alert('Error', 'Unable to fetch profile');
         } finally {
             setLoading(false);
             setRefreshing(false);
@@ -69,15 +65,40 @@ const SettingsScreen = () => {
 
     // Logout
     const handleLogout = () => {
-        Alert.alert('Logout', 'Are you sure you want to logout?',
+
+        Alert.alert(
+            'Logout',
+            'Are you sure you want to logout?',
             [
-                { text: 'Cancel', style: 'cancel', },
                 {
-                    text: 'Logout', style: 'destructive', onPress: logout,
+                    text: 'Cancel',
+                    style: 'cancel',
+                },
+                {
+                    text: 'Logout',
+                    style: 'destructive',
+
+                    onPress: async () => {
+
+                        try {
+
+                            await logout();
+
+                        } catch (error) {
+
+                            console.log('Logout error:', error);
+
+                            Alert.alert(
+                                'Error',
+                                'Local logout completed, but server logout failed.'
+                            );
+
+                        }
+
+                    },
                 },
             ]
         );
-
     };
 
     // Loading condition
@@ -124,7 +145,7 @@ const SettingsScreen = () => {
                             </Text>
                         </View>
                         <View style={{ flex: 1 }}>
-                            <Text style={s.name}>{profile?.name || 'User'}</Text>
+                            <Text style={s.name}> {profile?.name || 'User'}</Text>
                             <Text style={s.email}>{profile?.email || 'User@gmail.com'}</Text>
                             <Text style={s.verified}>✓ Verified Account</Text>
                         </View>

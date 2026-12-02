@@ -1,42 +1,39 @@
-export const validateEmail = (email) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email.trim());
-};
 
-export const validatePassword = (password) => {
-    return password.length >= 8;
-};
+export const validateLogin = ({ email, password }) => {
 
-export const validateMobile = (mobile) => {
-    return /^[0-9]{10,15}$/.test(mobile);
-};
-
-export const validateLogin = (data) => {
-    if (!data.email.trim()) {
-        return 'Email is required';
+    if (!email.trim()) {
+        return 'Please enter your email address';
     }
 
-    if (!validateEmail(data.email)) {
-        return 'Invalid email address';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email.trim())) {
+        return 'Please enter a valid email address';
     }
 
-    if (!data.password) {
-        return 'Password is required';
+    if (!password) {
+        return 'Please enter your password';
+    }
+
+    if (password.length < 6) {
+        return 'Password must be at least 6 characters';
     }
 
     return null;
 };
 
-export const validateRegister = (data) => {
-    if (!data.name.trim()) {
+export const validateRegister = ({ email, password, name }) => {
+    if (!name.trim()) {
         return 'Name is required';
     }
 
-    if (!data.email.trim()) {
+    if (!email.trim()) {
         return 'Email is required';
     }
 
-    if (!validateEmail(data.email)) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email.trim())) {
         return 'Invalid email address';
     }
 
@@ -44,11 +41,11 @@ export const validateRegister = (data) => {
     //     return 'Enter a valid mobile number';
     // }
 
-    if (!validatePassword(data.password)) {
+    if (!validatePassword(password)) {
         return 'Password must contain at least 8 characters';
     }
 
-    if (data.password !== data.confirmPassword) {
+    if (password !== data.confirmPassword) {
         return 'Passwords do not match';
     }
 

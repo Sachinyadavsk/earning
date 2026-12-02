@@ -1,36 +1,42 @@
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { STORAGE_KEYS } from '../config/constants';
+
+const TOKEN_KEY = 'token';
+const USER_KEY = 'user';
 
 export const storage = {
+
     setToken: async (token) => {
-        await AsyncStorage.setItem(STORAGE_KEYS.TOKEN, token);
+        await AsyncStorage.setItem(TOKEN_KEY, token);
     },
 
     getToken: async () => {
-        return await AsyncStorage.getItem(STORAGE_KEYS.TOKEN);
+        return await AsyncStorage.getItem(TOKEN_KEY);
+    },
+
+    removeToken: async () => {
+        await AsyncStorage.removeItem(TOKEN_KEY);
     },
 
     setUser: async (user) => {
         await AsyncStorage.setItem(
-            STORAGE_KEYS.USER,
+            USER_KEY,
             JSON.stringify(user)
         );
     },
 
     getUser: async () => {
-        const user = await AsyncStorage.getItem(STORAGE_KEYS.USER);
+        const user = await AsyncStorage.getItem(USER_KEY);
+
         return user ? JSON.parse(user) : null;
     },
 
-    clear: async () => {
-        await AsyncStorage.multiRemove([
-            STORAGE_KEYS.TOKEN,
-            STORAGE_KEYS.USER,
-        ]);
+    removeUser: async () => {
+        await AsyncStorage.removeItem(USER_KEY);
+    },
 
-        const token = await AsyncStorage.getItem(STORAGE_KEYS.TOKEN);
-        if (token !== null) {
-            throw new Error('Token not removed');
-        }
+    clear: async () => {
+        await AsyncStorage.removeItem(TOKEN_KEY);
+        await AsyncStorage.removeItem(USER_KEY);
     },
 };
