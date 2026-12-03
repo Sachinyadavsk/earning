@@ -84,7 +84,7 @@ const LoginScreen = () => {
                         <Ionicons
                             name="person"
                             size={35}
-                            color="#6C63FF"
+                            color="#317871"
                         />
                     </View>
 
@@ -106,13 +106,13 @@ const LoginScreen = () => {
                         <Ionicons
                             name="mail-outline"
                             size={20}
-                            color="#64748b"
+                            color="#FFFFFF"
                         />
 
                         <TextInput
                             style={styles.input}
                             placeholder="Enter your email"
-                            placeholderTextColor="#94a3b8"
+                            placeholderTextColor="#FFFFFF"
                             keyboardType="email-address"
                             autoCapitalize="none"
                             autoCorrect={false}
@@ -134,13 +134,13 @@ const LoginScreen = () => {
                         <Ionicons
                             name="lock-closed-outline"
                             size={20}
-                            color="#64748b"
+                            color="#FFFFFF"
                         />
 
                         <TextInput
                             style={styles.input}
                             placeholder="Enter your password"
-                            placeholderTextColor="#94a3b8"
+                            placeholderTextColor="#FFFFFF"
                             secureTextEntry={!showPassword}
                             value={password}
                             onChangeText={setPassword}
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
 
     container: {
         flex: 1,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#317871',
         justifyContent: 'center',
     },
 
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
         width: 70,
         height: 70,
         borderRadius: 20,
-        backgroundColor: '#dbeafe',
+        backgroundColor: '#FFFFFF',
         alignItems: 'center',
         justifyContent: 'center',
         alignSelf: 'center',
@@ -258,12 +258,12 @@ const styles = StyleSheet.create({
         fontSize: 28,
         fontWeight: 'bold',
         textAlign: 'center',
-        color: '#0f172a',
+        color: '#FFFFFF',
     },
 
     subtitle: {
         fontSize: 15,
-        color: '#64748b',
+        color: '#FFFFFF',
         textAlign: 'center',
         marginTop: 8,
         marginBottom: 25,
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: '600',
         marginBottom: 8,
-        color: '#334155',
+        color: '#FFFFFF',
     },
 
     inputContainer: {
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
         flex: 1,
         marginLeft: 10,
         fontSize: 15,
-        color: '#0f172a',
+        color: '#FFFFFF',
     },
 
     forgot: {
@@ -300,13 +300,13 @@ const styles = StyleSheet.create({
     },
 
     forgotText: {
-        color: '#6C63FF',
+        color: '#FFFFFF',
         fontWeight: '600',
     },
 
     loginButton: {
         height: 55,
-        backgroundColor: '#6C63FF',
+        backgroundColor: '#FFFFFF',
         borderRadius: 12,
         alignItems: 'center',
         justifyContent: 'center',
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     },
 
     loginButtonText: {
-        color: '#ffffff',
+        color: '#317871',
         fontSize: 17,
         fontWeight: 'bold',
     },
@@ -329,11 +329,11 @@ const styles = StyleSheet.create({
     },
 
     registerText: {
-        color: '#64748b',
+        color: '#FFFFFF',
     },
 
     registerLink: {
-        color: '#6C63FF',
+        color: '#FFFFFF',
         fontWeight: 'bold',
     },
 
