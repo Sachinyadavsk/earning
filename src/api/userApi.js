@@ -87,4 +87,21 @@ export const userApi = {
 
         return response.data;
     },
+
+    changePassword: async (token, profileData) => {
+        const response = await api.post(
+            "v1/changepassword.php",
+            profileData,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                },
+            }
+        );
+
+        return response.data;
+    },
+
 };

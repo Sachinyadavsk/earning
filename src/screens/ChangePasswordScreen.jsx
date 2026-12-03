@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import {
+    ActivityIndicator,
     Alert,
     ScrollView,
     StatusBar,
@@ -13,9 +14,11 @@ import {
 
 import BackHeader from "../components/BackHeader";
 import Ionicons from "@react-native-vector-icons/ionicons";
+import { useAuth } from "../context/AuthContext";
+import { userApi } from "../api/userApi";
 
 const ChangePasswordScreen = () => {
-
+    const { token, isAuthenticated } = useAuth();
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -23,8 +26,14 @@ const ChangePasswordScreen = () => {
     const [showCurrent, setShowCurrent] = useState(false);
     const [showNew, setShowNew] = useState(false);
     const [showConfirm, setShowConfirm] = useState(false);
+    const [loading, setLoading] = useState(false);
 
-    const savePassword = () => {
+
+    const savePassword = async () => {
+        if (!token || !isAuthenticated) {
+            Alert.alert("Login Required", "Please login to continue.");
+            return;
+        }
 
         if (!currentPassword || !newPassword || !confirmPassword) {
             Alert.alert("Missing Details", "Please fill in all fields.");
@@ -32,10 +41,7 @@ const ChangePasswordScreen = () => {
         }
 
         if (newPassword.length < 8) {
-            Alert.alert(
-                "Weak Password",
-                "Password must be at least 8 characters."
-            );
+            Alert.alert("Weak Password", "Password must be at least 8 characters.");
             return;
         }
 
@@ -45,16 +51,56 @@ const ChangePasswordScreen = () => {
         }
 
         if (currentPassword === newPassword) {
-            Alert.alert(
-                "Invalid Password",
-                "New password must be different from current password."
-            );
+            Alert.alert("Invalid Password", "New password must be different.");
             return;
         }
 
-        // Connect Change Password API here
-        Alert.alert("Success", "Password validation successful.");
+        try {
+            setLoading(true);
+
+            const profileData = {
+                password: currentPassword,
+                new_password: newPassword,
+                confirm_password: confirmPassword
+            };
+
+            const response = await userApi.changePassword(token, profileData);
+
+            if (response.data.status) {
+                Alert.alert("Success", response.data.message);
+
+                setCurrentPassword("");
+                setNewPassword("");
+                setConfirmPassword("");
+            } else {
+                Alert.alert("Failed", response.data.message);
+            }
+
+        } catch (error) {
+            console.log("Change Password Error:", error);
+            Alert.alert(
+                "Error",
+                error.response?.data?.message || "Unable to change password."
+            );
+        } finally {
+            setLoading(false);
+        }
     };
+
+    // Loading condition
+    if (loading) {
+        return (
+            <View style={styles.loader}>
+                <ActivityIndicator
+                    size="large"
+                    color="#6C63FF"
+                />
+                <Text style={styles.loadingText}>
+                    Loading profile...
+                </Text>
+            </View>
+        );
+    }
 
     const PasswordField = ({
         label,
@@ -80,7 +126,6 @@ const ChangePasswordScreen = () => {
                     placeholderTextColor="#A0A8B7"
                     value={value}
                     onChangeText={onChangeText}
-                    secureTextEntry={!visible}
                     autoCapitalize="none"
                     autoCorrect={false}
                 />
@@ -328,6 +373,17 @@ const styles = StyleSheet.create({
         fontSize: 11,
         color: "#929BAB",
         marginTop: 17
-    }
+    },
+    loader: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+    },
+
+    loadingText: {
+        marginTop: 12,
+        color: '#64748b',
+    },
 
 });
