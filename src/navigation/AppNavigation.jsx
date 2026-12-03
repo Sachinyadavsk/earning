@@ -24,6 +24,7 @@ import { useAuth } from '../context/AuthContext';
 import Colors from '../theme/Color';
 import QuickScreen from '../screens/QuickScreen';
 import ChangePasswordScreen from '../screens/ChangePasswordScreen';
+import EditProfileScreen from '../screens/EditProfileScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -134,6 +135,7 @@ const AppStack = () => {
                     <Stack.Screen name="Quick" component={QuickScreen} />
                     <Stack.Screen name="Profile" component={ProfileScreen} />
                     <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+                    <Stack.Screen name="EditProfile" component={EditProfileScreen} />
 
                 </>
             ) : (

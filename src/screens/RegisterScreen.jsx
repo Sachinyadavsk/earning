@@ -19,6 +19,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { validateRegister } from '../utils/validation';
 
+
 const RegisterScreen = () => {
     const navigation = useNavigation();
     const { register } = useAuth();
@@ -33,9 +34,9 @@ const RegisterScreen = () => {
 
 
     const handleRegister = async () => {
-
         // Prevent multiple requests
         if (loading) return;
+        
         // Validation
         const error = validateRegister({ name, email, password, confirmPassword });
         if (error) {
@@ -45,26 +46,22 @@ const RegisterScreen = () => {
 
         try {
             setLoading(true);
-            // PHP API authentication
-            const formData = new FormData();
-            formData.append('name', name.trim());
-            formData.append('email', email.trim());
-            formData.append('password', password);
+            // Call PHP register API through AuthContext
+            const response = await register({
+                email: email.trim(),
+                name: name.trim(),
+                password: password,
+            });
 
-
-            const response = await register(formData);
-            if (!response.success) {
-                Alert.alert('Register Failed', response.message);
+            if (!response?.status) {
+                Alert.alert('register Failed', response?.message || 'Invalid email or password');
                 return;
             }
 
             navigation.navigate('Login');
-            // No need to navigate manually.
-            // AuthContext updates authentication state.
-            // AppNavigator automatically opens Home.
-
+            // AuthContext updates token and user.
         } catch (error) {
-            Alert.alert('Error', 'Something went wrong. Please try again.');
+            Alert.alert('register Failed', error?.message || 'Something went wrong. Please try again.');
         } finally {
             setLoading(false);
         }

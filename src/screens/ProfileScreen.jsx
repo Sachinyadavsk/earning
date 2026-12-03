@@ -141,7 +141,13 @@ const ProfileScreen = () => {
                             <Text style={s.email}>{profile?.email || 'User@gmail.com'}</Text>
                             <Text style={s.verified}>✓ Verified Account</Text>
                         </View>
+                        <TouchableOpacity onPress={() => navigation.navigate('EditProfile', { profile })}>
+                            <Text style={{ color: "#6C63FF", fontWeight: "700" }}>Edit
+                                <Ionicons name="chevron-forward" size={21} color="#6C63FF" />
+                            </Text>
+                        </TouchableOpacity>
                     </View>
+
                 </Card>
 
                 <Text style={s.section}>Quick Links</Text>
@@ -232,11 +238,11 @@ const s = StyleSheet.create({
     logout: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10, backgroundColor: "#FEE2E2", borderRadius: 14, padding: 16, marginTop: 18 },
     logoutText: { color: "#EF4444", fontWeight: "800", fontSize: 14 },
     version: { textAlign: "center", color: "#94A3B8", fontSize: 11, marginTop: 18 },
-   
-   
-    
-    
-   
+
+
+
+
+
     loader: {
         flex: 1,
         justifyContent: 'center',

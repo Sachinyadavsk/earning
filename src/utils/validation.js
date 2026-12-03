@@ -22,7 +22,7 @@ export const validateLogin = ({ email, password }) => {
     return null;
 };
 
-export const validateRegister = ({ email, password, name }) => {
+export const validateRegister = ({ email, password, name, confirmPassword }) => {
     if (!name.trim()) {
         return 'Name is required';
     }
@@ -41,11 +41,15 @@ export const validateRegister = ({ email, password, name }) => {
     //     return 'Enter a valid mobile number';
     // }
 
-    if (!validatePassword(password)) {
-        return 'Password must contain at least 8 characters';
+    if (!password) {
+        return 'Please enter your password';
     }
 
-    if (password !== data.confirmPassword) {
+    if (password.length < 6) {
+        return 'Password must be at least 6 characters';
+    }
+
+    if (password !== confirmPassword) {
         return 'Passwords do not match';
     }
 
