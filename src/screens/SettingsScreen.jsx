@@ -28,9 +28,12 @@ const SettingsScreen = () => {
         { icon: "person-outline", title: "Personal Information", subtitle: "Manage your profile", route: "Profile" },
         { icon: "card-outline", title: "UPI & PayPal Details", subtitle: "Manage payment methods", route: "PaymentMethods" },
         { icon: "lock-closed-outline", title: "Change Password", subtitle: "Update your password", route: "ChangePassword" },
-        { icon: "help-circle-outline", title: "Help & Support", subtitle: "Get assistance", route: "/" },
-        { icon: "document-text-outline", title: "Terms & Conditions", subtitle: "Read our terms", route: "/" },
-        { icon: "shield-checkmark-outline", title: "Privacy Policy", subtitle: "Your privacy matters", route: "/" },
+        {
+            icon: "notifications-outline",
+            title: "Notifications",
+            subtitle: "View your notifications history",
+            route: "Notifications"
+        },
     ];
 
     //Get Profile API
@@ -128,13 +131,11 @@ const SettingsScreen = () => {
                         </TouchableOpacity>
                     ))}
                 </Card>
-
-                <Text style={s.section}>Support & Legal</Text>
-
                 <Card padding={15}>
                     {menu.slice(3).map((item, index) => (
                         <TouchableOpacity key={index} style={s.menu}
-                            onPress={() => Alert.alert(item.title, "Connect your support or legal page here.")}>
+                            activeOpacity={0.7}
+                            onPress={() => navigation.navigate(item.route)}>
                             <View style={s.menuIcon}>
                                 <Ionicons name={item.icon} size={21} color="#6C63FF" />
                             </View>

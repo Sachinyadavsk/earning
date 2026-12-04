@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
     ActivityIndicator,
@@ -14,12 +15,14 @@ import {
 import BackHeader from "../components/BackHeader";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { userApi } from "../api/userApi";
-import { useAuth } from "../context/AuthContext"; // Change to your actual AuthContext path
+import { useAuth } from "../context/AuthContext";
 
 const PaymentMethodsScreen = () => {
 
     const { token, isAuthenticated } = useAuth();
+
     const [activeTab, setActiveTab] = useState("1");
+
     // Payment values
     const [upiId, setUpiId] = useState("");
     const [paypalEmail, setPaypalEmail] = useState("");
@@ -27,14 +30,14 @@ const PaymentMethodsScreen = () => {
 
     // Existing database record
     const [paymentMethod, setPaymentMethod] = useState(null);
+
     // Loading
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
     // FETCH PAYMENT DETAILS
-
-
     const fetchPaymentMethod = async () => {
+
         if (!token || !isAuthenticated) {
             setPaymentMethod(null);
             setActiveTab("1");
@@ -47,8 +50,9 @@ const PaymentMethodsScreen = () => {
 
         try {
             setLoading(true);
+
             const result = await userApi.fetchPaymentdetails(token);
-            // No saved payment method
+
             if (!result || result.status === false) {
                 setPaymentMethod(null);
                 setActiveTab("1");
@@ -59,6 +63,7 @@ const PaymentMethodsScreen = () => {
             }
 
             const data = result.paymentMethod || result.data;
+
             if (!data || ![1, 2, 3].includes(Number(data.method_id))) {
                 setPaymentMethod(null);
                 setActiveTab("1");
@@ -67,6 +72,7 @@ const PaymentMethodsScreen = () => {
                 setCouponCode("");
                 return;
             }
+
             setPaymentMethod(data);
             setActiveTab(String(data.method_id));
 
@@ -96,34 +102,48 @@ const PaymentMethodsScreen = () => {
         }
     };
 
-
-
     useEffect(() => {
         fetchPaymentMethod();
     }, [token, isAuthenticated]);
 
     // SAVE / UPDATE PAYMENT DETAILS
     const saveDetails = async () => {
+
         if (!token || !isAuthenticated) {
             Alert.alert("Login Required", "Please login to continue.");
             return;
         }
 
         let paymentValue = "";
+
         if (activeTab === "1") {
+
             paymentValue = upiId.trim();
+
             if (!/^[\w.-]+@[\w.-]+$/.test(paymentValue)) {
-                Alert.alert("Invalid UPI ID", "Please enter a valid UPI ID.");
+                Alert.alert(
+                    "Invalid UPI ID",
+                    "Please enter a valid UPI ID."
+                );
                 return;
             }
+
         } else if (activeTab === "2") {
+
             paymentValue = paypalEmail.trim();
+
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paymentValue)) {
-                Alert.alert("Invalid Email", "Please enter a valid PayPal email.");
+                Alert.alert(
+                    "Invalid Email",
+                    "Please enter a valid PayPal email."
+                );
                 return;
             }
+
         } else if (activeTab === "3") {
+
             paymentValue = couponCode.trim();
+
             if (!/^[A-Z0-9_-]{4,20}$/i.test(paymentValue)) {
                 Alert.alert(
                     "Invalid Coupon Code",
@@ -186,69 +206,72 @@ const PaymentMethodsScreen = () => {
                 error.message ||
                 "Something went wrong"
             );
+
         } finally {
             setSaving(false);
         }
     };
 
-
-    // --------------------------------
-    // REUSABLE INPUT
-    // --------------------------------
-
-    const Field = ({
-        label,
-        placeholder,
-        value,
-        onChangeText,
-        ...props
-    }) => (
-        <View style={styles.field}>
-            <Text style={styles.fieldLabel}>{label}</Text>
-            <TextInput
-                style={styles.input}
-                placeholder={placeholder}
-                placeholderTextColor="#A0A8B7"
-                value={value}
-                onChangeText={onChangeText}
-                autoCapitalize="none"
-                editable={!saving}
-                {...props}
-            />
-        </View>
-    );
-
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="dark-content" backgroundColor="#F5F7FB" />
+
+            <StatusBar
+                barStyle="dark-content"
+                backgroundColor="#F5F7FB"
+            />
+
             <BackHeader
                 title="Payment Methods"
                 subtitle="Manage your payment details"
             />
+
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
             >
+
                 {/* HEADER */}
                 <View style={styles.intro}>
+
                     <View style={styles.introIcon}>
-                        <Ionicons name="wallet-outline" size={30} color="#6C63FF" />
+                        <Ionicons
+                            name="wallet-outline"
+                            size={30}
+                            color="#6C63FF"
+                        />
                     </View>
-                    <Text style={styles.title}>Payment Details</Text>
+
+                    <Text style={styles.title}>
+                        Payment Details
+                    </Text>
+
                     <Text style={styles.subtitle}>
                         Select your preferred payment method and enter your details.
                     </Text>
+
                 </View>
 
                 {loading ? (
+
                     <View style={styles.loader}>
-                        <ActivityIndicator size="large" color="#6C63FF" />
-                        <Text style={styles.loadingText}>Loading payment details...</Text>
+                        <ActivityIndicator
+                            size="large"
+                            color="#6C63FF"
+                        />
+
+                        <Text style={styles.loadingText}>
+                            Loading payment details...
+                        </Text>
                     </View>
+
                 ) : (
+
                     <>
+
                         {/* PAYMENT TABS */}
                         <View style={styles.tabs}>
+
+                            {/* UPI TAB */}
                             <TouchableOpacity
                                 style={[
                                     styles.tab,
@@ -270,8 +293,10 @@ const PaymentMethodsScreen = () => {
                                 ]}>
                                     UPI ID
                                 </Text>
+
                             </TouchableOpacity>
 
+                            {/* PAYPAL TAB */}
                             <TouchableOpacity
                                 style={[
                                     styles.tab,
@@ -293,8 +318,10 @@ const PaymentMethodsScreen = () => {
                                 ]}>
                                     PayPal
                                 </Text>
+
                             </TouchableOpacity>
 
+                            {/* COUPON TAB */}
                             <TouchableOpacity
                                 style={[
                                     styles.tab,
@@ -304,84 +331,188 @@ const PaymentMethodsScreen = () => {
                                 disabled={saving}
                             >
 
-                                <Ionicons name="ticket-outline" size={19} color={activeTab === "3" ? "#6C63FF" : "#8993A4"} />
-                                <Text style={[styles.tabText, activeTab === "3" && styles.activeTabText]}>Coupon</Text>
+                                <Ionicons
+                                    name="ticket-outline"
+                                    size={19}
+                                    color={activeTab === "3" ? "#6C63FF" : "#8993A4"}
+                                />
+
+                                <Text style={[
+                                    styles.tabText,
+                                    activeTab === "3" && styles.activeTabText
+                                ]}>
+                                    Coupon
+                                </Text>
+
                             </TouchableOpacity>
+
                         </View>
 
                         {/* SAVED STATUS */}
                         {paymentMethod && (
+
                             <View style={styles.savedStatus}>
-                                <Ionicons name="checkmark-circle" size={19} color="#16A34A" />
-                                <Text style={styles.savedStatusText}>Payment details saved</Text>
+
+                                <Ionicons
+                                    name="checkmark-circle"
+                                    size={19}
+                                    color="#16A34A"
+                                />
+
+                                <Text style={styles.savedStatusText}>
+                                    Payment details saved
+                                </Text>
+
                             </View>
+
                         )}
 
                         {/* UPI FORM */}
                         {activeTab === "1" && (
+
                             <View style={styles.formCard}>
+
                                 <View style={styles.formHeading}>
-                                    <Ionicons name="qr-code-outline" size={25} color="#7C3AED" />
+
+                                    <Ionicons
+                                        name="qr-code-outline"
+                                        size={25}
+                                        color="#7C3AED"
+                                    />
+
                                     <View>
-                                        <Text style={styles.formTitle}>UPI Details</Text>
-                                        <Text style={styles.formSubtitle}>Enter your UPI ID</Text>
+                                        <Text style={styles.formTitle}>
+                                            UPI Details
+                                        </Text>
+
+                                        <Text style={styles.formSubtitle}>
+                                            Enter your UPI ID
+                                        </Text>
                                     </View>
+
                                 </View>
 
-                                <Field
-                                    label="UPI ID"
-                                    placeholder="example@okaxis"
-                                    value={upiId}
-                                    onChangeText={setUpiId}
-                                    keyboardType="email-address"
-                                />
+                                {/* UPI INPUT */}
+                                <View style={styles.field}>
+
+                                    <Text style={styles.fieldLabel}>
+                                        UPI ID
+                                    </Text>
+
+                                    <TextInput
+                                        style={styles.input}
+                                        placeholder="example@okaxis"
+                                        placeholderTextColor="#A0A8B7"
+                                        value={upiId}
+                                        onChangeText={setUpiId}
+                                        autoCapitalize="none"
+                                        autoCorrect={false}
+                                        keyboardType="email-address"
+                                        editable={!saving}
+                                    />
+
+                                </View>
+
                             </View>
+
                         )}
 
                         {/* PAYPAL FORM */}
-
                         {activeTab === "2" && (
+
                             <View style={styles.formCard}>
+
                                 <View style={styles.formHeading}>
-                                    <Ionicons name="logo-paypal" size={25} color="#2563EB" />
+
+                                    <Ionicons
+                                        name="logo-paypal"
+                                        size={25}
+                                        color="#2563EB"
+                                    />
+
                                     <View>
-                                        <Text style={styles.formTitle}>PayPal Details</Text>
+                                        <Text style={styles.formTitle}>
+                                            PayPal Details
+                                        </Text>
+
                                         <Text style={styles.formSubtitle}>
                                             Enter your PayPal email
                                         </Text>
                                     </View>
+
                                 </View>
 
-                                <Field
-                                    label="PayPal Email"
-                                    placeholder="example@gmail.com"
-                                    value={paypalEmail}
-                                    onChangeText={setPaypalEmail}
-                                    keyboardType="email-address"
-                                />
+                                {/* PAYPAL INPUT */}
+                                <View style={styles.field}>
+
+                                    <Text style={styles.fieldLabel}>
+                                        PayPal Email
+                                    </Text>
+
+                                    <TextInput
+                                        style={styles.input}
+                                        placeholder="example@gmail.com"
+                                        placeholderTextColor="#A0A8B7"
+                                        value={paypalEmail}
+                                        onChangeText={setPaypalEmail}
+                                        autoCapitalize="none"
+                                        autoCorrect={false}
+                                        keyboardType="email-address"
+                                        editable={!saving}
+                                    />
+
+                                </View>
+
                             </View>
+
                         )}
 
                         {/* COUPON FORM */}
                         {activeTab === "3" && (
+
                             <View style={styles.formCard}>
+
                                 <View style={styles.formHeading}>
-                                    <Ionicons name="ticket-outline" size={25} color="#2563EB" />
+
+                                    <Ionicons
+                                        name="ticket-outline"
+                                        size={25}
+                                        color="#2563EB"
+                                    />
+
                                     <View>
-                                        <Text style={styles.formTitle}>Coupon Code</Text>
-                                        <Text style={styles.formSubtitle}>Enter your Coupon Code</Text>
+                                        <Text style={styles.formTitle}>
+                                            Coupon Code
+                                        </Text>
+
+                                        <Text style={styles.formSubtitle}>
+                                            Enter your Coupon Code
+                                        </Text>
                                     </View>
+
                                 </View>
 
-                                <Field
-                                    label="Coupon Code"
-                                    placeholder="45635224sdd"
-                                    value={couponCode}
-                                    onChangeText={setCouponCode}
-                                    keyboardType="default"
-                                    autoCapitalize="characters"
-                                    autoCorrect={false}
-                                />
+                                {/* COUPON INPUT */}
+                                <View style={styles.field}>
+
+                                    <Text style={styles.fieldLabel}>
+                                        Coupon Code
+                                    </Text>
+
+                                    <TextInput
+                                        style={styles.input}
+                                        placeholder="45635224sdd"
+                                        placeholderTextColor="#A0A8B7"
+                                        value={couponCode}
+                                        onChangeText={setCouponCode}
+                                        keyboardType="default"
+                                        autoCapitalize="characters"
+                                        autoCorrect={false}
+                                        editable={!saving}
+                                    />
+
+                                </View>
+
                             </View>
 
                         )}
@@ -398,9 +529,20 @@ const PaymentMethodsScreen = () => {
                         >
 
                             {saving ? (
-                                <ActivityIndicator size="small" color="#FFFFFF" />
+
+                                <ActivityIndicator
+                                    size="small"
+                                    color="#FFFFFF"
+                                />
+
                             ) : (
-                                <Ionicons name="save-outline" size={20} color="#FFFFFF" />
+
+                                <Ionicons
+                                    name="save-outline"
+                                    size={20}
+                                    color="#FFFFFF"
+                                />
+
                             )}
 
                             <Text style={styles.saveButtonText}>
@@ -411,10 +553,12 @@ const PaymentMethodsScreen = () => {
                                         : "Save Payment Method"
                                 }
                             </Text>
+
                         </TouchableOpacity>
 
                         {/* SECURITY */}
                         <View style={styles.securityCard}>
+
                             <Ionicons
                                 name="shield-checkmark-outline"
                                 size={22}
@@ -422,17 +566,25 @@ const PaymentMethodsScreen = () => {
                             />
 
                             <View style={{ flex: 1 }}>
+
                                 <Text style={styles.securityTitle}>
                                     Your details are protected
                                 </Text>
+
                                 <Text style={styles.securitySubtitle}>
                                     Never share your UPI PIN or PayPal password.
                                 </Text>
+
                             </View>
+
                         </View>
+
                     </>
+
                 )}
+
             </ScrollView>
+
         </View>
     );
 };
@@ -440,10 +592,7 @@ const PaymentMethodsScreen = () => {
 export default PaymentMethodsScreen;
 
 
-// --------------------------------
 // STYLES
-// --------------------------------
-
 const styles = StyleSheet.create({
 
     container: {
@@ -582,15 +731,15 @@ const styles = StyleSheet.create({
     },
 
     saveButton: {
-        height: 55,
+        height: 50,
         backgroundColor: "#6C63FF",
         borderRadius: 14,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
         gap: 9,
-        marginTop: 22,
-        marginBottom: 20,
+        marginTop: 15,
+        marginBottom: 8,
     },
 
     saveButtonText: {
@@ -606,11 +755,11 @@ const styles = StyleSheet.create({
     securityCard: {
         flexDirection: "row",
         alignItems: "flex-start",
-        gap: 12,
+        gap: 6,
         backgroundColor: "#FFFFFF",
         padding: 15,
         borderRadius: 14,
-        marginBottom: 30,
+        marginBottom: 8,
         borderWidth: 1,
         borderColor: "#EDF0F5",
     },

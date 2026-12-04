@@ -23,6 +23,7 @@ import { userApi } from '../api/userApi';
 
 const EditProfileScreen = ({ navigation, route }) => {
     const { token, isAuthenticated } = useAuth();
+
     const profile = route?.params?.profile || {};
 
     const [name, setName] = useState(profile.name || '');
@@ -36,14 +37,14 @@ const EditProfileScreen = ({ navigation, route }) => {
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState({});
 
-    // Profile details - read only
+    // Read-only profile information
     const email = profile.email || '';
     const countryISO = profile.location || '';
     const accountIP = profile.ip || '';
     const joinedOn = profile.timestamp || '';
     const status = profile.status;
 
-    // Get user initials
+    // Get initials
     const getInitials = (value) => {
         return (
             value
@@ -59,10 +60,13 @@ const EditProfileScreen = ({ navigation, route }) => {
     // Format joined date
     const formatDate = (date) => {
         if (!date) return 'Not available';
+
         const parsedDate = new Date(date);
+
         if (Number.isNaN(parsedDate.getTime())) {
             return date;
         }
+
         return parsedDate.toLocaleDateString('en-IN', {
             day: '2-digit',
             month: 'short',
@@ -73,48 +77,59 @@ const EditProfileScreen = ({ navigation, route }) => {
     // Form validation
     const validateForm = () => {
         let newErrors = {};
+
         if (!name.trim()) {
             newErrors.name = 'Please enter your name';
         }
+
         if (!phoneLocked && phone.trim()) {
             if (!/^[0-9+\-\s()]{7,20}$/.test(phone.trim())) {
                 newErrors.phone = 'Please enter a valid phone number';
             }
         }
+
         setErrors(newErrors);
+
         return Object.keys(newErrors).length === 0;
     };
 
     // Save profile
     const handleSave = async () => {
-
         if (!token || !isAuthenticated) {
-            Alert.alert("Login Required", "Please login to continue.");
+            Alert.alert(
+                'Login Required',
+                'Please login to continue.'
+            );
             return;
         }
 
         if (!validateForm()) return;
+
         try {
             setLoading(true);
-            // Name can be updated anytime
+
             const profileData = {
                 name: name.trim(),
             };
+
             // Phone can only be added once
             if (!phoneLocked && phone.trim()) {
                 profileData.phone = phone.trim();
             }
-            console.log('Profile Update:', profileData);
 
-            const response = await userApi.updateProfile(token, profileData);
+            const response = await userApi.updateProfile(
+                token,
+                profileData
+            );
 
-            // Demo success handling.
-            // Move this after successful API response.
+            // Lock phone after successful API response
             if (!phoneLocked && phone.trim()) {
                 setPhoneLocked(true);
             }
 
-            Alert.alert('Success', 'Your profile has been updated successfully.',
+            Alert.alert(
+                'Success',
+                'Your profile has been updated successfully.',
                 [
                     {
                         text: 'OK',
@@ -125,85 +140,34 @@ const EditProfileScreen = ({ navigation, route }) => {
 
         } catch (error) {
             console.log('Update Profile Error:', error);
-            Alert.alert('Error', 'Unable to update profile. Please try again.');
+
+            Alert.alert(
+                'Error',
+                'Unable to update profile. Please try again.'
+            );
+
         } finally {
             setLoading(false);
         }
     };
-
-    // Reusable input component
-    const FormInput = ({
-        label,
-        value,
-        onChangeText,
-        placeholder,
-        icon,
-        error,
-        editable = true,
-        keyboardType = 'default',
-        hint,
-    }) => (
-        <View style={styles.inputGroup}>
-            <Text style={styles.label}>{label}</Text>
-
-            <View
-                style={[
-                    styles.inputContainer,
-                    !editable && styles.readOnlyInput,
-                    error && styles.inputError,
-                ]}
-            >
-                <Ionicons
-                    name={icon}
-                    size={20}
-                    color={Colors.secondary}
-                    style={styles.inputIcon}
-                />
-
-                <TextInput
-                    value={value}
-                    onChangeText={onChangeText}
-                    placeholder={placeholder}
-                    placeholderTextColor="#A5A8B6"
-                    style={styles.input}
-                    keyboardType={keyboardType}
-                    editable={editable}
-                    autoCapitalize={
-                        keyboardType === 'email-address'
-                            ? 'none'
-                            : 'sentences'
-                    }
-                />
-
-                {!editable && (
-                    <Ionicons
-                        name="lock-closed-outline"
-                        size={17}
-                        color={Colors.secondary}
-                    />
-                )}
-            </View>
-
-            {error ? (
-                <Text style={styles.errorText}>{error}</Text>
-            ) : null}
-
-            {hint ? (
-                <Text style={styles.hintText}>{hint}</Text>
-            ) : null}
-
-        </View>
-    );
 
     // Read-only information row
     const InfoRow = ({ label, value, icon }) => (
         <View style={styles.infoRow}>
             <View style={styles.infoRowLeft}>
                 <View style={styles.infoRowIcon}>
-                    <Ionicons name={icon} size={19} color={Colors.primary} />
+                    <Ionicons
+                        name={icon}
+                        size={19}
+                        color={Colors.primary}
+                    />
                 </View>
-                <Text style={styles.infoRowLabel}>{label}</Text>
+
+                <Text style={styles.infoRowLabel}>
+                    {label}
+                </Text>
             </View>
+
             <Text style={styles.infoRowValue} numberOfLines={2}>
                 {value || 'Not available'}
             </Text>
@@ -211,8 +175,15 @@ const EditProfileScreen = ({ navigation, route }) => {
     );
 
     return (
-        <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-            <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+        <SafeAreaView
+            style={styles.safeArea}
+            edges={['top', 'bottom']}
+        >
+            <StatusBar
+                barStyle="dark-content"
+                backgroundColor={Colors.background}
+            />
+
             <KeyboardAvoidingView
                 style={{ flex: 1 }}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -232,12 +203,19 @@ const EditProfileScreen = ({ navigation, route }) => {
 
                     {/* Profile Section */}
                     <View style={styles.profileSection}>
+
                         <View style={styles.avatarContainer}>
                             <View style={styles.avatar}>
-                                <Text style={styles.avatarText}>{getInitials(name)}</Text>
+                                <Text style={styles.avatarText}>
+                                    {getInitials(name)}
+                                </Text>
                             </View>
                         </View>
-                        <Text style={styles.profileName}>{name || 'Your Name'}</Text>
+
+                        <Text style={styles.profileName}>
+                            {name || 'Your Name'}
+                        </Text>
+
                         <View style={styles.statusContainer}>
                             <View
                                 style={[
@@ -262,7 +240,9 @@ const EditProfileScreen = ({ navigation, route }) => {
                                     },
                                 ]}
                             >
-                                {status == '1' ? 'Active Account' : 'Inactive Account'}
+                                {status == '1'
+                                    ? 'Active Account'
+                                    : 'Inactive Account'}
                             </Text>
 
                             <Ionicons
@@ -279,111 +259,260 @@ const EditProfileScreen = ({ navigation, route }) => {
                                 }
                             />
                         </View>
-                        <Text style={styles.profileSubtitle}>Manage your account information</Text>
+
+                        <Text style={styles.profileSubtitle}>
+                            Manage your account information
+                        </Text>
+
                     </View>
 
-                    {/* Editable Information */}
+                    {/* Personal Information */}
                     <View style={styles.section}>
+
                         <View style={styles.sectionHeader}>
-                            <Ionicons name="person-outline" size={20} color={Colors.primary} />
-                            <Text style={styles.sectionTitle}>Personal Information</Text>
+                            <Ionicons
+                                name="person-outline"
+                                size={20}
+                                color={Colors.primary}
+                            />
+
+                            <Text style={styles.sectionTitle}>
+                                Personal Information
+                            </Text>
                         </View>
 
-                        {/* Name - Editable Anytime */}
-                        <FormInput
-                            label="Full Name"
-                            value={name}
-                            onChangeText={(value) => {
-                                setName(value);
+                        {/* Full Name */}
+                        <View style={styles.inputGroup}>
+                            <Text style={styles.label}>
+                                Full Name
+                            </Text>
 
-                                if (errors.name) {
-                                    setErrors(prev => ({
-                                        ...prev,
-                                        name: '',
-                                    }));
-                                }
-                            }}
-                            placeholder="Enter your full name"
-                            icon="person-outline"
-                            error={errors.name}
-                            editable={true}
-                        />
+                            <View
+                                style={[
+                                    styles.inputContainer,
+                                    errors.name && styles.inputError,
+                                ]}
+                            >
+                                <Ionicons
+                                    name="person-outline"
+                                    size={20}
+                                    color={Colors.secondary}
+                                    style={styles.inputIcon}
+                                />
 
-                        {/* Email - Read Only */}
-                        <FormInput
-                            label="Email Address"
-                            value={email}
-                            placeholder="Email address"
-                            icon="mail-outline"
-                            editable={false}
-                        />
+                                <TextInput
+                                    value={name}
+                                    onChangeText={(value) => {
+                                        setName(value);
 
-                        {/* Phone - One Time Editable */}
-                        <FormInput
-                            label="Phone Number"
-                            value={phone}
-                            onChangeText={(value) => {
-                                setPhone(value);
+                                        if (errors.name) {
+                                            setErrors(prev => ({
+                                                ...prev,
+                                                name: '',
+                                            }));
+                                        }
+                                    }}
+                                    placeholder="Enter your full name"
+                                    placeholderTextColor="#A5A8B6"
+                                    style={styles.input}
+                                    editable={true}
+                                    autoCapitalize="words"
+                                />
+                            </View>
 
-                                if (errors.phone) {
-                                    setErrors(prev => ({
-                                        ...prev,
-                                        phone: '',
-                                    }));
-                                }
-                            }}
-                            placeholder={
-                                phoneLocked
-                                    ? 'Phone number added'
-                                    : 'Enter your phone number'
-                            }
-                            icon="call-outline"
-                            keyboardType="phone-pad"
-                            error={errors.phone}
-                            editable={!phoneLocked}
-                            hint={
-                                phoneLocked
+                            {errors.name ? (
+                                <Text style={styles.errorText}>
+                                    {errors.name}
+                                </Text>
+                            ) : null}
+                        </View>
+
+                        {/* Email Address */}
+                        <View style={styles.inputGroup}>
+                            <Text style={styles.label}>
+                                Email Address
+                            </Text>
+
+                            <View
+                                style={[
+                                    styles.inputContainer,
+                                    styles.readOnlyInput,
+                                ]}
+                            >
+                                <Ionicons
+                                    name="mail-outline"
+                                    size={20}
+                                    color={Colors.secondary}
+                                    style={styles.inputIcon}
+                                />
+
+                                <TextInput
+                                    value={email}
+                                    placeholder="Email address"
+                                    placeholderTextColor="#A5A8B6"
+                                    style={styles.input}
+                                    editable={false}
+                                    keyboardType="email-address"
+                                    autoCapitalize="none"
+                                />
+
+                                <Ionicons
+                                    name="lock-closed-outline"
+                                    size={17}
+                                    color={Colors.secondary}
+                                />
+                            </View>
+                        </View>
+
+                        {/* Phone Number */}
+                        <View style={styles.inputGroup}>
+                            <Text style={styles.label}>
+                                Phone Number
+                            </Text>
+
+                            <View
+                                style={[
+                                    styles.inputContainer,
+                                    phoneLocked && styles.readOnlyInput,
+                                    errors.phone && styles.inputError,
+                                ]}
+                            >
+                                <Ionicons
+                                    name="call-outline"
+                                    size={20}
+                                    color={Colors.secondary}
+                                    style={styles.inputIcon}
+                                />
+
+                                <TextInput
+                                    value={phone}
+                                    onChangeText={(value) => {
+                                        setPhone(value);
+
+                                        if (errors.phone) {
+                                            setErrors(prev => ({
+                                                ...prev,
+                                                phone: '',
+                                            }));
+                                        }
+                                    }}
+                                    placeholder={
+                                        phoneLocked
+                                            ? 'Phone number added'
+                                            : 'Enter your phone number'
+                                    }
+                                    placeholderTextColor="#A5A8B6"
+                                    style={styles.input}
+                                    keyboardType="phone-pad"
+                                    editable={!phoneLocked}
+                                />
+
+                                {phoneLocked && (
+                                    <Ionicons
+                                        name="lock-closed-outline"
+                                        size={17}
+                                        color={Colors.secondary}
+                                    />
+                                )}
+                            </View>
+
+                            {errors.phone ? (
+                                <Text style={styles.errorText}>
+                                    {errors.phone}
+                                </Text>
+                            ) : null}
+
+                            <Text style={styles.hintText}>
+                                {phoneLocked
                                     ? 'Phone number cannot be changed once added.'
-                                    : 'You can add your phone number only once.'
-                            }
-                        />
+                                    : 'You can add your phone number only once.'}
+                            </Text>
+                        </View>
 
                     </View>
 
-                    {/* Account Details - Read Only */}
+                    {/* Account Information */}
                     <View style={styles.section}>
+
                         <View style={styles.sectionHeader}>
-                            <Ionicons name="shield-checkmark-outline" size={20} color={Colors.primary} />
-                            <Text style={styles.sectionTitle}> Account Information</Text>
+                            <Ionicons
+                                name="shield-checkmark-outline"
+                                size={20}
+                                color={Colors.primary}
+                            />
+
+                            <Text style={styles.sectionTitle}>
+                                Account Information
+                            </Text>
                         </View>
-                        <InfoRow label="Country ISO" value={countryISO} icon="globe-outline" />
+
+                        <InfoRow
+                            label="Country ISO"
+                            value={countryISO}
+                            icon="globe-outline"
+                        />
+
                         <View style={styles.rowDivider} />
-                        <InfoRow label="Account IP" value={accountIP} icon="wifi-outline" />
+
+                        <InfoRow
+                            label="Account IP"
+                            value={accountIP}
+                            icon="wifi-outline"
+                        />
+
                         <View style={styles.rowDivider} />
-                        <InfoRow label="Joined On" value={formatDate(joinedOn)} icon="calendar-outline" />
+
+                        <InfoRow
+                            label="Joined On"
+                            value={formatDate(joinedOn)}
+                            icon="calendar-outline"
+                        />
+
                         <View style={styles.rowDivider} />
-                        <InfoRow label="Account Status" value={status == '1' ? 'Active' : 'Inactive'}
-                            icon="checkmark-circle-outline" />
+
+                        <InfoRow
+                            label="Account Status"
+                            value={
+                                status == '1'
+                                    ? 'Active'
+                                    : 'Inactive'
+                            }
+                            icon="checkmark-circle-outline"
+                        />
+
                     </View>
 
                     {/* Security Information */}
                     <View style={styles.infoCard}>
+
                         <View style={styles.infoIcon}>
-                            <Ionicons name="lock-closed-outline" size={22} color={Colors.primary} />
+                            <Ionicons
+                                name="lock-closed-outline"
+                                size={22}
+                                color={Colors.primary}
+                            />
                         </View>
+
                         <View style={{ flex: 1 }}>
-                            <Text style={styles.infoTitle}>Your information is safe</Text>
+                            <Text style={styles.infoTitle}>
+                                Your information is safe
+                            </Text>
+
                             <Text style={styles.infoDescription}>
                                 Your account information is protected.
                                 Only permitted profile details can be changed.
                             </Text>
                         </View>
+
                     </View>
+
                     <View style={{ height: 25 }} />
+
                 </ScrollView>
 
                 {/* Save Button */}
                 <View style={styles.bottomContainer}>
+
                     <TouchableOpacity
                         style={[
                             styles.saveButton,
@@ -397,12 +526,21 @@ const EditProfileScreen = ({ navigation, route }) => {
                             <ActivityIndicator color={Colors.white} />
                         ) : (
                             <>
-                                <Text style={styles.saveButtonText}>Save Changes</Text>
-                                <Ionicons name="arrow-forward" size={19} color={Colors.white} />
+                                <Text style={styles.saveButtonText}>
+                                    Save Changes
+                                </Text>
+
+                                <Ionicons
+                                    name="arrow-forward"
+                                    size={19}
+                                    color={Colors.white}
+                                />
                             </>
                         )}
                     </TouchableOpacity>
+
                 </View>
+
             </KeyboardAvoidingView>
         </SafeAreaView>
     );

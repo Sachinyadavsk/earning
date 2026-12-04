@@ -25,6 +25,14 @@ import Colors from '../theme/Color';
 import QuickScreen from '../screens/QuickScreen';
 import ChangePasswordScreen from '../screens/ChangePasswordScreen';
 import EditProfileScreen from '../screens/EditProfileScreen';
+import NotificationsScreen from '../screens/NotificationsScreen';
+
+// pages 
+
+import ContactUsScreen from '../screens/pages/ContactUsScreen';
+import HelpScreen from '../screens/pages/HelpScreen';
+import PrivacyPolicyScreen from '../screens/pages/PrivacyPolicyScreen';
+import TermsConditionsScreen from '../screens/pages/TermsConditionsScreen'
 
 
 const Tab = createBottomTabNavigator();
@@ -136,6 +144,15 @@ const AppStack = () => {
                     <Stack.Screen name="Profile" component={ProfileScreen} />
                     <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
                     <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+                    <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ headerShown: false }} />
+                    <Stack.Screen name="ContactUs" component={ContactUsScreen} />
+                    <Stack.Screen name="Help" component={HelpScreen} />
+                    <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
+                    <Stack.Screen name="TermsConditions" component={TermsConditionsScreen} />
+
+
+
+
 
                 </>
             ) : (

@@ -16,22 +16,59 @@ import { useNavigation } from "@react-navigation/native";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { userApi } from "../api/userApi";
 import { useAuth } from '../context/AuthContext';
+import Colors from "../theme/Color";
 
 const ProfileScreen = () => {
     const { logout } = useAuth();
     const navigation = useNavigation();
-    const [notifications, setNotifications] = useState(true);
 
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(true);
     const [profile, setProfile] = useState(null);
 
     const menu = [
-        { icon: "settings-outline", title: "Settings", subtitle: "Manage your account preferences", route: "Settings" },
-        { icon: "share-outline", title: "Refer", subtitle: "Refer friends and earn rewards", route: "Refer" },
-        { icon: "list-outline", title: "Transactions", subtitle: "View your transaction history", route: "Transactions" },
-        { icon: "help-circle-outline", title: "Contact Support", subtitle: "Get help with your account", route: "/" },
-        { icon: "document-text-outline", title: "Report an Issue", subtitle: "Report a problem or bug", route: "/" },
+        {
+            icon: "settings-outline",
+            title: "Settings",
+            subtitle: "Manage your account preferences",
+            route: "Settings"
+        },
+        {
+            icon: "gift-outline",
+            title: "Refer",
+            subtitle: "Refer friends and earn rewards",
+            route: "Refer"
+        },
+        {
+            icon: "receipt-outline",
+            title: "Transactions",
+            subtitle: "View your transaction history",
+            route: "Transactions"
+        },
+        {
+            icon: "headset-outline",
+            title: "Contact Us",
+            subtitle: "Get in touch with our support team",
+            route: "ContactUs"
+        },
+        {
+            icon: "help-circle-outline",
+            title: "Get Help",
+            subtitle: "Get help or report a problem",
+            route: "Help"
+        },
+        {
+            icon: "shield-checkmark-outline",
+            title: "Privacy Policy",
+            subtitle: "Read our privacy and data protection policy",
+            route: "PrivacyPolicy"
+        },
+        {
+            icon: "document-text-outline",
+            title: "Terms & Conditions",
+            subtitle: "Read our terms and conditions",
+            route: "TermsConditions"
+        },
     ];
 
     //Get Profile API
@@ -92,6 +129,18 @@ const ProfileScreen = () => {
             ]
         );
     };
+    // Get initials
+    const getInitials = (value) => {
+        return (
+            value
+                ?.trim()
+                ?.split(/\s+/)
+                .filter(Boolean)
+                .map(word => word.charAt(0).toUpperCase())
+                .slice(0, 2)
+                .join('') || 'U'
+        );
+    };
 
     // Loading condition
     if (loading) {
@@ -124,35 +173,87 @@ const ProfileScreen = () => {
                     />
                 }
             >
-                <Card padding={18}>
-                    <View style={s.profile}>
+
+                {/* Profile Section */}
+                <View style={s.profileSection}>
+
+                    <View style={s.avatarContainer}>
                         <View style={s.avatar}>
                             <Text style={s.avatarText}>
-                                {profile?.name
-                                    ?.trim()
-                                    ?.split(/\s+/)
-                                    .map(name => name.charAt(0).toUpperCase())
-                                    .slice(0, 2)
-                                    .join('') || 'U'}
+                                {getInitials(profile?.name)}
                             </Text>
                         </View>
-                        <View style={{ flex: 1 }}>
-                            <Text style={s.name}> {profile?.name || 'User'}</Text>
-                            <Text style={s.email}>{profile?.email || 'User@gmail.com'}</Text>
-                            <Text style={s.verified}>✓ Verified Account</Text>
-                        </View>
-                        <TouchableOpacity onPress={() => navigation.navigate('EditProfile', { profile })}>
-                            <Text style={{ color: "#6C63FF", fontWeight: "700" }}>Edit
-                                <Ionicons name="chevron-forward" size={21} color="#6C63FF" />
-                            </Text>
-                        </TouchableOpacity>
                     </View>
 
-                </Card>
+                    <Text style={s.profileName}>
+                        {profile?.name || 'Your Name'}
+                    </Text>
+
+                    <View style={s.statusContainer}>
+                        <View
+                            style={[
+                                s.statusDot,
+                                {
+                                    backgroundColor:
+                                        profile?.status == '1'
+                                            ? Colors.success
+                                            : Colors.danger,
+                                },
+                            ]}
+                        />
+
+                        <Text
+                            style={[
+                                s.profileStatus,
+                                {
+                                    color:
+                                        profile?.status == '1'
+                                            ? Colors.success
+                                            : Colors.danger,
+                                },
+                            ]}
+                        >
+                            {profile?.status == '1'
+                                ? 'Active Account'
+                                : 'Inactive Account'}
+                        </Text>
+
+                        <Ionicons
+                            name={
+                                profile?.status == '1'
+                                    ? 'checkmark-circle'
+                                    : 'close-circle'
+                            }
+                            size={17}
+                            color={
+                                profile?.status == '1'
+                                    ? Colors.success
+                                    : Colors.danger
+                            }
+                        />
+                    </View>
+
+                    <Text style={s.profileSubtitle}>
+                        Manage your account information
+                    </Text>
+
+                </View>
 
                 <Text style={s.section}>Quick Links</Text>
-
                 <Card padding={15}>
+                    <TouchableOpacity style={s.menu}
+                        activeOpacity={0.7}
+                        onPress={() => navigation.navigate('EditProfile', { profile })}>
+                        <View style={s.menuIcon}>
+                            <Ionicons name="create-outline" size={21} color="#6C63FF" />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={s.menuTitle}>Edit Profile</Text>
+                            <Text style={s.menuSubtitle}></Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
+                    </TouchableOpacity>
+
                     {menu.slice(0, 3).map((item, index) => (
                         <TouchableOpacity key={index} style={s.menu}
                             activeOpacity={0.7}
@@ -169,32 +270,12 @@ const ProfileScreen = () => {
                     ))}
                 </Card>
 
-                <Text style={s.section}>Preferences</Text>
-
-                <Card padding={15}>
-                    <View style={s.menu}>
-                        <View style={s.menuIcon}>
-                            <Ionicons name="notifications-outline" size={21} color="#6C63FF" />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                            <Text style={s.menuTitle}>Push Notifications</Text>
-                            <Text style={s.menuSubtitle}>Receive important updates</Text>
-                        </View>
-                        <Switch
-                            value={notifications}
-                            onValueChange={setNotifications}
-                            trackColor={{ false: "#CBD5E1", true: "#93C5FD" }}
-                            thumbColor={notifications ? "#6C63FF" : "#FFFFFF"}
-                        />
-                    </View>
-                </Card>
 
                 <Text style={s.section}>Support</Text>
-
                 <Card padding={15}>
                     {menu.slice(3).map((item, index) => (
                         <TouchableOpacity key={index} style={s.menu}
-                            onPress={() => Alert.alert(item.title, "Connect your support or legal page here.")}>
+                            onPress={() => navigation.navigate(item.route)}>
                             <View style={s.menuIcon}>
                                 <Ionicons name={item.icon} size={21} color="#6C63FF" />
                             </View>
@@ -225,11 +306,8 @@ const s = StyleSheet.create({
     container: { flex: 1, backgroundColor: "#F5F7FB", marginTop: 45 },
     content: { padding: 18, paddingTop: 10, paddingBottom: 110 },
     profile: { flexDirection: "row", alignItems: "center", gap: 13 },
-    avatar: { width: 57, height: 57, borderRadius: 18, backgroundColor: "#DBEAFE", justifyContent: "center", alignItems: "center" },
-    avatarText: { color: "#6C63FF", fontSize: 21, fontWeight: "900" },
-    name: { color: "#172033", fontSize: 16, fontWeight: "800" },
-    email: { color: "#8490A3", fontSize: 11, marginTop: 4 },
-    verified: { color: "#16A34A", fontSize: 11, fontWeight: "700", marginTop: 5 },
+
+
     section: { fontSize: 16, color: "#172033", fontWeight: "800", marginTop: 15, marginBottom: 10 },
     menu: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: "#EDF0F5" },
     menuIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: "#EFF6FF", alignItems: "center", justifyContent: "center" },
@@ -238,10 +316,6 @@ const s = StyleSheet.create({
     logout: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10, backgroundColor: "#FEE2E2", borderRadius: 14, padding: 16, marginTop: 18 },
     logoutText: { color: "#EF4444", fontWeight: "800", fontSize: 14 },
     version: { textAlign: "center", color: "#94A3B8", fontSize: 11, marginTop: 18 },
-
-
-
-
 
     loader: {
         flex: 1,
@@ -253,5 +327,62 @@ const s = StyleSheet.create({
     loadingText: {
         marginTop: 12,
         color: '#64748b',
+    },
+    profileSection: {
+        alignItems: 'center',
+        paddingVertical: 20,
+        marginBottom: 15,
+    },
+
+    avatarContainer: {
+        marginBottom: 14,
+    },
+
+    avatar: {
+        width: 112,
+        height: 112,
+        borderRadius: 56,
+        backgroundColor: '#E8E9F2',
+        borderWidth: 4,
+        borderColor: Colors.white,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
+    avatarText: {
+        color: Colors.text,
+        fontSize: 38,
+        fontWeight: '700',
+    },
+
+    profileName: {
+        fontSize: 21,
+        fontWeight: '700',
+        color: Colors.text,
+        marginTop: 5,
+    },
+
+    statusContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        marginTop: 8,
+    },
+
+    statusDot: {
+        width: 7,
+        height: 7,
+        borderRadius: 4,
+    },
+
+    profileStatus: {
+        fontSize: 13,
+        fontWeight: '600',
+    },
+
+    profileSubtitle: {
+        fontSize: 13,
+        color: Colors.secondary,
+        marginTop: 8,
     },
 });

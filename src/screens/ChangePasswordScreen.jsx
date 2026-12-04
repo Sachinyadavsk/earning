@@ -18,17 +18,18 @@ import { useAuth } from "../context/AuthContext";
 import { userApi } from "../api/userApi";
 
 const ChangePasswordScreen = () => {
+
     const { token, isAuthenticated } = useAuth();
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-
     const [showCurrent, setShowCurrent] = useState(false);
     const [showNew, setShowNew] = useState(false);
     const [showConfirm, setShowConfirm] = useState(false);
+
     const [loading, setLoading] = useState(false);
 
-
+    // SAVE PASSWORD
     const savePassword = async () => {
         if (!token || !isAuthenticated) {
             Alert.alert("Login Required", "Please login to continue.");
@@ -41,17 +42,26 @@ const ChangePasswordScreen = () => {
         }
 
         if (newPassword.length < 8) {
-            Alert.alert("Weak Password", "Password must be at least 8 characters.");
+            Alert.alert(
+                "Weak Password",
+                "Password must be at least 8 characters."
+            );
             return;
         }
 
         if (newPassword !== confirmPassword) {
-            Alert.alert("Password Mismatch", "New passwords do not match.");
+            Alert.alert(
+                "Password Mismatch",
+                "New passwords do not match."
+            );
             return;
         }
 
         if (currentPassword === newPassword) {
-            Alert.alert("Invalid Password", "New password must be different.");
+            Alert.alert(
+                "Invalid Password",
+                "New password must be different."
+            );
             return;
         }
 
@@ -61,118 +71,67 @@ const ChangePasswordScreen = () => {
             const profileData = {
                 password: currentPassword,
                 new_password: newPassword,
-                confirm_password: confirmPassword
+                confirm_password: confirmPassword,
             };
 
             const response = await userApi.changePassword(token, profileData);
 
-            if (response.data.status) {
-                Alert.alert("Success", response.data.message);
+            console.log("Password API Response:", response);
+
+            if (response?.status === true || response?.status === "success") {
+                Alert.alert(
+                    "Success",
+                    response.message || "Password changed successfully."
+                );
 
                 setCurrentPassword("");
                 setNewPassword("");
                 setConfirmPassword("");
             } else {
-                Alert.alert("Failed", response.data.message);
+                Alert.alert(
+                    "Error",
+                    response?.message || "Unable to change password."
+                );
             }
 
         } catch (error) {
-            console.log("Change Password Error:", error);
+            console.log(
+                "Change Password Error:",
+                error.response?.data || error.message
+            );
+
             Alert.alert(
                 "Error",
-                error.response?.data?.message || "Unable to change password."
+                error.response?.data?.message ||
+                "Something went wrong. Please try again."
             );
         } finally {
             setLoading(false);
         }
     };
 
-    // Loading condition
-    if (loading) {
-        return (
-            <View style={styles.loader}>
-                <ActivityIndicator
-                    size="large"
-                    color="#6C63FF"
-                />
-                <Text style={styles.loadingText}>
-                    Loading profile...
-                </Text>
-            </View>
-        );
-    }
-
-    const PasswordField = ({
-        label,
-        placeholder,
-        value,
-        onChangeText,
-        visible,
-        onToggle
-    }) => (
-        <View style={styles.field}>
-            <Text style={styles.label}>{label}</Text>
-
-            <View style={styles.inputBox}>
-                <Ionicons
-                    name="lock-closed-outline"
-                    size={19}
-                    color="#94A3B8"
-                />
-
-                <TextInput
-                    style={styles.input}
-                    placeholder={placeholder}
-                    placeholderTextColor="#A0A8B7"
-                    value={value}
-                    onChangeText={onChangeText}
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                />
-
-                <TouchableOpacity onPress={onToggle}>
-                    <Ionicons
-                        name={visible ? "eye-off-outline" : "eye-outline"}
-                        size={21}
-                        color="#8993A4"
-                    />
-                </TouchableOpacity>
-            </View>
-        </View>
-    );
-
     return (
         <View style={styles.container}>
-
             <BackHeader
                 title="Change Password"
                 subtitle="Update your account password"
             />
-
             <StatusBar
                 barStyle="dark-content"
                 backgroundColor="#F5F7FB"
             />
-
             <ScrollView
                 showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
                 contentContainerStyle={styles.content}
             >
 
                 {/* HEADER */}
                 <View style={styles.header}>
                     <View style={styles.iconBox}>
-                        <Ionicons
-                            name="shield-checkmark-outline"
-                            size={35}
-                            color="#6C63FF"
-                        />
+                        <Ionicons name="shield-checkmark-outline" size={35} color="#6C63FF" />
                     </View>
-
-                    <Text style={styles.title}>
-                        Create New Password
-                    </Text>
-
+                    <Text style={styles.title}> Create New Password</Text>
                     <Text style={styles.subtitle}>
                         Keep your account secure by updating your password regularly.
                     </Text>
@@ -180,64 +139,152 @@ const ChangePasswordScreen = () => {
 
                 {/* PASSWORD FORM */}
                 <View style={styles.formCard}>
+                    {/* CURRENT PASSWORD */}
+                    <View style={styles.field}>
+                        <Text style={styles.label}>Current Password</Text>
+                        <View style={styles.inputBox}>
+                            <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
+                            <TextInput
+                                style={styles.input}
+                                placeholder="Enter current password"
+                                placeholderTextColor="#A0A8B7"
+                                value={currentPassword}
+                                onChangeText={setCurrentPassword}
+                                secureTextEntry={!showCurrent}
+                                autoCapitalize="none"
+                                autoCorrect={false}
+                                editable={!loading}
+                            />
 
-                    <PasswordField
-                        label="Current Password"
-                        placeholder="Enter current password"
-                        value={currentPassword}
-                        onChangeText={setCurrentPassword}
-                        visible={showCurrent}
-                        onToggle={() => setShowCurrent(!showCurrent)}
-                    />
+                            <TouchableOpacity
+                                onPress={() => setShowCurrent(!showCurrent)}
+                                disabled={loading}
+                                activeOpacity={0.7}
+                            >
+                                <Ionicons
+                                    name={
+                                        showCurrent
+                                            ? "eye-off-outline"
+                                            : "eye-outline"
+                                    }
+                                    size={21}
+                                    color="#8993A4"
+                                />
+                            </TouchableOpacity>
+                        </View>
+                    </View>
 
-                    <PasswordField
-                        label="New Password"
-                        placeholder="Enter new password"
-                        value={newPassword}
-                        onChangeText={setNewPassword}
-                        visible={showNew}
-                        onToggle={() => setShowNew(!showNew)}
-                    />
+                    {/* NEW PASSWORD */}
+                    <View style={styles.field}>
+                        <Text style={styles.label}>New Password</Text>
+                        <View style={styles.inputBox}>
+                            <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
+                            <TextInput
+                                style={styles.input}
+                                placeholder="Enter new password"
+                                placeholderTextColor="#A0A8B7"
+                                value={newPassword}
+                                onChangeText={setNewPassword}
+                                secureTextEntry={!showNew}
+                                autoCapitalize="none"
+                                autoCorrect={false}
+                                editable={!loading}
+                            />
 
-                    <PasswordField
-                        label="Confirm New Password"
-                        placeholder="Confirm new password"
-                        value={confirmPassword}
-                        onChangeText={setConfirmPassword}
-                        visible={showConfirm}
-                        onToggle={() => setShowConfirm(!showConfirm)}
-                    />
+                            <TouchableOpacity
+                                onPress={() => setShowNew(!showNew)}
+                                disabled={loading}
+                                activeOpacity={0.7}
+                            >
+                                <Ionicons
+                                    name={
+                                        showNew
+                                            ? "eye-off-outline"
+                                            : "eye-outline"
+                                    }
+                                    size={21}
+                                    color="#8993A4"
+                                />
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+
+                    {/* CONFIRM PASSWORD */}
+                    <View style={styles.field}>
+                        <Text style={styles.label}>Confirm New Password</Text>
+                        <View style={styles.inputBox}>
+                            <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
+                            <TextInput
+                                style={styles.input}
+                                placeholder="Confirm new password"
+                                placeholderTextColor="#A0A8B7"
+                                value={confirmPassword}
+                                onChangeText={setConfirmPassword}
+                                secureTextEntry={!showConfirm}
+                                autoCapitalize="none"
+                                autoCorrect={false}
+                                editable={!loading}
+                            />
+
+                            <TouchableOpacity
+                                onPress={() => setShowConfirm(!showConfirm)}
+                                disabled={loading}
+                                activeOpacity={0.7}
+                            >
+                                <Ionicons
+                                    name={
+                                        showConfirm
+                                            ? "eye-off-outline"
+                                            : "eye-outline"
+                                    }
+                                    size={21}
+                                    color="#8993A4"
+                                />
+                            </TouchableOpacity>
+                        </View>
+                    </View>
 
                     {/* PASSWORD REQUIREMENTS */}
                     <View style={styles.infoBox}>
-                        <Ionicons
-                            name="information-circle-outline"
-                            size={19}
-                            color="#6C63FF"
-                        />
-
+                        <Ionicons name="information-circle-outline" size={19} color="#6C63FF" />
                         <Text style={styles.infoText}>
                             Password must contain at least 8 characters.
                         </Text>
                     </View>
-
                 </View>
 
                 {/* SAVE BUTTON */}
                 <TouchableOpacity
-                    style={styles.saveButton}
+                    style={[
+                        styles.saveButton,
+                        loading && styles.disabledButton,
+                    ]}
                     onPress={savePassword}
                     activeOpacity={0.8}
+                    disabled={loading}
                 >
-                    <Ionicons
-                        name="lock-closed-outline"
-                        size={20}
-                        color="#FFFFFF"
-                    />
+
+                    {loading ? (
+
+                        <ActivityIndicator
+                            size="small"
+                            color="#FFFFFF"
+                        />
+
+                    ) : (
+
+                        <Ionicons
+                            name="lock-closed-outline"
+                            size={20}
+                            color="#FFFFFF"
+                        />
+
+                    )}
 
                     <Text style={styles.saveButtonText}>
-                        Update Password
+                        {loading ? "Please wait..." : "Update Password"}
                     </Text>
+
                 </TouchableOpacity>
 
                 <Text style={styles.bottomText}>
@@ -252,23 +299,25 @@ const ChangePasswordScreen = () => {
 
 export default ChangePasswordScreen;
 
+
+// STYLES
 const styles = StyleSheet.create({
 
     container: {
         flex: 1,
         backgroundColor: "#F5F7FB",
         paddingHorizontal: 20,
-        marginTop: 45
+        marginTop: 45,
     },
 
     content: {
-        paddingBottom: 35
+        paddingBottom: 35,
     },
 
     header: {
         alignItems: "center",
         marginTop: 25,
-        marginBottom: 25
+        marginBottom: 25,
     },
 
     iconBox: {
@@ -278,13 +327,13 @@ const styles = StyleSheet.create({
         backgroundColor: "#EDE9FE",
         alignItems: "center",
         justifyContent: "center",
-        marginBottom: 15
+        marginBottom: 15,
     },
 
     title: {
         fontSize: 21,
         fontWeight: "800",
-        color: "#172033"
+        color: "#172033",
     },
 
     subtitle: {
@@ -293,7 +342,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
         lineHeight: 19,
         marginTop: 8,
-        paddingHorizontal: 10
+        paddingHorizontal: 10,
     },
 
     formCard: {
@@ -301,18 +350,18 @@ const styles = StyleSheet.create({
         borderRadius: 18,
         padding: 18,
         borderWidth: 1,
-        borderColor: "#EDF0F5"
+        borderColor: "#EDF0F5",
     },
 
     field: {
-        marginBottom: 19
+        marginBottom: 19,
     },
 
     label: {
         fontSize: 13,
         fontWeight: "700",
         color: "#465166",
-        marginBottom: 9
+        marginBottom: 9,
     },
 
     inputBox: {
@@ -324,14 +373,14 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         paddingHorizontal: 13,
         backgroundColor: "#FCFCFD",
-        gap: 10
+        gap: 10,
     },
 
     input: {
         flex: 1,
         color: "#172033",
         fontSize: 13,
-        paddingVertical: 0
+        paddingVertical: 0,
     },
 
     infoBox: {
@@ -341,14 +390,14 @@ const styles = StyleSheet.create({
         padding: 12,
         borderRadius: 10,
         gap: 9,
-        marginTop: 2
+        marginTop: 2,
     },
 
     infoText: {
         flex: 1,
         color: "#52647E",
         fontSize: 11,
-        lineHeight: 17
+        lineHeight: 17,
     },
 
     saveButton: {
@@ -359,31 +408,24 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         gap: 9,
-        marginTop: 22
+        marginTop: 22,
     },
 
     saveButtonText: {
         fontSize: 15,
         fontWeight: "700",
-        color: "#FFFFFF"
+        color: "#FFFFFF",
+    },
+
+    disabledButton: {
+        opacity: 0.6,
     },
 
     bottomText: {
         textAlign: "center",
         fontSize: 11,
         color: "#929BAB",
-        marginTop: 17
-    },
-    loader: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#fff',
-    },
-
-    loadingText: {
-        marginTop: 12,
-        color: '#64748b',
+        marginTop: 17,
     },
 
 });

@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 
 import { authApi } from '../api/authApi';
+import { userApi } from '../api/userApi';
 import { storage } from '../utils/storage';
 
 const AuthContext = createContext(null);
@@ -19,6 +20,62 @@ export const AuthProvider = ({ children }) => {
 
     const [loading, setLoading] = useState(true);
     const [authLoading, setAuthLoading] = useState(false);
+    const [profileLoading, setProfileLoading] = useState(false);
+
+    // Fetch Profile API
+    const fetchProfile = useCallback(async () => {
+
+        try {
+
+            setProfileLoading(true);
+
+            const response = await userApi.getProfile();
+
+            // Support different API response structures
+            const profile =
+                response?.user ||
+                response?.data?.user ||
+                response?.data ||
+                response?.profile;
+
+            if (!profile) {
+                throw new Error('User profile not found');
+            }
+
+            // Get latest saved user
+            const savedUser = await storage.getUser();
+
+            // Merge existing user with API profile
+            const updatedUser = {
+                ...(savedUser || {}),
+                ...profile,
+                balance: profile.balance ?? savedUser?.balance ?? 0,
+            };
+
+            // Update global state
+            setUser(updatedUser);
+
+            // Update storage
+            await storage.setUser(updatedUser);
+
+            console.log('UPDATED USER:', updatedUser);
+            console.log('UPDATED BALANCE:', updatedUser.balance);
+
+            return updatedUser;
+
+        } catch (error) {
+
+            console.log('Profile API Error:', error.message);
+
+            return null;
+
+        } finally {
+
+            setProfileLoading(false);
+
+        }
+
+    }, []);
 
     // Check saved session
     const checkAuth = useCallback(async () => {
@@ -33,12 +90,16 @@ export const AuthProvider = ({ children }) => {
                 setToken(savedToken);
                 setUser(savedUser);
 
+                // Fetch latest profile
+                await fetchProfile();
+
             } else {
 
                 await storage.clear();
 
                 setToken(null);
                 setUser(null);
+
             }
 
         } catch (error) {
@@ -56,10 +117,12 @@ export const AuthProvider = ({ children }) => {
 
         }
 
-    }, []);
+    }, [fetchProfile]);
 
     useEffect(() => {
+
         checkAuth();
+
     }, [checkAuth]);
 
     // Register
@@ -76,6 +139,7 @@ export const AuthProvider = ({ children }) => {
             setAuthLoading(false);
 
         }
+
     };
 
     // Login
@@ -85,28 +149,31 @@ export const AuthProvider = ({ children }) => {
 
             setAuthLoading(true);
 
-            // Remove previous account data
             await storage.clear();
 
             setUser(null);
             setToken(null);
 
-            // Login API
             const result = await authApi.login(data);
 
-            if (!result?.status || !result?.token || !result?.user) {
+            if (
+                !result?.status ||
+                !result?.token ||
+                !result?.user
+            ) {
                 return result;
             }
 
-            // Save new account details
             await storage.setToken(result.token);
             await storage.setUser(result.user);
 
-            // Update React state immediately
-            setUser({ ...result.user });
             setToken(result.token);
+            setUser(result.user);
 
             console.log('NEW LOGIN USER:', result.user);
+
+            // Fetch latest profile and balance
+            await fetchProfile();
 
             return result;
 
@@ -115,6 +182,7 @@ export const AuthProvider = ({ children }) => {
             setAuthLoading(false);
 
         }
+
     };
 
     // Logout
@@ -128,7 +196,6 @@ export const AuthProvider = ({ children }) => {
 
         } finally {
 
-            // Always reset React Native authentication state
             await storage.clear();
 
             setUser(null);
@@ -137,14 +204,21 @@ export const AuthProvider = ({ children }) => {
             setAuthLoading(false);
 
         }
+
     };
 
     // Update user
     const updateUser = async (updatedUser) => {
 
-        await storage.setUser(updatedUser);
+        const newUser = {
+            ...(user || {}),
+            ...updatedUser,
+        };
 
-        setUser(updatedUser);
+        setUser(newUser);
+
+        await storage.setUser(newUser);
+
     };
 
     const value = {
@@ -154,6 +228,7 @@ export const AuthProvider = ({ children }) => {
 
         loading,
         authLoading,
+        profileLoading,
 
         isAuthenticated: !!token,
 
@@ -163,6 +238,7 @@ export const AuthProvider = ({ children }) => {
 
         updateUser,
         checkAuth,
+        fetchProfile,
 
     };
 
@@ -171,6 +247,7 @@ export const AuthProvider = ({ children }) => {
             {children}
         </AuthContext.Provider>
     );
+
 };
 
 export const useAuth = () => {
@@ -184,4 +261,5 @@ export const useAuth = () => {
     }
 
     return context;
+
 };

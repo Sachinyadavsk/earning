@@ -20,8 +20,27 @@ const HomeScreen = () => {
         user,
         token,
         loading: authLoading,
-        isAuthenticated
+        isAuthenticated,
+        fetchProfile, profileLoading
     } = useAuth();
+
+    // Fetch latest balance whenever screen is focused
+    useFocusEffect(
+        useCallback(() => {
+            fetchProfile();
+        }, [fetchProfile])
+    );
+
+    // Fetch balance every 5 seconds on Home page
+    useEffect(() => {
+        fetchProfile();
+        const interval = setInterval(() => {
+            fetchProfile();
+        }, 5000);
+        return () => {
+            clearInterval(interval);
+        };
+    }, [fetchProfile]);
 
     const [offers, setOffers] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -321,7 +340,7 @@ export default HomeScreen
 
 const styles = StyleSheet.create({
     page: { flex: 1, backgroundColor: '#F4F4FA' },
-    hero: { paddingHorizontal: 20, paddingTop: 49, paddingBottom: 25, backgroundColor: '#317871', borderBottomLeftRadius: 22, borderBottomRightRadius: 22 },
+    hero: { paddingHorizontal: 20, paddingTop: 49, paddingBottom: 25, backgroundColor: '#319B7D', borderBottomLeftRadius: 22, borderBottomRightRadius: 22 },
     hello: { color: '#E5DFFF', fontSize: 12 },
     heading: { color: '#FFFFFF', fontSize: 21, fontWeight: '800', marginTop: 4, marginBottom: 20 },
     muted: { color: '#D8D1FF', fontSize: 11 },

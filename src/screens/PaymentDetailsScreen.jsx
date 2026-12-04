@@ -17,14 +17,15 @@ const PaymentDetailsScreen = () => {
     // Get complete payment object
     const item = route.params?.item || {};
 
-    const id = item.id;
+    const transaction_id = item.transaction_id;
     const amount = item.amount;
     const date = item.date;
     const status = item.status;
     const method = item.method;
+    
 
     const rows = [
-        ["Transaction ID", id],
+        ["Transaction ID", transaction_id],
         ["Payment Date", date],
         ["Payment Method", method],
         ["Payment Status", status],
@@ -47,7 +48,6 @@ const PaymentDetailsScreen = () => {
 
                     <Text style={s.label}>Transaction Amount</Text>
                     <Text style={s.amount}>{amount || "₹0"}</Text>
-
                     <View style={[
                         s.badge,
                         { backgroundColor: status === "Paid" ? "#DCFCE7" : "#FEF3C7" }
