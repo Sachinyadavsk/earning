@@ -43,7 +43,7 @@ const ProfileScreen = () => {
             icon: "receipt-outline",
             title: "Transactions",
             subtitle: "View your transaction history",
-            route: "Transactions"
+            route: "Payments"
         },
         {
             icon: "headset-outline",

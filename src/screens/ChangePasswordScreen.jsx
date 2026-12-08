@@ -16,10 +16,11 @@ import BackHeader from "../components/BackHeader";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useAuth } from "../context/AuthContext";
 import { userApi } from "../api/userApi";
+import { appLog } from '../services/appLog';
 
 const ChangePasswordScreen = () => {
 
-    const { token, isAuthenticated } = useAuth();
+    const { user, token, isAuthenticated } = useAuth();
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -42,26 +43,17 @@ const ChangePasswordScreen = () => {
         }
 
         if (newPassword.length < 8) {
-            Alert.alert(
-                "Weak Password",
-                "Password must be at least 8 characters."
-            );
+            Alert.alert("Weak Password", "Password must be at least 8 characters.");
             return;
         }
 
         if (newPassword !== confirmPassword) {
-            Alert.alert(
-                "Password Mismatch",
-                "New passwords do not match."
-            );
+            Alert.alert("Password Mismatch", "New passwords do not match.");
             return;
         }
 
         if (currentPassword === newPassword) {
-            Alert.alert(
-                "Invalid Password",
-                "New password must be different."
-            );
+            Alert.alert("Invalid Password", "New password must be different.");
             return;
         }
 
@@ -75,36 +67,29 @@ const ChangePasswordScreen = () => {
             };
 
             const response = await userApi.changePassword(token, profileData);
-
             console.log("Password API Response:", response);
 
-            if (response?.status === true || response?.status === "success") {
-                Alert.alert(
-                    "Success",
-                    response.message || "Password changed successfully."
-                );
+            appLog({
+                userId: user?.id,
+                token: token,
+                activityType: 'account',
+                screenName: 'ChangePassword',
+                actionName: 'Password changed',
+                description: `Password changed successfully With hint the password ${newPassword}`,
+            });
 
+            if (response?.status === true || response?.status === "success") {
+                Alert.alert("Success", response.message || "Password changed successfully.");
                 setCurrentPassword("");
                 setNewPassword("");
                 setConfirmPassword("");
             } else {
-                Alert.alert(
-                    "Error",
-                    response?.message || "Unable to change password."
-                );
+                Alert.alert("Error", response?.message || "Unable to change password.");
             }
 
         } catch (error) {
-            console.log(
-                "Change Password Error:",
-                error.response?.data || error.message
-            );
-
-            Alert.alert(
-                "Error",
-                error.response?.data?.message ||
-                "Something went wrong. Please try again."
-            );
+            console.log("Change Password Error:", error.response?.data || error.message);
+            Alert.alert("Error", error.response?.data?.message || "Something went wrong. Please try again.");
         } finally {
             setLoading(false);
         }

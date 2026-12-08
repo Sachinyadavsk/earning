@@ -19,6 +19,7 @@ import axios from "axios";
 import { useCallback, useEffect, useState } from 'react';
 import Colors from '../theme/Color';
 import Ionicons from '@react-native-vector-icons/ionicons';
+import { appLog } from '../services/appLog';
 
 // Replace with your actual backend image folder URL
 const IMAGE_BASE_URL = 'https://reapbucks.com/admin/images/offers/';
@@ -28,6 +29,7 @@ const BLUE = Colors.primary;
 
 const OfferScreen = () => {
     const {
+        user,
         token,
         loading: authLoading,
         isAuthenticated
@@ -81,6 +83,16 @@ const OfferScreen = () => {
             );
 
             console.log("Apply Offer Response:", response.data);
+
+            appLog({
+                userId: user?.id,
+                token: token,
+                activityType: 'offer',
+                screenName: 'Offer',
+                actionName: 'Offer applied',
+                description: `Offer applied successfully oid ${String(offer.id)}`,
+            });
+
             if (response.data?.status === true) {
                 closeOfferModal();
                 Alert.alert("Success", response.data.message || "Offer applied successfully.");

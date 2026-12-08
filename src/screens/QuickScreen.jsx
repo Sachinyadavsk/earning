@@ -21,12 +21,12 @@ const actions = [
         subtitle: "Refer friends and earn rewards",
     },
     {
-        icon: "receipt-outline",
-        name: "Transactions",
+        icon: "card-outline",
+        name: "Payment Methods",
         color: "#EAE6FF",
-        route: "Transactions",
+        route: "PaymentMethods",
         iconColor: "#7C3AED",
-        subtitle: "View your transaction history",
+        subtitle: "View your payment methods",
     },
     {
         icon: "wallet-outline",
@@ -37,12 +37,12 @@ const actions = [
         subtitle: "Manage your payments",
     },
     {
-        icon: "cash-outline",
-        name: "Redeem",
+        icon: "gift-outline",
+        name: "Offer",
         color: "#DCFCE7",
-        route: "Redeem",
+        route: "Offer",
         iconColor: "#16A34A",
-        subtitle: "Redeem your rewards",
+        subtitle: "Offer your rewards point",
     },
     {
         icon: "settings-outline",

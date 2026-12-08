@@ -16,6 +16,7 @@ import BackHeader from "../components/BackHeader";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useAuth } from "../context/AuthContext";
 import { useFocusEffect } from '@react-navigation/native';
+import { appLog } from '../services/appLog';
 
 const CURRENCY_API =
   "https://reapbucks.com/api/v1/currency-format.php";
@@ -184,6 +185,15 @@ const WithdrawScreen = () => {
         );
         return;
       }
+
+      appLog({
+        userId: user?.id,
+        token: token,
+        activityType: 'payment',
+        screenName: 'Withdraw',
+        actionName: `UPI withdrawal amount ${amount}`,
+        description: 'Your UPI withdrawal request was submitted successfully amount value',
+      });
 
       Alert.alert(
         "Success",

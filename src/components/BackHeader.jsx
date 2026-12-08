@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+
 import {
     StyleSheet,
     Text,
@@ -9,6 +10,8 @@ import {
 
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { useNavigation } from '@react-navigation/native';
+import { userApi } from '../api/userApi';
+import { useAuth } from '../context/AuthContext';
 
 const BackHeader = ({
     title,
@@ -17,7 +20,44 @@ const BackHeader = ({
 }) => {
 
     const navigation = useNavigation();
-    const notificationCount = 58;
+    // Authentication Context
+    const {
+        token,
+        loading: authLoading,
+        isAuthenticated,
+    } = useAuth();
+
+    // Notification Count
+    const [notificationsTotal, setNotificationsTotal] = useState(0);
+    // Fetch Notification History
+    useEffect(() => {
+        if (authLoading || !isAuthenticated || !token) {
+            return;
+        }
+
+        let isMounted = true;
+        const fetchNotifications = async () => {
+            try {
+                const response = await userApi.getHistory(token, 'all', 100);
+                if (!isMounted) return;
+                // Get notification count
+                const data = response?.total;
+                const count = data ?? 0;
+                setNotificationsTotal(Number(count) || 0);
+            } catch (error) {
+                console.log('Notification fetch error:', error?.message || error);
+            }
+        };
+
+        fetchNotifications();
+        return () => {
+            isMounted = false;
+        };
+
+    }, [token, authLoading, isAuthenticated]);
+
+
+    // Back Navigation
     const handleBack = () => {
         if (onBack) {
             onBack();
@@ -28,60 +68,45 @@ const BackHeader = ({
         }
     };
 
+    // Notification Navigation
     const handleNotification = () => {
         navigation.navigate('Notifications');
     };
 
-    return (
 
+    return (
         <View style={styles.header}>
             {/* Back Button */}
-
-            <TouchableOpacity
-                style={styles.backButton}
-                onPress={handleBack}
-                activeOpacity={0.7}
-            >
-                <Ionicons
-                    name="arrow-back"
-                    size={21}
-                    color="#319B7D"
-                />
+            <TouchableOpacity style={styles.backButton} onPress={handleBack} activeOpacity={0.7}>
+                <Ionicons name="arrow-back" size={21} color="#319B7D" />
             </TouchableOpacity>
 
-            {/* Header Text */}
+            {/* Header Title */}
             <View style={styles.headerText}>
-                <Text style={styles.title} numberOfLines={1}>{title}</Text>
+                <Text style={styles.title} numberOfLines={1}> {title}</Text>
                 {subtitle ? (
-                    <Text style={styles.subtitle} numberOfLines={1} >{subtitle}</Text>
+                    <Text style={styles.subtitle} numberOfLines={1}>{subtitle}</Text>
                 ) : null}
             </View>
 
             {/* Notification Button */}
-
-            <TouchableOpacity
-                style={styles.notificationButton}
-                onPress={handleNotification}
-                activeOpacity={0.7}
-            >
+            <TouchableOpacity style={styles.notificationButton} onPress={handleNotification} activeOpacity={0.7} >
                 <Ionicons name="notifications-outline" size={23} color="#319B7D" />
-                {notificationCount > 0 && (
+                {/* Notification Badge */}
+                {notificationsTotal > 0 && (
                     <View style={styles.notificationBadge}>
-                        <Text style={styles.badgeText}>
-                            {notificationCount > 99
-                                ? '99+'
-                                : notificationCount}
-                        </Text>
+                        <Text style={styles.badgeText}>{notificationsTotal > 99 ? '99+' : notificationsTotal}</Text>
                     </View>
                 )}
             </TouchableOpacity>
         </View>
     );
+
 };
 
 export default BackHeader;
 
-
+// Styles
 const styles = StyleSheet.create({
     header: {
         minHeight: 76,
@@ -101,7 +126,6 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.04,
         shadowRadius: 4,
     },
-
     // Back Button
     backButton: {
         width: 44,
@@ -113,28 +137,23 @@ const styles = StyleSheet.create({
         marginRight: 13,
     },
     // Header Text
-
     headerText: {
         flex: 1,
         justifyContent: 'center',
     },
-
     title: {
         color: '#203A31',
         fontSize: 18,
         fontWeight: '800',
         letterSpacing: 0.2,
     },
-
     subtitle: {
         color: '#87968F',
         fontSize: 12,
         fontWeight: '500',
         marginTop: 4,
     },
-
-    // Notification
-
+    // Notification Button
     notificationButton: {
         width: 44,
         height: 44,
@@ -144,7 +163,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         marginLeft: 10,
     },
-
+    // Notification Badge
     notificationBadge: {
         position: 'absolute',
         top: 3,
@@ -159,7 +178,6 @@ const styles = StyleSheet.create({
         borderWidth: 1.5,
         borderColor: '#FFFFFF',
     },
-
     badgeText: {
         color: '#FFFFFF',
         fontSize: 9,

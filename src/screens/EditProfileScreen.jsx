@@ -20,15 +20,13 @@ import BackHeader from '../components/BackHeader';
 import Colors from '../theme/Color';
 import { useAuth } from '../context/AuthContext';
 import { userApi } from '../api/userApi';
+import { appLog } from '../services/appLog';
 
 const EditProfileScreen = ({ navigation, route }) => {
-    const { token, isAuthenticated } = useAuth();
-
+    const { user, token, isAuthenticated } = useAuth();
     const profile = route?.params?.profile || {};
-
     const [name, setName] = useState(profile.name || '');
     const [phone, setPhone] = useState(profile.phone || '');
-
     // Phone can only be added once
     const [phoneLocked, setPhoneLocked] = useState(
         Boolean(profile.phone?.trim())
@@ -60,9 +58,7 @@ const EditProfileScreen = ({ navigation, route }) => {
     // Format joined date
     const formatDate = (date) => {
         if (!date) return 'Not available';
-
         const parsedDate = new Date(date);
-
         if (Number.isNaN(parsedDate.getTime())) {
             return date;
         }
@@ -77,7 +73,6 @@ const EditProfileScreen = ({ navigation, route }) => {
     // Form validation
     const validateForm = () => {
         let newErrors = {};
-
         if (!name.trim()) {
             newErrors.name = 'Please enter your name';
         }
@@ -87,19 +82,14 @@ const EditProfileScreen = ({ navigation, route }) => {
                 newErrors.phone = 'Please enter a valid phone number';
             }
         }
-
         setErrors(newErrors);
-
         return Object.keys(newErrors).length === 0;
     };
 
     // Save profile
     const handleSave = async () => {
         if (!token || !isAuthenticated) {
-            Alert.alert(
-                'Login Required',
-                'Please login to continue.'
-            );
+            Alert.alert('Login Required', 'Please login to continue.');
             return;
         }
 
@@ -108,10 +98,7 @@ const EditProfileScreen = ({ navigation, route }) => {
         try {
             setLoading(true);
 
-            const profileData = {
-                name: name.trim(),
-            };
-
+            const profileData = { name: name.trim(), };
             // Phone can only be added once
             if (!phoneLocked && phone.trim()) {
                 profileData.phone = phone.trim();
@@ -126,6 +113,15 @@ const EditProfileScreen = ({ navigation, route }) => {
             if (!phoneLocked && phone.trim()) {
                 setPhoneLocked(true);
             }
+
+            appLog({
+                userId: user?.id,
+                token: token,
+                activityType: 'account',
+                screenName: 'Profile',
+                actionName: 'Profile update',
+                description: `Your profile has been updated successfully ${name.trim()}`,
+            });
 
             Alert.alert(
                 'Success',

@@ -100,7 +100,105 @@ export const userApi = {
                 },
             }
         );
+        return response.data;
+    },
 
+    // GET ACTIVITY HISTORY
+    getHistory: async (token, filter = "all", limit = 100) => {
+        const response = await api.get("v1/get-app-history.php", {
+            params: { filter, limit },
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                "Cache-Control": "no-cache",
+            },
+        });
+        return response.data;
+    },
+
+    // MARK ONE ACTIVITY AS READ
+    markHistoryRead: async (token, id) => {
+        const response = await api.post(
+            "v1/update-app-history.php",
+            { action: "mark_read", id },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "Cache-Control": "no-cache",
+                },
+            }
+        );
+        return response.data;
+    },
+
+    // MARK ALL ACTIVITIES AS READ
+    markAllHistoryRead: async (token) => {
+        const response = await api.post(
+            "v1/update-app-history.php",
+            { action: "mark_all_read" },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "Cache-Control": "no-cache",
+                },
+            }
+        );
+        return response.data;
+    },
+
+    // MARK ALL ACTIVITIES AS UNREAD
+    markAllHistoryUnread: async (token) => {
+        const response = await api.post(
+            "v1/update-app-history.php",
+            { action: "mark_all_unread" },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "Cache-Control": "no-cache",
+                },
+            }
+        );
+        return response.data;
+    },
+
+    // DELETE ONE ACTIVITY
+    deleteHistory: async (token, id) => {
+        const response = await api.post(
+            "v1/update-app-history.php",
+            { action: "delete", id },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "Cache-Control": "no-cache",
+                },
+            }
+        );
+        return response.data;
+    },
+
+    // DELETE ALL ACTIVITIES
+    deleteAllHistory: async (token) => {
+        const response = await api.post(
+            "v1/update-app-history.php",
+            { action: "delete_all" },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "Cache-Control": "no-cache",
+                },
+            }
+        );
         return response.data;
     },
 

@@ -144,15 +144,11 @@ const AppStack = () => {
                     <Stack.Screen name="Profile" component={ProfileScreen} />
                     <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
                     <Stack.Screen name="EditProfile" component={EditProfileScreen} />
-                    <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ headerShown: false }} />
+                    <Stack.Screen name="Notifications" component={NotificationsScreen} />
                     <Stack.Screen name="ContactUs" component={ContactUsScreen} />
                     <Stack.Screen name="Help" component={HelpScreen} />
                     <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
                     <Stack.Screen name="TermsConditions" component={TermsConditionsScreen} />
-
-
-
-
 
                 </>
             ) : (

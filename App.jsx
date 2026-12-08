@@ -1,30 +1,50 @@
+
 import React, { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import SplashScreen from './src/screens/SplashScreen';
 import AppNavigation from './src/navigation/AppNavigation';
-import { AuthProvider } from './src/context/AuthContext';
+import { AuthProvider, useAuth } from './src/context/AuthContext';
+import useAppActivity from './src/hooks/useAppActivity';
 
-const App = () => {
+const AppContent = () => {
   const [showSplash, setShowSplash] = useState(true);
 
+  const {
+    token,
+    loading: authLoading,
+    isAuthenticated,
+    user
+  } = useAuth();
+
+  const userId = user?.id ?? null;
+  useAppActivity(userId, token);
+
   useEffect(() => {
+    if (authLoading) return;
+
     const timer = setTimeout(() => {
       setShowSplash(false);
     }, 2200);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [authLoading]);
 
+  if (showSplash || authLoading) {
+    return <SplashScreen />;
+  }
+
+  return <AppNavigation />;
+};
+
+const App = () => {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        {showSplash ? <SplashScreen /> : <AppNavigation />}
+        <AppContent />
       </AuthProvider>
     </SafeAreaProvider>
   );
 };
 
 export default App;
-
-
