@@ -6,6 +6,8 @@ import SplashScreen from './src/screens/SplashScreen';
 import AppNavigation from './src/navigation/AppNavigation';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import useAppActivity from './src/hooks/useAppActivity';
+import InternetConnection from './src/components/InternetConnection';
+import { StyleSheet, View } from 'react-native';
 
 const AppContent = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -31,10 +33,22 @@ const AppContent = () => {
   }, [authLoading]);
 
   if (showSplash || authLoading) {
-    return <SplashScreen />;
+    return (
+      <>
+        <SplashScreen />
+        <InternetConnection />
+      </>
+    );
   }
 
-  return <AppNavigation />;
+  return (
+    <View style={styles.container}>
+      <AppNavigation />
+
+      {/* Global Internet Connection Checker */}
+      <InternetConnection />
+    </View>
+  );
 };
 
 const App = () => {
@@ -48,3 +62,9 @@ const App = () => {
 };
 
 export default App;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
