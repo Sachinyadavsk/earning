@@ -306,11 +306,12 @@ const WithdrawScreen = () => {
       />
 
       <StatusBar
-        barStyle="dark-content"
+        barStyle="white-content"
         backgroundColor="#F5F7FB"
       />
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false}
+        style={styles.withlauoy}>
 
         {/* Balance Card */}
         <View style={styles.balanceCard}>
@@ -533,10 +534,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F7FB",
-    paddingHorizontal: 20,
-    marginTop: 45
+    // paddingHorizontal: 20,
   },
-
+  withlauoy: {
+    paddingHorizontal: 20,
+  },
   loadingContainer: {
     flex: 1,
     backgroundColor: "#F5F7FB",

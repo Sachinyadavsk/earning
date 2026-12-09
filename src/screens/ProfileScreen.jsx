@@ -303,7 +303,7 @@ const ProfileScreen = () => {
 export default ProfileScreen
 
 const s = StyleSheet.create({
-    container: { flex: 1, backgroundColor: "#F5F7FB", marginTop: 45 },
+    container: { flex: 1, backgroundColor: "#F5F7FB"},
     content: { padding: 18, paddingTop: 10, paddingBottom: 110 },
     profile: { flexDirection: "row", alignItems: "center", gap: 13 },
 

@@ -102,7 +102,7 @@ const ChangePasswordScreen = () => {
                 subtitle="Update your account password"
             />
             <StatusBar
-                barStyle="dark-content"
+                barStyle="white-content"
                 backgroundColor="#F5F7FB"
             />
             <ScrollView
@@ -292,7 +292,6 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: "#F5F7FB",
         paddingHorizontal: 20,
-        marginTop: 45,
     },
 
     content: {

@@ -346,7 +346,7 @@ const NotificationsScreen = () => {
 
     return (
         <View style={styles.safeArea}>
-            <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
+            <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
             <BackHeader
                 title="Notifications"
                 subtitle="Stay updated with your activity"
@@ -477,7 +477,6 @@ const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
         backgroundColor: '#FFFFFF',
-        marginTop: 45,
     },
     fullLoader: {
         flex: 1,

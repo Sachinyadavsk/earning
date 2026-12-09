@@ -52,7 +52,7 @@ const TransactionsScreen = () => {
 export default TransactionsScreen
 
 const styles = StyleSheet.create({
-    page: { flex: 1, backgroundColor: '#F4F4FA', marginTop: 45 },
+    page: { flex: 1, backgroundColor: '#F4F4FA'},
     summary: { backgroundColor: '#FFFFFF', padding: 16, flexDirection: 'row', justifyContent: 'space-around' },
     green: { color: '#1DC49B', fontSize: 14, fontWeight: '900' },
     red: { color: '#F16B83', fontSize: 14, fontWeight: '900' },

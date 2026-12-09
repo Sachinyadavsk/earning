@@ -216,7 +216,7 @@ const PaymentMethodsScreen = () => {
         <View style={styles.container}>
 
             <StatusBar
-                barStyle="dark-content"
+                barStyle="white-content"
                 backgroundColor="#F5F7FB"
             />
 
@@ -228,6 +228,7 @@ const PaymentMethodsScreen = () => {
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
+                style={styles.mthlayout}
             >
 
                 {/* HEADER */}
@@ -598,10 +599,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: "#F5F7FB",
-        paddingHorizontal: 20,
-        marginTop: 45,
+        // paddingHorizontal: 20,
     },
-
+    mthlayout: {
+        paddingHorizontal: 20,
+    },
     intro: {
         alignItems: "center",
         marginTop: 20,

@@ -84,7 +84,7 @@ const ReferScreen = () => {
 export default ReferScreen
 
 const styles = StyleSheet.create({
-    page: { flex: 1, backgroundColor: '#F4F4FA', marginTop: 45 },
+    page: { flex: 1, backgroundColor: '#F4F4FA'},
     banner: { margin: 14, backgroundColor: '#20B991', borderRadius: 16, padding: 20, alignItems: 'center', elevation: 3 },
     people: { fontSize: 30, marginBottom: 12 },
     bannerTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '900' },

@@ -44,16 +44,15 @@ const ContactUsScreen = () => {
     ];
 
     return (
-        <SafeAreaView style={styles.container}>
-            <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
-
+        <View style={styles.container}>
+            <BackHeader
+                title="Contact Us"
+                subtitle="Get in touch with our team"
+            />
+            <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
             <ScrollView showsVerticalScrollIndicator={false}>
 
                 {/* Header */}
-               <BackHeader
-                    title="Contact Us"
-                    subtitle="Get in touch with our team"
-                />
 
                 {/* Support Banner */}
                 <View style={styles.banner}>
@@ -143,7 +142,7 @@ const ContactUsScreen = () => {
                 </View>
 
             </ScrollView>
-        </SafeAreaView>
+        </View>
     );
 };
 

@@ -101,7 +101,7 @@ const QuickScreen = () => {
 export default QuickScreen
 
 const styles = StyleSheet.create({
-    page: { flex: 1, backgroundColor: '#F4F4FA', marginTop: 48 },
+    page: { flex: 1, backgroundColor: '#F4F4FA'},
     balance: { backgroundColor: '#6854E8', flexDirection: 'row', alignItems: 'center', padding: 16 },
     coin: { color: '#FFD23F', fontSize: 23, marginRight: 10 },
     small: { color: '#DCD5FF', fontSize: 10 },

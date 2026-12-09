@@ -103,7 +103,7 @@ const PaymentDetailsScreen = () => {
 export default PaymentDetailsScreen;
 
 const s = StyleSheet.create({
-    container: { flex: 1, backgroundColor: "#F5F7FB", marginTop: 45 },
+    container: { flex: 1, backgroundColor: "#F5F7FB"},
     content: { padding: 18, paddingTop: 55, paddingBottom: 35 },
     hero: { alignItems: "center", paddingVertical: 28 },
     successIcon: { width: 68, height: 68, borderRadius: 22, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginBottom: 15 },

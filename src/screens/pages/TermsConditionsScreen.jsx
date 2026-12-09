@@ -78,19 +78,17 @@ const TermsConditionsScreen = () => {
   ];
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
+    <View style={styles.container}>
+      <BackHeader
+        title="Terms & Conditions"
+        subtitle="Please read these terms carefully"
+      />
+      <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-
-        <BackHeader
-          title="Terms & Conditions"
-          subtitle="Please read these terms carefully"
-        />
-
         {/* Important Notice */}
         <View style={styles.noticeCard}>
           <View style={styles.noticeIcon}>
@@ -164,7 +162,7 @@ const TermsConditionsScreen = () => {
         </View>
 
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

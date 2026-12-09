@@ -53,14 +53,14 @@ const HelpScreen = () => {
   ];
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
-
+    <View style={styles.container}>
+      <BackHeader
+        title="Help & Support"
+        subtitle="Find answers to your questions"
+      />
+      <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
       <ScrollView showsVerticalScrollIndicator={false}>
-        <BackHeader
-          title="Help & Support"
-          subtitle="Find answers to your questions"
-        />
+
         {/* Help Banner */}
         <View style={styles.banner}>
           <View style={styles.bannerContent}>
@@ -193,7 +193,7 @@ const HelpScreen = () => {
         </View>
 
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

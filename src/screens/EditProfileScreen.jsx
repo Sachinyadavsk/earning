@@ -176,7 +176,7 @@ const EditProfileScreen = ({ navigation, route }) => {
             edges={['top', 'bottom']}
         >
             <StatusBar
-                barStyle="dark-content"
+                barStyle="white-content"
                 backgroundColor={Colors.background}
             />
 

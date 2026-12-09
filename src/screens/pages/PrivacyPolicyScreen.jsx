@@ -63,17 +63,17 @@ const PrivacyPolicyScreen = () => {
   ];
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
+    <View style={styles.container}>
+      <BackHeader
+        title="Privacy Policy"
+        subtitle="manage your personal information."
+      />
+      <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        <BackHeader
-          title="Privacy Policy"
-          subtitle="manage your personal information."
-        />
 
         {/* Privacy Notice */}
         <View style={styles.noticeCard}>
@@ -146,7 +146,7 @@ const PrivacyPolicyScreen = () => {
         </View>
 
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

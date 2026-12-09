@@ -369,7 +369,6 @@ const styles = StyleSheet.create({
     content: {
         flex: 1,
         backgroundColor: '#F4F4FA',
-        marginTop: 45
     },
     body: {
         padding: 14

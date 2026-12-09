@@ -109,12 +109,12 @@ export default BackHeader;
 // Styles
 const styles = StyleSheet.create({
     header: {
-        minHeight: 76,
+        minHeight: 100,
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 18,
         paddingVertical: 12,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#319B7D',
         borderBottomWidth: 1,
         borderBottomColor: '#F0F3F1',
         elevation: 2,
@@ -135,20 +135,22 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginRight: 13,
+        marginTop:40,
     },
     // Header Text
     headerText: {
         flex: 1,
         justifyContent: 'center',
+        marginTop:40
     },
     title: {
-        color: '#203A31',
+        color: '#FFFFFF',
         fontSize: 18,
         fontWeight: '800',
         letterSpacing: 0.2,
     },
     subtitle: {
-        color: '#87968F',
+        color: '#FFFFFF',
         fontSize: 12,
         fontWeight: '500',
         marginTop: 4,
@@ -162,6 +164,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginLeft: 10,
+        marginTop:40,
     },
     // Notification Badge
     notificationBadge: {

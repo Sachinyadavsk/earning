@@ -365,7 +365,6 @@ const s = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: "#F5F7FB",
-        marginTop: 45
     },
 
     center: {
