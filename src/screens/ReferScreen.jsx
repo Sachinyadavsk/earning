@@ -1,12 +1,13 @@
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import BackHeader from '../components/BackHeader';
-import { demoUser } from '../data/demoData';
+import { useAuth } from '../context/AuthContext';
 
 const ReferScreen = () => {
+    const { user } = useAuth();
     const copyCode = () => {
         try {
-            Clipboard.setString(demoUser.referralCode);
+            Clipboard.setString(user.my_ref_code);
             Alert.alert('Copied', 'Your referral code has been copied.');
         } catch (error) {
             Alert.alert('Error', 'Unable to copy referral code.');
@@ -16,7 +17,7 @@ const ReferScreen = () => {
     const shareCode = async () => {
         try {
             await Share.share({
-                message: `Join me and earn rewards! Use my referral code: ${demoUser.referralCode}`,
+                message: `Join me and earn rewards! Use my referral code: ${user.my_ref_code}`,
             });
         } catch (error) {
             Alert.alert('Error', 'Unable to share referral code.');
@@ -26,8 +27,8 @@ const ReferScreen = () => {
     return (
         <ScrollView style={styles.page} showsVerticalScrollIndicator={false}>
             <BackHeader
-                title="Redeem"
-                subtitle="Redeem your earned points"
+                title="Refer & Earn"
+                subtitle="Refer your earned points"
             />
             <View style={styles.banner}>
                 <Text style={styles.people}>👥</Text>
@@ -37,7 +38,7 @@ const ReferScreen = () => {
             <View style={styles.codeCard}>
                 <Text style={styles.label}>Your Referral Code</Text>
                 <View style={styles.codeBox}>
-                    <Text style={styles.code}>{demoUser.referralCode}</Text>
+                    <Text style={styles.code}>{user.my_ref_code}</Text>
                 </View>
                 <View style={styles.buttons}>
                     <TouchableOpacity style={styles.copy} onPress={copyCode}>
@@ -50,12 +51,12 @@ const ReferScreen = () => {
             </View>
             <View style={styles.stats}>
                 <View>
-                    <Text style={styles.statNumber}>{demoUser.referrals}</Text>
+                    <Text style={styles.statNumber}>{user.my_ref_code}</Text>
                     <Text style={styles.statLabel}>Friends Invited</Text>
                 </View>
                 <View style={styles.vertical} />
                 <View>
-                    <Text style={styles.statPoints}>✹ 10000 pts</Text>
+                    <Text style={styles.statPoints}>✹ 100 pts</Text>
                     <Text style={styles.statLabel}>Total Earned</Text>
                 </View>
             </View>
@@ -84,7 +85,7 @@ const ReferScreen = () => {
 export default ReferScreen
 
 const styles = StyleSheet.create({
-    page: { flex: 1, backgroundColor: '#F4F4FA'},
+    page: { flex: 1, backgroundColor: '#F4F4FA' },
     banner: { margin: 14, backgroundColor: '#20B991', borderRadius: 16, padding: 20, alignItems: 'center', elevation: 3 },
     people: { fontSize: 30, marginBottom: 12 },
     bannerTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '900' },
@@ -92,21 +93,21 @@ const styles = StyleSheet.create({
     codeCard: { backgroundColor: '#FFFFFF', borderRadius: 14, marginHorizontal: 14, padding: 16, alignItems: 'center' },
     label: { color: '#77748D', fontSize: 11, fontWeight: '700' },
     codeBox: { width: '100%', backgroundColor: '#F0EDFF', borderWidth: 1, borderColor: '#DED8FF', borderRadius: 10, padding: 14, marginTop: 12, alignItems: 'center' },
-    code: { color: '#7159E8', fontSize: 22, letterSpacing: 3, fontWeight: '900' },
+    code: { color: '#319B7D', fontSize: 22, letterSpacing: 3, fontWeight: '900' },
     buttons: { flexDirection: 'row', marginTop: 12, width: '100%' },
-    copy: { flex: 1, borderWidth: 1, borderColor: '#7159E8', borderRadius: 9, padding: 11, alignItems: 'center', marginRight: 8 },
-    copyText: { color: '#7159E8', fontSize: 11, fontWeight: '800' },
-    share: { flex: 1, backgroundColor: '#7159E8', borderRadius: 9, padding: 11, alignItems: 'center' },
+    copy: { flex: 1, borderWidth: 1, borderColor: '#319B7D', borderRadius: 9, padding: 11, alignItems: 'center', marginRight: 8 },
+    copyText: { color: '#319B7D', fontSize: 11, fontWeight: '800' },
+    share: { flex: 1, backgroundColor: '#319B7D', borderRadius: 9, padding: 11, alignItems: 'center' },
     shareText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
     stats: { margin: 14, padding: 17, backgroundColor: '#FFFFFF', borderRadius: 14, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' },
-    statNumber: { color: '#7159E8', fontSize: 20, fontWeight: '900', textAlign: 'center' },
+    statNumber: { color: '#319B7D', fontSize: 20, fontWeight: '900', textAlign: 'center' },
     statPoints: { color: '#E9AC00', fontSize: 14, fontWeight: '900' },
     statLabel: { color: '#9290A5', fontSize: 10, marginTop: 4, textAlign: 'center' },
     vertical: { height: 35, width: 1, backgroundColor: '#EEEAF7' },
     how: { backgroundColor: '#FFFFFF', marginHorizontal: 14, marginBottom: 18, borderRadius: 14, padding: 16 },
     howTitle: { color: '#282541', fontSize: 14, fontWeight: '900', marginBottom: 14 },
     step: { flexDirection: 'row', alignItems: 'center', marginBottom: 13 },
-    number: { width: 27, height: 27, borderRadius: 14, backgroundColor: '#7159E8', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+    number: { width: 27, height: 27, borderRadius: 14, backgroundColor: '#319B7D', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
     numberText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
     stepTitle: { color: '#302D49', fontSize: 11, fontWeight: '800' },
     stepDetail: { color: '#9693A7', fontSize: 9, marginTop: 3 },

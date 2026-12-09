@@ -182,8 +182,10 @@ const HomeScreen = () => {
                     <Text style={styles.coin}>✹</Text>
                     <Text style={styles.balance}>{user?.balance || 0}</Text>
                     <Text style={styles.pts}>pts</Text>
-                    <TouchableOpacity style={styles.redeem} onPress={() => navigation.navigate("Redeem")}>
-                        <Text style={styles.redeemText}>▣ Redeem</Text>
+                    <TouchableOpacity style={styles.redeem} onPress={() => navigation.navigate("Leads")}>
+                        <Text style={styles.redeemText}>
+                            <Ionicons name="gift-outline" size={18} style={{ color: "#DB2777" }} /> 
+                            Leads</Text>
                     </TouchableOpacity>
                 </View>
             </View>

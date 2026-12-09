@@ -105,178 +105,181 @@ const ChangePasswordScreen = () => {
                 barStyle="white-content"
                 backgroundColor="#F5F7FB"
             />
-            <ScrollView
-                showsVerticalScrollIndicator={false}
-                keyboardShouldPersistTaps="handled"
-                contentContainerStyle={styles.content}
-            >
-
-                {/* HEADER */}
-                <View style={styles.header}>
-                    <View style={styles.iconBox}>
-                        <Ionicons name="shield-checkmark-outline" size={35} color="#6C63FF" />
-                    </View>
-                    <Text style={styles.title}> Create New Password</Text>
-                    <Text style={styles.subtitle}>
-                        Keep your account secure by updating your password regularly.
-                    </Text>
-                </View>
-
-                {/* PASSWORD FORM */}
-                <View style={styles.formCard}>
-                    {/* CURRENT PASSWORD */}
-                    <View style={styles.field}>
-                        <Text style={styles.label}>Current Password</Text>
-                        <View style={styles.inputBox}>
-                            <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
-                            <TextInput
-                                style={styles.input}
-                                placeholder="Enter current password"
-                                placeholderTextColor="#A0A8B7"
-                                value={currentPassword}
-                                onChangeText={setCurrentPassword}
-                                secureTextEntry={!showCurrent}
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                                editable={!loading}
-                            />
-
-                            <TouchableOpacity
-                                onPress={() => setShowCurrent(!showCurrent)}
-                                disabled={loading}
-                                activeOpacity={0.7}
-                            >
-                                <Ionicons
-                                    name={
-                                        showCurrent
-                                            ? "eye-off-outline"
-                                            : "eye-outline"
-                                    }
-                                    size={21}
-                                    color="#8993A4"
-                                />
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-
-                    {/* NEW PASSWORD */}
-                    <View style={styles.field}>
-                        <Text style={styles.label}>New Password</Text>
-                        <View style={styles.inputBox}>
-                            <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
-                            <TextInput
-                                style={styles.input}
-                                placeholder="Enter new password"
-                                placeholderTextColor="#A0A8B7"
-                                value={newPassword}
-                                onChangeText={setNewPassword}
-                                secureTextEntry={!showNew}
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                                editable={!loading}
-                            />
-
-                            <TouchableOpacity
-                                onPress={() => setShowNew(!showNew)}
-                                disabled={loading}
-                                activeOpacity={0.7}
-                            >
-                                <Ionicons
-                                    name={
-                                        showNew
-                                            ? "eye-off-outline"
-                                            : "eye-outline"
-                                    }
-                                    size={21}
-                                    color="#8993A4"
-                                />
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-
-                    {/* CONFIRM PASSWORD */}
-                    <View style={styles.field}>
-                        <Text style={styles.label}>Confirm New Password</Text>
-                        <View style={styles.inputBox}>
-                            <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
-                            <TextInput
-                                style={styles.input}
-                                placeholder="Confirm new password"
-                                placeholderTextColor="#A0A8B7"
-                                value={confirmPassword}
-                                onChangeText={setConfirmPassword}
-                                secureTextEntry={!showConfirm}
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                                editable={!loading}
-                            />
-
-                            <TouchableOpacity
-                                onPress={() => setShowConfirm(!showConfirm)}
-                                disabled={loading}
-                                activeOpacity={0.7}
-                            >
-                                <Ionicons
-                                    name={
-                                        showConfirm
-                                            ? "eye-off-outline"
-                                            : "eye-outline"
-                                    }
-                                    size={21}
-                                    color="#8993A4"
-                                />
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-
-                    {/* PASSWORD REQUIREMENTS */}
-                    <View style={styles.infoBox}>
-                        <Ionicons name="information-circle-outline" size={19} color="#6C63FF" />
-                        <Text style={styles.infoText}>
-                            Password must contain at least 8 characters.
-                        </Text>
-                    </View>
-                </View>
-
-                {/* SAVE BUTTON */}
-                <TouchableOpacity
-                    style={[
-                        styles.saveButton,
-                        loading && styles.disabledButton,
-                    ]}
-                    onPress={savePassword}
-                    activeOpacity={0.8}
-                    disabled={loading}
+            <View style={styles.chagepLayout}>
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    keyboardShouldPersistTaps="handled"
+                    contentContainerStyle={styles.content}
                 >
 
-                    {loading ? (
+                    {/* HEADER */}
+                    <View style={styles.header}>
+                        <View style={styles.iconBox}>
+                            <Ionicons name="shield-checkmark-outline" size={35} color="#6C63FF" />
+                        </View>
+                        <Text style={styles.title}> Create New Password</Text>
+                        <Text style={styles.subtitle}>
+                            Keep your account secure by updating your password regularly.
+                        </Text>
+                    </View>
 
-                        <ActivityIndicator
-                            size="small"
-                            color="#FFFFFF"
-                        />
+                    {/* PASSWORD FORM */}
+                    <View style={styles.formCard}>
+                        {/* CURRENT PASSWORD */}
+                        <View style={styles.field}>
+                            <Text style={styles.label}>Current Password</Text>
+                            <View style={styles.inputBox}>
+                                <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
+                                <TextInput
+                                    style={styles.input}
+                                    placeholder="Enter current password"
+                                    placeholderTextColor="#A0A8B7"
+                                    value={currentPassword}
+                                    onChangeText={setCurrentPassword}
+                                    secureTextEntry={!showCurrent}
+                                    autoCapitalize="none"
+                                    autoCorrect={false}
+                                    editable={!loading}
+                                />
 
-                    ) : (
+                                <TouchableOpacity
+                                    onPress={() => setShowCurrent(!showCurrent)}
+                                    disabled={loading}
+                                    activeOpacity={0.7}
+                                >
+                                    <Ionicons
+                                        name={
+                                            showCurrent
+                                                ? "eye-off-outline"
+                                                : "eye-outline"
+                                        }
+                                        size={21}
+                                        color="#8993A4"
+                                    />
+                                </TouchableOpacity>
+                            </View>
+                        </View>
 
-                        <Ionicons
-                            name="lock-closed-outline"
-                            size={20}
-                            color="#FFFFFF"
-                        />
+                        {/* NEW PASSWORD */}
+                        <View style={styles.field}>
+                            <Text style={styles.label}>New Password</Text>
+                            <View style={styles.inputBox}>
+                                <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
+                                <TextInput
+                                    style={styles.input}
+                                    placeholder="Enter new password"
+                                    placeholderTextColor="#A0A8B7"
+                                    value={newPassword}
+                                    onChangeText={setNewPassword}
+                                    secureTextEntry={!showNew}
+                                    autoCapitalize="none"
+                                    autoCorrect={false}
+                                    editable={!loading}
+                                />
 
-                    )}
+                                <TouchableOpacity
+                                    onPress={() => setShowNew(!showNew)}
+                                    disabled={loading}
+                                    activeOpacity={0.7}
+                                >
+                                    <Ionicons
+                                        name={
+                                            showNew
+                                                ? "eye-off-outline"
+                                                : "eye-outline"
+                                        }
+                                        size={21}
+                                        color="#8993A4"
+                                    />
+                                </TouchableOpacity>
+                            </View>
+                        </View>
 
-                    <Text style={styles.saveButtonText}>
-                        {loading ? "Please wait..." : "Update Password"}
+                        {/* CONFIRM PASSWORD */}
+                        <View style={styles.field}>
+                            <Text style={styles.label}>Confirm New Password</Text>
+                            <View style={styles.inputBox}>
+                                <Ionicons name="lock-closed-outline" size={19} color="#94A3B8" />
+                                <TextInput
+                                    style={styles.input}
+                                    placeholder="Confirm new password"
+                                    placeholderTextColor="#A0A8B7"
+                                    value={confirmPassword}
+                                    onChangeText={setConfirmPassword}
+                                    secureTextEntry={!showConfirm}
+                                    autoCapitalize="none"
+                                    autoCorrect={false}
+                                    editable={!loading}
+                                />
+
+                                <TouchableOpacity
+                                    onPress={() => setShowConfirm(!showConfirm)}
+                                    disabled={loading}
+                                    activeOpacity={0.7}
+                                >
+                                    <Ionicons
+                                        name={
+                                            showConfirm
+                                                ? "eye-off-outline"
+                                                : "eye-outline"
+                                        }
+                                        size={21}
+                                        color="#8993A4"
+                                    />
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+
+                        {/* PASSWORD REQUIREMENTS */}
+                        <View style={styles.infoBox}>
+                            <Ionicons name="information-circle-outline" size={19} color="#6C63FF" />
+                            <Text style={styles.infoText}>
+                                Password must contain at least 8 characters.
+                            </Text>
+                        </View>
+                    </View>
+
+                    {/* SAVE BUTTON */}
+                    <TouchableOpacity
+                        style={[
+                            styles.saveButton,
+                            loading && styles.disabledButton,
+                        ]}
+                        onPress={savePassword}
+                        activeOpacity={0.8}
+                        disabled={loading}
+                    >
+
+                        {loading ? (
+
+                            <ActivityIndicator
+                                size="small"
+                                color="#FFFFFF"
+                            />
+
+                        ) : (
+
+                            <Ionicons
+                                name="lock-closed-outline"
+                                size={20}
+                                color="#FFFFFF"
+                            />
+
+                        )}
+
+                        <Text style={styles.saveButtonText}>
+                            {loading ? "Please wait..." : "Update Password"}
+                        </Text>
+
+                    </TouchableOpacity>
+
+                    <Text style={styles.bottomText}>
+                        Never share your password with anyone.
                     </Text>
 
-                </TouchableOpacity>
+                </ScrollView>
+            </View>
 
-                <Text style={styles.bottomText}>
-                    Never share your password with anyone.
-                </Text>
-
-            </ScrollView>
 
         </View>
     );
@@ -291,9 +294,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: "#F5F7FB",
-        paddingHorizontal: 20,
     },
 
+    chagepLayout: {
+        paddingHorizontal: 20,
+    },
     content: {
         paddingBottom: 35,
     },

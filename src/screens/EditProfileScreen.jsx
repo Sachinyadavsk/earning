@@ -14,7 +14,6 @@ import {
     ActivityIndicator,
 } from 'react-native';
 
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import BackHeader from '../components/BackHeader';
 import Colors from '../theme/Color';
@@ -136,12 +135,7 @@ const EditProfileScreen = ({ navigation, route }) => {
 
         } catch (error) {
             console.log('Update Profile Error:', error);
-
-            Alert.alert(
-                'Error',
-                'Unable to update profile. Please try again.'
-            );
-
+            Alert.alert('Error', 'Unable to update profile. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -152,29 +146,22 @@ const EditProfileScreen = ({ navigation, route }) => {
         <View style={styles.infoRow}>
             <View style={styles.infoRowLeft}>
                 <View style={styles.infoRowIcon}>
-                    <Ionicons
-                        name={icon}
-                        size={19}
-                        color={Colors.primary}
-                    />
+                    <Ionicons name={icon} size={19} color={Colors.primary} />
                 </View>
-
-                <Text style={styles.infoRowLabel}>
-                    {label}
-                </Text>
+                <Text style={styles.infoRowLabel}>{label}</Text>
             </View>
-
-            <Text style={styles.infoRowValue} numberOfLines={2}>
-                {value || 'Not available'}
-            </Text>
+            <Text style={styles.infoRowValue} numberOfLines={2}>{value || 'Not available'}</Text>
         </View>
     );
 
     return (
-        <SafeAreaView
-            style={styles.safeArea}
-            edges={['top', 'bottom']}
-        >
+        <View style={styles.safeArea}>
+            {/* Header */}
+            <BackHeader
+                title="Edit Profile"
+                subtitle="Update your personal information"
+            />
+
             <StatusBar
                 barStyle="white-content"
                 backgroundColor={Colors.background}
@@ -184,13 +171,6 @@ const EditProfileScreen = ({ navigation, route }) => {
                 style={{ flex: 1 }}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-
-                {/* Header */}
-                <BackHeader
-                    title="Edit Profile"
-                    subtitle="Update your personal information"
-                />
-
                 <ScrollView
                     showsVerticalScrollIndicator={false}
                     keyboardShouldPersistTaps="handled"
@@ -202,25 +182,16 @@ const EditProfileScreen = ({ navigation, route }) => {
 
                         <View style={styles.avatarContainer}>
                             <View style={styles.avatar}>
-                                <Text style={styles.avatarText}>
-                                    {getInitials(name)}
-                                </Text>
+                                <Text style={styles.avatarText}>{getInitials(name)}</Text>
                             </View>
                         </View>
-
-                        <Text style={styles.profileName}>
-                            {name || 'Your Name'}
-                        </Text>
-
+                        <Text style={styles.profileName}> {name || 'Your Name'}</Text>
                         <View style={styles.statusContainer}>
                             <View
                                 style={[
                                     styles.statusDot,
                                     {
-                                        backgroundColor:
-                                            status == '1'
-                                                ? Colors.success
-                                                : Colors.danger,
+                                        backgroundColor: status == '1' ? Colors.success : Colors.danger,
                                     },
                                 ]}
                             />
@@ -229,73 +200,41 @@ const EditProfileScreen = ({ navigation, route }) => {
                                 style={[
                                     styles.profileStatus,
                                     {
-                                        color:
-                                            status == '1'
-                                                ? Colors.success
-                                                : Colors.danger,
+                                        color: status == '1' ? Colors.success : Colors.danger,
                                     },
                                 ]}
                             >
-                                {status == '1'
-                                    ? 'Active Account'
-                                    : 'Inactive Account'}
+                                {status == '1' ? 'Active Account' : 'Inactive Account'}
                             </Text>
 
                             <Ionicons
-                                name={
-                                    status == '1'
-                                        ? 'checkmark-circle'
-                                        : 'close-circle'
-                                }
+                                name={status == '1' ? 'checkmark-circle' : 'close-circle'}
                                 size={17}
-                                color={
-                                    status == '1'
-                                        ? Colors.success
-                                        : Colors.danger
-                                }
+                                color={status == '1' ? Colors.success : Colors.danger}
                             />
                         </View>
 
-                        <Text style={styles.profileSubtitle}>
-                            Manage your account information
-                        </Text>
-
+                        <Text style={styles.profileSubtitle}>Manage your account information</Text>
                     </View>
 
                     {/* Personal Information */}
                     <View style={styles.section}>
-
                         <View style={styles.sectionHeader}>
-                            <Ionicons
-                                name="person-outline"
-                                size={20}
-                                color={Colors.primary}
-                            />
-
-                            <Text style={styles.sectionTitle}>
-                                Personal Information
-                            </Text>
+                            <Ionicons name="person-outline" size={20} color={Colors.primary} />
+                            <Text style={styles.sectionTitle}>Personal Information</Text>
                         </View>
 
                         {/* Full Name */}
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>
-                                Full Name
-                            </Text>
-
+                            <Text style={styles.label}> Full Name</Text>
                             <View
                                 style={[
                                     styles.inputContainer,
                                     errors.name && styles.inputError,
                                 ]}
                             >
-                                <Ionicons
-                                    name="person-outline"
-                                    size={20}
-                                    color={Colors.secondary}
-                                    style={styles.inputIcon}
-                                />
-
+                                <Ionicons name="person-outline" size={20} color={Colors.secondary}
+                                    style={styles.inputIcon} />
                                 <TextInput
                                     value={name}
                                     onChangeText={(value) => {
@@ -317,18 +256,13 @@ const EditProfileScreen = ({ navigation, route }) => {
                             </View>
 
                             {errors.name ? (
-                                <Text style={styles.errorText}>
-                                    {errors.name}
-                                </Text>
+                                <Text style={styles.errorText}>{errors.name}</Text>
                             ) : null}
                         </View>
 
                         {/* Email Address */}
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>
-                                Email Address
-                            </Text>
-
+                            <Text style={styles.label}>Email Address</Text>
                             <View
                                 style={[
                                     styles.inputContainer,
@@ -352,20 +286,13 @@ const EditProfileScreen = ({ navigation, route }) => {
                                     autoCapitalize="none"
                                 />
 
-                                <Ionicons
-                                    name="lock-closed-outline"
-                                    size={17}
-                                    color={Colors.secondary}
-                                />
+                                <Ionicons name="lock-closed-outline" size={17} color={Colors.secondary} />
                             </View>
                         </View>
 
                         {/* Phone Number */}
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>
-                                Phone Number
-                            </Text>
-
+                            <Text style={styles.label}>Phone Number</Text>
                             <View
                                 style={[
                                     styles.inputContainer,
@@ -480,35 +407,26 @@ const EditProfileScreen = ({ navigation, route }) => {
 
                     {/* Security Information */}
                     <View style={styles.infoCard}>
-
                         <View style={styles.infoIcon}>
-                            <Ionicons
-                                name="lock-closed-outline"
-                                size={22}
-                                color={Colors.primary}
-                            />
+                            <Ionicons name="lock-closed-outline" size={22} color={Colors.primary} />
                         </View>
 
                         <View style={{ flex: 1 }}>
                             <Text style={styles.infoTitle}>
                                 Your information is safe
                             </Text>
-
                             <Text style={styles.infoDescription}>
                                 Your account information is protected.
                                 Only permitted profile details can be changed.
                             </Text>
                         </View>
-
                     </View>
 
                     <View style={{ height: 25 }} />
-
                 </ScrollView>
 
                 {/* Save Button */}
                 <View style={styles.bottomContainer}>
-
                     <TouchableOpacity
                         style={[
                             styles.saveButton,
@@ -522,23 +440,14 @@ const EditProfileScreen = ({ navigation, route }) => {
                             <ActivityIndicator color={Colors.white} />
                         ) : (
                             <>
-                                <Text style={styles.saveButtonText}>
-                                    Save Changes
-                                </Text>
-
-                                <Ionicons
-                                    name="arrow-forward"
-                                    size={19}
-                                    color={Colors.white}
-                                />
+                                <Text style={styles.saveButtonText}>Save Changes</Text>
+                                <Ionicons name="arrow-forward" size={19} color={Colors.white} />
                             </>
                         )}
                     </TouchableOpacity>
-
                 </View>
-
             </KeyboardAvoidingView>
-        </SafeAreaView>
+        </View>
     );
 };
 
@@ -770,7 +679,7 @@ const styles = StyleSheet.create({
     bottomContainer: {
         paddingHorizontal: 20,
         paddingTop: 12,
-        paddingBottom: Platform.OS === 'ios' ? 8 : 12,
+        paddingBottom: Platform.OS === 'ios' ? 8 : 59,
         backgroundColor: Colors.background,
     },
 
