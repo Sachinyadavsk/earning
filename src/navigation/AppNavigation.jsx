@@ -33,7 +33,13 @@ import ContactUsScreen from '../screens/pages/ContactUsScreen';
 import HelpScreen from '../screens/pages/HelpScreen';
 import PrivacyPolicyScreen from '../screens/pages/PrivacyPolicyScreen';
 import TermsConditionsScreen from '../screens/pages/TermsConditionsScreen'
+import OnboardingScreen from '../screens/OnboardingScreen';
 
+
+// auth
+import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
+import ResetPasswordScreen from '../screens/auth/ResetPasswordScreen';
+import VerifyOptScreen from '../screens/auth/VerifyOptScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -150,11 +156,19 @@ const AppStack = () => {
                     <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
                     <Stack.Screen name="TermsConditions" component={TermsConditionsScreen} />
 
+
                 </>
             ) : (
                 <>
+
                     <Stack.Screen name="Login" component={LoginScreen} />
                     <Stack.Screen name="Register" component={RegisterScreen} />
+                    <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+                    <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+                    <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+                    <Stack.Screen name="VerifyOpt" component={VerifyOptScreen} />
+
+
                 </>
             )}
         </Stack.Navigator>

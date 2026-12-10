@@ -32,6 +32,7 @@ export const appLog = async ({
                 Authorization: `Bearer ${token}`,
                 Accept: "application/json",
                 "Content-Type": "application/json",
+                "Cache-Control": "no-cache",
             },
             body: JSON.stringify(payload),
         });

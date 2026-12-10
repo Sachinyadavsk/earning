@@ -8,9 +8,11 @@ import { AuthProvider, useAuth } from './src/context/AuthContext';
 import useAppActivity from './src/hooks/useAppActivity';
 import InternetConnection from './src/components/InternetConnection';
 import { StyleSheet, View } from 'react-native';
+import OnboardingScreen from './src/screens/OnboardingScreen';
 
 const AppContent = () => {
   const [showSplash, setShowSplash] = useState(true);
+  const [showOnboarding, setShowOnboarding] = useState(true);
 
   const {
     token,
@@ -36,6 +38,18 @@ const AppContent = () => {
     return (
       <>
         <SplashScreen />
+        <InternetConnection />
+      </>
+    );
+  }
+
+  // Show Onboarding Screen
+  if (showOnboarding) {
+    return (
+      <>
+        <OnboardingScreen
+          onComplete={() => setShowOnboarding(false)}
+        />
         <InternetConnection />
       </>
     );
