@@ -251,20 +251,9 @@ const ChangePasswordScreen = () => {
                     >
 
                         {loading ? (
-
-                            <ActivityIndicator
-                                size="small"
-                                color="#FFFFFF"
-                            />
-
+                            <ActivityIndicator  size="small" color="#FFFFFF"/>
                         ) : (
-
-                            <Ionicons
-                                name="lock-closed-outline"
-                                size={20}
-                                color="#FFFFFF"
-                            />
-
+                            <Ionicons  name="lock-closed-outline" size={20} color="#FFFFFF"/>
                         )}
 
                         <Text style={styles.saveButtonText}>
@@ -272,15 +261,11 @@ const ChangePasswordScreen = () => {
                         </Text>
 
                     </TouchableOpacity>
-
                     <Text style={styles.bottomText}>
                         Never share your password with anyone.
                     </Text>
-
                 </ScrollView>
             </View>
-
-
         </View>
     );
 };

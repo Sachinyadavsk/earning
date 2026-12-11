@@ -1,6 +1,4 @@
-
 import React, { useEffect, useState } from 'react';
-
 import {
     View,
     Text,
@@ -53,42 +51,24 @@ const InternetConnection = () => {
     return (
         <View style={styles.container}>
             <Text style={styles.icon}>📡</Text>
-            <Text style={styles.title}>
-                No Internet Connection!
-            </Text>
-            <Text style={styles.message}>
-                Please check your internet connection and try again.
-            </Text>
-
-            <TouchableOpacity
-                style={styles.button}
-                onPress={checkConnection}
-                disabled={checking}
-            >
+            <Text style={styles.title}>No Internet Connection!</Text>
+            <Text style={styles.message}>Please check your internet connection and try again.</Text>
+            <TouchableOpacity style={styles.button} onPress={checkConnection} disabled={checking}>
                 {checking ? (
                     <ActivityIndicator color="#fff" />
                 ) : (
-                    <Text style={styles.buttonText}>
-                        Try Again
-                    </Text>
+                    <Text style={styles.buttonText}>Try Again</Text>
                 )}
             </TouchableOpacity>
 
-            <TouchableOpacity
-                style={styles.settingsButton}
-                onPress={openSettings}
-            >
-                <Text style={styles.settingsText}>
-                    Go to Settings
-                </Text>
+            <TouchableOpacity style={styles.settingsButton} onPress={openSettings}>
+                <Text style={styles.settingsText}>Go to Settings</Text>
             </TouchableOpacity>
-
         </View>
     );
 };
 
 const styles = StyleSheet.create({
-
     container: {
         position: 'absolute',
         top: 0,
@@ -102,26 +82,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         padding: 25,
     },
-
-    icon: {
-        fontSize: 55,
-        marginBottom: 20,
-    },
-
-    title: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: '#222',
-        marginBottom: 10,
-    },
-
-    message: {
-        fontSize: 15,
-        color: '#666',
-        textAlign: 'center',
-        marginBottom: 25,
-    },
-
+    icon: { fontSize: 55, marginBottom: 20, },
+    title: { fontSize: 22, fontWeight: 'bold', color: '#222', marginBottom: 10, },
+    message: { fontSize: 15, color: '#666', textAlign: 'center', marginBottom: 25, },
     button: {
         backgroundColor: '#007bff',
         paddingVertical: 12,
@@ -130,24 +93,9 @@ const styles = StyleSheet.create({
         minWidth: 130,
         alignItems: 'center',
     },
-
-    buttonText: {
-        color: '#fff',
-        fontWeight: 'bold',
-        fontSize: 15,
-    },
-
-    settingsButton: {
-        marginTop: 18,
-        padding: 10,
-    },
-
-    settingsText: {
-        color: '#007bff',
-        fontSize: 15,
-        fontWeight: '600',
-    },
-
+    buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 15, },
+    settingsButton: { marginTop: 18, padding: 10, },
+    settingsText: { color: '#007bff', fontSize: 15, fontWeight: '600', },
 });
 
 export default InternetConnection;

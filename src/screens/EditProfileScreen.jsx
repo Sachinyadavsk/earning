@@ -300,13 +300,7 @@ const EditProfileScreen = ({ navigation, route }) => {
                                     errors.phone && styles.inputError,
                                 ]}
                             >
-                                <Ionicons
-                                    name="call-outline"
-                                    size={20}
-                                    color={Colors.secondary}
-                                    style={styles.inputIcon}
-                                />
-
+                                <Ionicons name="call-outline" size={20} color={Colors.secondary} style={styles.inputIcon} />
                                 <TextInput
                                     value={phone}
                                     onChangeText={(value) => {
@@ -331,20 +325,13 @@ const EditProfileScreen = ({ navigation, route }) => {
                                 />
 
                                 {phoneLocked && (
-                                    <Ionicons
-                                        name="lock-closed-outline"
-                                        size={17}
-                                        color={Colors.secondary}
-                                    />
+                                    <Ionicons name="lock-closed-outline" size={17} color={Colors.secondary} />
                                 )}
                             </View>
 
                             {errors.phone ? (
-                                <Text style={styles.errorText}>
-                                    {errors.phone}
-                                </Text>
+                                <Text style={styles.errorText}>{errors.phone}</Text>
                             ) : null}
-
                             <Text style={styles.hintText}>
                                 {phoneLocked
                                     ? 'Phone number cannot be changed once added.'
@@ -356,53 +343,21 @@ const EditProfileScreen = ({ navigation, route }) => {
 
                     {/* Account Information */}
                     <View style={styles.section}>
-
                         <View style={styles.sectionHeader}>
-                            <Ionicons
-                                name="shield-checkmark-outline"
-                                size={20}
-                                color={Colors.primary}
-                            />
-
-                            <Text style={styles.sectionTitle}>
-                                Account Information
-                            </Text>
+                            <Ionicons name="shield-checkmark-outline" size={20} color={Colors.primary} />
+                            <Text style={styles.sectionTitle}>Account Information</Text>
                         </View>
-
-                        <InfoRow
-                            label="Country ISO"
-                            value={countryISO}
-                            icon="globe-outline"
-                        />
-
+                        <InfoRow label="Country ISO" value={countryISO} icon="globe-outline" />
                         <View style={styles.rowDivider} />
-
-                        <InfoRow
-                            label="Account IP"
-                            value={accountIP}
-                            icon="wifi-outline"
-                        />
-
+                        <InfoRow label="Account IP" value={accountIP} icon="wifi-outline" />
                         <View style={styles.rowDivider} />
-
-                        <InfoRow
-                            label="Joined On"
-                            value={formatDate(joinedOn)}
-                            icon="calendar-outline"
-                        />
-
+                        <InfoRow label="Joined On" value={formatDate(joinedOn)} icon="calendar-outline" />
                         <View style={styles.rowDivider} />
-
                         <InfoRow
                             label="Account Status"
-                            value={
-                                status == '1'
-                                    ? 'Active'
-                                    : 'Inactive'
-                            }
+                            value={status == '1' ? 'Active' : 'Inactive'}
                             icon="checkmark-circle-outline"
                         />
-
                     </View>
 
                     {/* Security Information */}
@@ -410,7 +365,6 @@ const EditProfileScreen = ({ navigation, route }) => {
                         <View style={styles.infoIcon}>
                             <Ionicons name="lock-closed-outline" size={22} color={Colors.primary} />
                         </View>
-
                         <View style={{ flex: 1 }}>
                             <Text style={styles.infoTitle}>
                                 Your information is safe
@@ -421,7 +375,6 @@ const EditProfileScreen = ({ navigation, route }) => {
                             </Text>
                         </View>
                     </View>
-
                     <View style={{ height: 25 }} />
                 </ScrollView>
 

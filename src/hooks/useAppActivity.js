@@ -23,24 +23,15 @@ const useAppActivity = (userId = null, token = null) => {
             (nextState) => {
 
                 if (nextState === 'active') {
-                    logActivity(
-                        'app_foreground',
-                        'App moved to foreground'
-                    );
+                    logActivity('app_foreground', 'App moved to foreground');
                 }
 
                 if (nextState === 'background') {
-                    logActivity(
-                        'app_background',
-                        'App moved to background'
-                    );
+                    logActivity('app_background', 'App moved to background');
                 }
 
                 if (nextState === 'inactive') {
-                    logActivity(
-                        'app_inactive',
-                        'App became inactive'
-                    );
+                    logActivity('app_inactive', 'App became inactive');
                 }
             }
         );

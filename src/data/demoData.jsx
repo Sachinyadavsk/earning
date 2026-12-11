@@ -8,11 +8,6 @@ export const demoUser = {
     referralCode: '2SHOTK',
 };
 
-export const offers = [
-    { name: 'AdMantum', description: 'Install Apps To Earn Points', icon: '📲', points: 'Earn' },
-    { name: 'Adscend Media', description: 'Complete offers and surveys', icon: '🌐', points: 'Earn' },
-    { name: 'CpaLead', description: 'Try offers and earn rewards', icon: '🎁', points: 'Earn' },
-];
 
 export const rewards = [
     { name: 'PayPal', subtitle: '$1 USD', cost: '1000', icon: '🅿️', color: '#EAF1FF' },
