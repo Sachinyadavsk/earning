@@ -382,7 +382,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         gap: 9,
-        marginTop: 22,
     },
 
     saveButtonText: {
