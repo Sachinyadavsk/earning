@@ -19,7 +19,7 @@ const HelpScreen = () => {
   const [expanded, setExpanded] = useState(null);
 
   const categories = [
-    { icon: 'person-outline', title: 'Account & Profile', color: '#245759' },
+    { icon: 'person-outline', title: 'Account & Profile', color: '#2563EB' },
     { icon: 'wallet-outline', title: 'Payments & Balance', color: '#16A34A' },
     { icon: 'shield-checkmark-outline', title: 'Security & Privacy', color: '#9333EA' },
     { icon: 'settings-outline', title: 'App Settings', color: '#EA580C' },
@@ -73,7 +73,7 @@ const HelpScreen = () => {
               onPress={() => Linking.openURL('mailto:support@example.com')}
             >
               <Text style={styles.bannerButtonText}>Get Support</Text>
-              <Ionicons name="arrow-forward" size={16} color="#245759" />
+              <Ionicons name="arrow-forward" size={16} color="#2563EB" />
             </TouchableOpacity>
           </View>
           <Ionicons
@@ -121,7 +121,7 @@ const HelpScreen = () => {
               Quick answers to common questions
             </Text>
           </View>
-          <Ionicons name="chatbubbles-outline" size={25} color="#245759" />
+          <Ionicons name="chatbubbles-outline" size={25} color="#2563EB" />
         </View>
 
         {faqs.map((item, index) => (
@@ -140,7 +140,7 @@ const HelpScreen = () => {
               <Ionicons
                 name={expanded === index ? 'remove-circle-outline' : 'add-circle-outline'}
                 size={22}
-                color="#245759"
+                color="#2563EB"
               />
             </View>
 
@@ -158,7 +158,7 @@ const HelpScreen = () => {
             <Ionicons
               name="headset-outline"
               size={30}
-              color="#245759"
+              color="#2563EB"
             />
           </View>
 
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   },
   banner: {
     marginHorizontal: 18,
-    backgroundColor: '#245759',
+    backgroundColor: '#2563EB',
     borderRadius: 18,
     padding: 20,
     flexDirection: 'row',
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   bannerButtonText: {
-    color: '#245759',
+    color: '#2563EB',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   supportButton: {
-    backgroundColor: '#245759',
+    backgroundColor: '#2563EB',
     borderRadius: 11,
     paddingHorizontal: 22,
     paddingVertical: 13,

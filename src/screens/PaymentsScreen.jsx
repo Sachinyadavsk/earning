@@ -166,7 +166,7 @@ const PaymentsScreen = () => {
                 }
             >
                 {/* TOTAL WITHDRAWAL */}
-                <Card backgroundColor="#245759" radius={22} padding={18}>
+                <Card backgroundColor="#2563EB" radius={22} padding={18}>
                     <Text style={s.heroLabel}>Total Withdrawals</Text>
                     <Text style={s.heroAmount}>{formatAmount(totalWithdrawal)}</Text>
                     <View style={s.heroFooter}>

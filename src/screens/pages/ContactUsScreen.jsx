@@ -22,7 +22,7 @@ const ContactUsScreen = () => {
             title: 'Email Us',
             subtitle: 'Our team is ready to help',
             value: 'support@example.com',
-            color: '#245759',
+            color: '#2563EB',
             action: () => Linking.openURL('mailto:support@example.com'),
         },
         {
@@ -110,7 +110,7 @@ const ContactUsScreen = () => {
                 {/* Business Hours */}
                 <View style={styles.hoursCard}>
                     <View style={styles.hoursHeader}>
-                        <Ionicons name="time-outline" size={23} color="#245759" />
+                        <Ionicons name="time-outline" size={23} color="#2563EB" />
                         <Text style={styles.hoursTitle}>Support Hours</Text>
                     </View>
 
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#F8FAFC',
     },
     banner: {
-        backgroundColor: '#245759',
+        backgroundColor: '#2563EB',
         marginHorizontal: 18,
         borderRadius: 18,
         padding: 20,
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     contactValue: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#245759',
+        color: '#2563EB',
         marginTop: 6,
     },
     hoursCard: {
