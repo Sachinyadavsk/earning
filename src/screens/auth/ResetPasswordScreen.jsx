@@ -87,7 +87,7 @@ const ResetPasswordScreen = ({ navigation, route }) => {
 
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Text style={styles.backText}>
-            <Ionicons name='arrow-back' color="#319B7D" size={28}/>
+            <Ionicons name='arrow-back' color="#245759" size={28}/>
           </Text>
         </TouchableOpacity>
 
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   showText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#319B7D',
+    color: '#245759',
     padding: 5,
   },
   hint: {
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
   },
   button: {
     height: 55,
-    backgroundColor: '#319B7D',
+    backgroundColor: '#245759',
     borderRadius: 13,
     alignItems: 'center',
     justifyContent: 'center',

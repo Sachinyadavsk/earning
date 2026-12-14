@@ -19,11 +19,11 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 
 const notificationStyles = {
-    success: { icon: 'checkmark-circle', color: '#319B7D', background: '#E8F6F0' },
+    success: { icon: 'checkmark-circle', color: '#245759', background: '#E8F6F0' },
     payment: { icon: 'wallet', color: '#4787D9', background: '#EAF2FF' },
     account: { icon: 'person-circle', color: '#9870D9', background: '#F2EDFF' },
     offer: { icon: 'gift', color: '#E69A38', background: '#FFF4E5' },
-    default: { icon: 'notifications', color: '#319B7D', background: '#E8F6F0' },
+    default: { icon: 'notifications', color: '#245759', background: '#E8F6F0' },
 };
 
 // Normalize database records
@@ -321,7 +321,7 @@ const NotificationsScreen = () => {
     if (authLoading) {
         return (
             <View style={styles.fullLoader}>
-                <ActivityIndicator size="large" color="#319B7D" />
+                <ActivityIndicator size="large" color="#245759" />
             </View>
         );
     }
@@ -336,7 +336,7 @@ const NotificationsScreen = () => {
                 />
 
                 <View style={styles.emptyContainer}>
-                    <Ionicons name="lock-closed-outline" size={42} color="#319B7D" />
+                    <Ionicons name="lock-closed-outline" size={42} color="#245759" />
                     <Text style={styles.emptyTitle}> Please login</Text>
                     <Text style={styles.emptyMessage}>Login to view your notifications.</Text>
                 </View>
@@ -357,7 +357,7 @@ const NotificationsScreen = () => {
                 <View style={styles.summaryCard}>
                     <View style={styles.summaryLeft}>
                         <View style={styles.summaryIcon}>
-                            <Ionicons name="notifications" size={25} color="#319B7D" />
+                            <Ionicons name="notifications" size={25} color="#245759" />
                         </View>
                         <View>
                             <Text style={styles.summaryTitle}>Your Notifications</Text>
@@ -421,7 +421,7 @@ const NotificationsScreen = () => {
                 {/* NOTIFICATION LIST */}
                 {loading ? (
                     <View style={styles.loaderContainer}>
-                        <ActivityIndicator size="large" color="#319B7D" />
+                        <ActivityIndicator size="large" color="#245759" />
                         <Text style={styles.loaderText}>Loading notifications...</Text>
                     </View>
                 ) : (
@@ -436,15 +436,15 @@ const NotificationsScreen = () => {
                             <RefreshControl
                                 refreshing={refreshing}
                                 onRefresh={() => fetchNotifications(true)}
-                                colors={['#319B7D']}
-                                tintColor="#319B7D"
+                                colors={['#245759']}
+                                tintColor="#245759"
                             />
                         }
 
                         ListEmptyComponent={
                             <View style={styles.emptyContainer}>
                                 <View style={styles.emptyIcon}>
-                                    <Ionicons name="notifications-off-outline" size={42} color="#319B7D" />
+                                    <Ionicons name="notifications-off-outline" size={42} color="#245759" />
                                 </View>
 
                                 <Text style={styles.emptyTitle}>
@@ -463,7 +463,7 @@ const NotificationsScreen = () => {
                 {/* ACTION LOADER */}
                 {actionLoading && (
                     <View style={styles.actionLoader}>
-                        <ActivityIndicator size="small" color="#319B7D" />
+                        <ActivityIndicator size="small" color="#245759" />
                     </View>
                 )}
             </View>
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
     countText: {
         fontSize: 23,
         fontWeight: '900',
-        color: '#319B7D',
+        color: '#245759',
         marginLeft: 10,
     },
     tabHeader: {
@@ -554,7 +554,7 @@ const styles = StyleSheet.create({
         borderRadius: 9,
     },
     activeTab: {
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
     },
     tabText: {
         color: '#788B81',
@@ -576,7 +576,7 @@ const styles = StyleSheet.create({
     },
     tabBadgeText: {
         fontSize: 9,
-        color: '#319B7D',
+        color: '#245759',
         fontWeight: '800',
     },
     deleteAllText: {
@@ -592,7 +592,7 @@ const styles = StyleSheet.create({
     markAllText: {
         fontSize: 11,
         fontWeight: '700',
-        color: '#319B7D',
+        color: '#245759',
     },
     listContent: {
         paddingBottom: 25,
@@ -637,7 +637,7 @@ const styles = StyleSheet.create({
         width: 8,
         height: 8,
         borderRadius: 4,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
         marginLeft: 8,
     },
     notificationMessage: {

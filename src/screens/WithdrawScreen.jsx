@@ -725,7 +725,7 @@ const styles = StyleSheet.create({
   },
 
   balanceCard: {
-    backgroundColor: "#319B7D",
+    backgroundColor: "#245759",
     borderRadius: 20,
     padding: 22,
     marginTop: 12

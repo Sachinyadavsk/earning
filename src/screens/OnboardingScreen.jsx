@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     logo: {
         fontSize: 22,
         fontWeight: '800',
-        color: '#319B7D',
+        color: '#245759',
     },
 
     logoHighlight: {
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
     highlight: {
         fontSize: 34,
         fontWeight: '800',
-        color: '#319B7D',
+        color: '#245759',
         textAlign: 'center',
         marginTop: 3,
     },
@@ -298,13 +298,13 @@ const styles = StyleSheet.create({
 
     activeDot: {
         width: 28,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
     },
 
     nextButton: {
         height: 58,
         borderRadius: 30,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',

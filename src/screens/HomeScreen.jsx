@@ -14,6 +14,7 @@ import {
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import axios from 'axios';
+import CustomTabView from '../components/CustomTabView';
 
 import { useAuth } from '../context/AuthContext';
 import Colors from '../theme/Color';
@@ -356,7 +357,7 @@ const HomeScreen = () => {
                         onPress={() => navigation.navigate('Leads')}
                     >
                         <Text style={styles.redeemText}>
-                            <Ionicons name="gift-outline" size={18} color="#DB2777" />{' '}Leads
+                            <Ionicons name="gift-outline" size={18} color={Colors.danger} />{' '}Leads
                         </Text>
                     </TouchableOpacity>
                 </View>
@@ -386,43 +387,40 @@ const HomeScreen = () => {
 
                     {loading && !refreshing ? (
                         <View style={styles.loader}>
-                            <ActivityIndicator size="large" color="#6C4CF1" />
+                            <ActivityIndicator size="large" color={Colors.primary} />
                             <Text style={styles.loadingText}> Loading offers...</Text>
                         </View>
-                    ) : offers.length === 0 ? (
-                        <View style={styles.emptyContainer}>
-                            <Text style={styles.emptyIcon}>🎁</Text>
-                            <Text style={styles.emptyTitle}>No Offers Available</Text>
-                            <Text style={styles.emptyText}>Please check again later.</Text>
-                        </View>
                     ) : (
-                        offers.map(offer => (
-                            <View key={offer.id} style={styles.offer}>
-                                <View style={styles.offerIcon}>
-                                    {offer.icon_url &&
-                                        offer.icon_url !== 'N/A' ? (
-                                        <Image
-                                            source={{
-                                                uri: `${IMAGE_BASE_URL}${offer.icon_url}`,
-                                            }}
-                                            style={styles.iconImage}
-                                            resizeMode="contain"
-                                        />
-                                    ) : (
-                                        <Text style={{ fontSize: 22 }}>🎁</Text>
-                                    )}
-                                </View>
+                        <CustomTabView
+                            offers={offers}
+                            renderOffer={offer => (
+                                <View style={styles.offer}>
+                                    <View style={styles.offerIcon}>
+                                        {offer.icon_url && offer.icon_url !== 'N/A' ? (
+                                            <Image
+                                                source={{ uri: `${IMAGE_BASE_URL}${offer.icon_url}` }}
+                                                style={styles.iconImage}
+                                                resizeMode="contain"
+                                            />
+                                        ) : (
+                                            <Text style={{ fontSize: 22 }}>🎁</Text>
+                                        )}
+                                    </View>
 
-                                <View style={{ flex: 1 }}>
-                                    <Text style={styles.offerName}>{offer.name}</Text>
-                                    <Text style={styles.offerDesc}>{offer.description}</Text>
-                                </View>
+                                    <View style={{ flex: 1 }}>
+                                        <Text style={styles.offerName}>{offer.name}</Text>
+                                        <Text style={styles.offerDesc}>{offer.description}</Text>
+                                    </View>
 
-                                <TouchableOpacity style={styles.earn} onPress={() => openOfferModal(offer)}>
-                                    <Text style={styles.earnText}>{offer.points} pts</Text>
-                                </TouchableOpacity>
-                            </View>
-                        ))
+                                    <TouchableOpacity
+                                        style={styles.earn}
+                                        onPress={() => openOfferModal(offer)}
+                                    >
+                                        <Text style={styles.earnText}>{offer.points} pts</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            )}
+                        />
                     )}
                 </View>
             </ScrollView>
@@ -436,7 +434,7 @@ const HomeScreen = () => {
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContainer}>
                         <TouchableOpacity style={styles.closeButton} onPress={closeOfferModal}>
-                            <Ionicons name="close" size={24} color="#555" />
+                            <Ionicons name="close" size={24} color={Colors.textSecondary} />
                         </TouchableOpacity>
 
                         <View style={styles.modalIconContainer}>
@@ -456,7 +454,7 @@ const HomeScreen = () => {
 
                         <Text style={styles.modalTitle}>{selectedOffer?.name}</Text>
                         <View style={styles.pointsBadge}>
-                            <Ionicons name="star" size={18} color="#FFB900" />
+                            <Ionicons name="star" size={18} color={Colors.warning} />
                             <Text style={styles.pointsText}>{selectedOffer?.points} Points</Text>
                         </View>
                         <Text style={styles.descriptionTitle}>Offer Description</Text>
@@ -476,11 +474,11 @@ const HomeScreen = () => {
                                 disabled={applying}
                             >
                                 {applying ? (
-                                    <ActivityIndicator color="#FFFFFF" />
+                                    <ActivityIndicator color={Colors.white} />
                                 ) : (
                                     <>
                                         <Text style={styles.startButtonText}>Start Now</Text>
-                                        <Ionicons name="arrow-forward" size={17} color="#FFFFFF" />
+                                        <Ionicons name="arrow-forward" size={17} color={Colors.white} />
                                     </>
                                 )}
                             </TouchableOpacity>
@@ -497,48 +495,48 @@ export default HomeScreen;
 const styles = StyleSheet.create({
 
     // home page css start
-    page: { flex: 1, backgroundColor: '#F4F4FA' },
+    page: { flex: 1, backgroundColor: Colors.white },
     hero: {
         paddingHorizontal: 20,
         paddingTop: 49,
         paddingBottom: 25,
-        backgroundColor: '#319B7D',
+        backgroundColor: Colors.themeColor,
         borderBottomLeftRadius: 22,
         borderBottomRightRadius: 22,
     },
-    hello: { color: '#E5DFFF', fontSize: 12 },
+    hello: { color: Colors.border, fontSize: 12 },
     heading: {
-        color: '#FFFFFF',
+        color: Colors.white,
         fontSize: 21,
         fontWeight: '800',
         marginTop: 4,
         marginBottom: 20,
     },
-    muted: { color: '#D8D1FF', fontSize: 11 },
+    muted: { color: Colors.backgroundLight, fontSize: 11 },
     balanceRow: {
         flexDirection: 'row',
         alignItems: 'center',
         marginTop: 4,
     },
-    coin: { color: '#FFD23F', fontSize: 21, marginRight: 5 },
-    balance: { color: '#FFFFFF', fontSize: 30, fontWeight: '900' },
+    coin: { color: Colors.warning, fontSize: 21, marginRight: 5 },
+    balance: { color: Colors.backgroundLight, fontSize: 30, fontWeight: '900' },
     pts: {
-        color: '#E3DDFF',
+        color: Colors.backgroundLight,
         fontSize: 12,
         marginLeft: 5,
         marginTop: 9,
     },
     redeem: {
         marginLeft: 'auto',
-        backgroundColor: '#FFB900',
+        backgroundColor: Colors.warning,
         borderRadius: 9,
         paddingHorizontal: 13,
         paddingVertical: 9,
     },
-    redeemText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
+    redeemText: { color: Colors.backgroundLight, fontSize: 11, fontWeight: '800' },
     body: { paddingLeft: 14 },
     section: {
-        color: '#24213D',
+        color: Colors.text,
         fontSize: 15,
         fontWeight: '800',
         marginTop: 20,
@@ -547,7 +545,7 @@ const styles = StyleSheet.create({
     offer: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         borderRadius: 13,
         padding: 11,
         marginBottom: 9,
@@ -556,21 +554,21 @@ const styles = StyleSheet.create({
         width: 42,
         height: 42,
         borderRadius: 11,
-        backgroundColor: '#F4F2FF',
+        backgroundColor: Colors.backgroundLight,
         alignItems: 'center',
         justifyContent: 'center',
         marginRight: 10,
     },
-    offerName: { color: '#27243F', fontWeight: '800', fontSize: 12 },
-    offerDesc: { color: '#9996AA', fontSize: 10, marginTop: 3 },
+    offerName: { color: Colors.text, fontWeight: '800', fontSize: 12 },
+    offerDesc: { color: Colors.black, fontSize: 10, marginTop: 3 },
     earn: {
-        backgroundColor: '#FFBF00',
+        backgroundColor: Colors.warning,
         paddingHorizontal: 13,
         paddingVertical: 7,
         borderRadius: 8,
     },
-    earnText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
-    error: { color: '#EF4444', fontSize: 13, textAlign: 'center' },
+    earnText: { color: Colors.white, fontSize: 10, fontWeight: '800' },
+    error: { color: Colors.danger, fontSize: 13, textAlign: 'center' },
     retryButton: {
         backgroundColor: BLUE,
         padding: 12,
@@ -578,24 +576,24 @@ const styles = StyleSheet.create({
         marginTop: 12,
         alignItems: 'center',
     },
-    retryText: { color: '#FFF', fontWeight: '700' },
+    retryText: { color: Colors.white, fontWeight: '700' },
     loader: {
         alignItems: 'center',
         justifyContent: 'center',
         paddingVertical: 40,
     },
-    loadingText: { color: '#9996AA', marginTop: 10, fontSize: 12 },
+    loadingText: { color: Colors.secondary, marginTop: 10, fontSize: 12 },
     iconImage: { width: 42, height: 42, borderRadius: 10 },
     modalOverlay: {
         flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.55)',
+        backgroundColor: Colors.black,
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
     },
     modalContainer: {
         width: '100%',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         borderRadius: 22,
         padding: 22,
         alignItems: 'center',
@@ -605,7 +603,7 @@ const styles = StyleSheet.create({
         width: 90,
         height: 90,
         borderRadius: 22,
-        backgroundColor: '#F3F0FF',
+        backgroundColor: Colors.white,
         justifyContent: 'center',
         alignItems: 'center',
         marginTop: 5,
@@ -615,41 +613,41 @@ const styles = StyleSheet.create({
     modalTitle: {
         fontSize: 20,
         fontWeight: '800',
-        color: '#24213D',
+        color: Colors.text,
         textAlign: 'center',
     },
     pointsBadge: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#FFF8E5',
+        backgroundColor: Colors.backgroundLight,
         paddingHorizontal: 16,
         paddingVertical: 9,
         borderRadius: 20,
         marginTop: 12,
     },
     pointsText: {
-        color: '#D99A00',
+        color: Colors.warning,
         fontSize: 14,
         fontWeight: '800',
         marginLeft: 7,
     },
     descriptionTitle: {
         alignSelf: 'flex-start',
-        color: '#24213D',
+        color: Colors.text,
         fontSize: 14,
         fontWeight: '800',
         marginTop: 22,
     },
     modalDescription: {
         alignSelf: 'flex-start',
-        color: '#77758A',
+        color: Colors.textSecondary,
         fontSize: 13,
         lineHeight: 21,
         marginTop: 8,
     },
     offerId: {
         alignSelf: 'flex-start',
-        color: '#AAA',
+        color: Colors.textSecondary,
         fontSize: 11,
         marginTop: 15,
     },
@@ -663,11 +661,11 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingVertical: 14,
         borderRadius: 12,
-        backgroundColor: '#F1F1F5',
+        backgroundColor: Colors.backgroundLight,
         alignItems: 'center',
     },
     cancelButtonText: {
-        color: '#555',
+        color: Colors.textSecondary,
         fontSize: 13,
         fontWeight: '700',
     },
@@ -682,9 +680,9 @@ const styles = StyleSheet.create({
         backgroundColor: BLUE,
     },
     startButtonText: {
-        color: '#FFF',
+        color: Colors.white,
         fontSize: 13,
         fontWeight: '800',
     },
-      // home page css ends
+    // home page css ends
 });

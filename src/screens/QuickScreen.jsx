@@ -37,14 +37,6 @@ const actions = [
         subtitle: "Manage your payments",
     },
     {
-        icon: "gift-outline",
-        name: "Offer",
-        color: "#DCFCE7",
-        route: "Offer",
-        iconColor: "#16A34A",
-        subtitle: "Offer your rewards point",
-    },
-    {
         icon: "settings-outline",
         name: "Settings",
         color: "#FFE8DD",
@@ -60,14 +52,7 @@ const actions = [
         iconColor: "#EA580C",
         subtitle: "Withdraw your earnings",
     },
-    {
-        icon: "trending-up-outline",
-        name: "MyEarning",
-        color: "#FFE8DD",
-        route: "MyEarning",
-        iconColor: "#34bbc0",
-        subtitle: "View your earnings",
-    },
+
 
 ];
 
@@ -79,7 +64,7 @@ const QuickScreen = () => {
                 title="Quick Actions"
                 subtitle="Manage your Quick Actions"
             />
-           
+
             <ScrollView contentContainerStyle={styles.grid} showsVerticalScrollIndicator={false}>
                 {actions.map((item) => (
                     <TouchableOpacity key={item.name} style={styles.card} activeOpacity={0.85}
@@ -101,7 +86,7 @@ const QuickScreen = () => {
 export default QuickScreen
 
 const styles = StyleSheet.create({
-    page: { flex: 1, backgroundColor: '#F4F4FA'},
+    page: { flex: 1, backgroundColor: '#F4F4FA' },
     balance: { backgroundColor: '#6854E8', flexDirection: 'row', alignItems: 'center', padding: 16 },
     coin: { color: '#FFD23F', fontSize: 23, marginRight: 10 },
     small: { color: '#DCD5FF', fontSize: 10 },

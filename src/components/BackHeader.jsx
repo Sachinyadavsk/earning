@@ -78,7 +78,7 @@ const BackHeader = ({
         <View style={styles.header}>
             {/* Back Button */}
             <TouchableOpacity style={styles.backButton} onPress={handleBack} activeOpacity={0.7}>
-                <Ionicons name="arrow-back" size={21} color="#319B7D" />
+                <Ionicons name="arrow-back" size={21} color="#245759" />
             </TouchableOpacity>
 
             {/* Header Title */}
@@ -91,7 +91,7 @@ const BackHeader = ({
 
             {/* Notification Button */}
             <TouchableOpacity style={styles.notificationButton} onPress={handleNotification} activeOpacity={0.7} >
-                <Ionicons name="notifications-outline" size={23} color="#319B7D" />
+                <Ionicons name="notifications-outline" size={23} color="#245759" />
                 {/* Notification Badge */}
                 {notificationsTotal > 0 && (
                     <View style={styles.notificationBadge}>
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingHorizontal: 18,
         paddingVertical: 12,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
         borderBottomWidth: 1,
         borderBottomColor: '#F0F3F1',
         elevation: 2,

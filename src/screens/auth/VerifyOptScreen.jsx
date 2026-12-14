@@ -82,7 +82,7 @@ const VerifyOtpScreen = ({ navigation, route }) => {
 
                 <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
                     <Text style={styles.backText}>
-                        <Ionicons name='arrow-back' color="#319B7D" size={28} />
+                        <Ionicons name='arrow-back' color="#245759" size={28} />
                     </Text>
                 </TouchableOpacity>
                 <View style={styles.iconContainer}>
@@ -127,7 +127,7 @@ const VerifyOtpScreen = ({ navigation, route }) => {
                         <Text style={styles.resendText}>Didn't receive the code?{' '}</Text>
                         <TouchableOpacity onPress={handleResendOtp} disabled={resending || loading}>
                             {resending ? (
-                                <ActivityIndicator color="#319B7D" />
+                                <ActivityIndicator color="#245759" />
                             ) : (
                                 <Text style={styles.resendButton}>Resend OTP</Text>
                             )}
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     email: {
         fontSize: 15,
         fontWeight: '700',
-        color: '#319B7D',
+        color: '#245759',
         textAlign: 'center',
         marginTop: 8,
         marginBottom: 35,
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     },
     button: {
         height: 55,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
         borderRadius: 13,
         alignItems: 'center',
         justifyContent: 'center',
@@ -249,6 +249,6 @@ const styles = StyleSheet.create({
     resendButton: {
         fontSize: 14,
         fontWeight: '700',
-        color: '#319B7D',
+        color: '#245759',
     },
 });

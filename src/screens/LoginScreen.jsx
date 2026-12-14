@@ -155,7 +155,7 @@ const LoginScreen = () => {
                             <Ionicons
                                 name="mail-outline"
                                 size={20}
-                                color="#319B7D"
+                                color="#245759"
                             />
 
                             <TextInput
@@ -184,7 +184,7 @@ const LoginScreen = () => {
                             <Ionicons
                                 name="lock-closed-outline"
                                 size={20}
-                                color="#319B7D"
+                                color="#245759"
                             />
 
                             <TextInput
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
 
     safeArea: {
         flex: 1,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
     },
 
     container: {
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
 
     header: {
         height: 235,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
         paddingHorizontal: 25,
         paddingTop: 45,
         borderBottomLeftRadius: 35,
@@ -452,21 +452,21 @@ const styles = StyleSheet.create({
     forgotText: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#319B7D',
+        color: '#245759',
     },
 
     // Login Button
 
     loginButton: {
         height: 54,
-        backgroundColor: '#319B7D',
+        backgroundColor: '#245759',
         borderRadius: 12,
         alignItems: 'center',
         justifyContent: 'center',
 
         elevation: 3,
 
-        shadowColor: '#319B7D',
+        shadowColor: '#245759',
         shadowOffset: {
             width: 0,
             height: 3,
@@ -508,7 +508,7 @@ const styles = StyleSheet.create({
 
     registerLink: {
         fontSize: 14,
-        color: '#319B7D',
+        color: '#245759',
         fontWeight: 'bold',
     },
 
