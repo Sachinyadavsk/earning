@@ -15,6 +15,7 @@ import {
 import Ionicons from '@react-native-vector-icons/ionicons';
 import axios from 'axios';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import Colors from '../../theme/Color';
 
 const API_URL = 'https://reapbucks.com/api/v1';
 
@@ -104,14 +105,14 @@ const EmailVerificationScreen = () => {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+            <StatusBar barStyle="White-content" backgroundColor={Colors.white} />
             <View style={styles.content}>
                 <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-                    <Ionicons name="arrow-back" size={23} color="#222222" />
+                    <Ionicons name="arrow-back" size={23} color={Colors.text} />
                 </TouchableOpacity>
 
                 <View style={styles.iconContainer}>
-                    <Ionicons name="mail-unread-outline" size={48} color="#FFFFFF" />
+                    <Ionicons name="mail-unread-outline" size={48} color={Colors.white} />
                 </View>
                 <Text style={styles.title}>Verify Your Email</Text>
                 <Text style={styles.subtitle}>
@@ -124,7 +125,7 @@ const EmailVerificationScreen = () => {
                     value={otp}
                     onChangeText={value => setOtp(value.replace(/[^0-9]/g, '').slice(0, 6))}
                     placeholder="000000"
-                    placeholderTextColor="#B8B8B8"
+                    placeholderTextColor={Colors.secondary}
                     keyboardType="number-pad"
                     maxLength={6}
                     textAlign="center"
@@ -138,7 +139,7 @@ const EmailVerificationScreen = () => {
                     activeOpacity={0.85}
                 >
                     {loading ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color={Colors.white} />
                     ) : (
                         <Text style={styles.verifyButtonText}>Verify Email</Text>
                     )}
@@ -151,7 +152,7 @@ const EmailVerificationScreen = () => {
                         disabled={timer > 0 || resendLoading}
                     >
                         {resendLoading ? (
-                            <ActivityIndicator size="small" color="#2563EB" />
+                            <ActivityIndicator size="small" color={Colors.themeColor} />
                         ) : (
                             <Text
                                 style={[
@@ -175,7 +176,7 @@ const EmailVerificationScreen = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#FFFFFF'
+        backgroundColor: Colors.white,
     },
     content: {
         flex: 1,
@@ -189,7 +190,7 @@ const styles = StyleSheet.create({
         width: 44,
         height: 44,
         borderRadius: 14,
-        backgroundColor: '#F3F4F6',
+        backgroundColor: Colors.secondary,
         alignItems: 'center',
         justifyContent: 'center'
     },
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
         width: 100,
         height: 100,
         borderRadius: 30,
-        backgroundColor: '#2563EB',
+        backgroundColor: Colors.themeColor,
         alignItems: 'center',
         justifyContent: 'center',
         alignSelf: 'center',
@@ -206,20 +207,20 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 27,
         fontWeight: '800',
-        color: '#111827',
+        color: Colors.black,
         textAlign: 'center',
         marginBottom: 12
     },
     subtitle: {
         fontSize: 15,
-        color: '#6B7280',
+        color: Colors.secondary,
         textAlign: 'center',
         lineHeight: 23
     },
     email: {
         fontSize: 16,
         fontWeight: '700',
-        color: '#2563EB',
+        color: Colors.themeColor,
         textAlign: 'center',
         marginTop: 5,
         marginBottom: 35
@@ -227,15 +228,15 @@ const styles = StyleSheet.create({
     inputLabel: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#374151',
+        color: Colors.text,
         marginBottom: 12
     },
     otpInput: {
         height: 65,
         borderWidth: 1.5,
-        borderColor: '#D1D5DB',
+        borderColor: Colors.secondary,
         borderRadius: 15,
-        backgroundColor: '#F9FAFB',
+        backgroundColor: Colors.white,
         fontSize: 27,
         fontWeight: '800',
         letterSpacing: 12,
@@ -244,7 +245,7 @@ const styles = StyleSheet.create({
     },
     verifyButton: {
         height: 55,
-        backgroundColor: '#2563EB',
+        backgroundColor: Colors.themeColor,
         borderRadius: 15,
         alignItems: 'center',
         justifyContent: 'center',
@@ -256,7 +257,7 @@ const styles = StyleSheet.create({
     verifyButtonText: {
         fontSize: 16,
         fontWeight: '700',
-        color: '#FFFFFF'
+        color: Colors.white,
     },
     resendContainer: {
         flexDirection: 'row',
@@ -266,19 +267,19 @@ const styles = StyleSheet.create({
     },
     resendText: {
         fontSize: 14,
-        color: '#6B7280'
+        color: Colors.secondary,
     },
     resendButton: {
         fontSize: 14,
         fontWeight: '700',
-        color: '#2563EB'
+        color: Colors.themeColor,
     },
     resendDisabled: {
-        color: '#9CA3AF'
+        color: Colors.secondary
     },
     footerText: {
         fontSize: 12,
-        color: '#9CA3AF',
+        color: Colors.secondary,
         textAlign: 'center',
         marginTop: 35
     }

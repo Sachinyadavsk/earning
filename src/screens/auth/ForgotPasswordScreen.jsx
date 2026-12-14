@@ -16,6 +16,7 @@ import {
 
 import { forgotPasswordApi } from '../../services/passwordApi';
 import Ionicons from '@react-native-vector-icons/ionicons';
+import Colors from '../../theme/Color';
 
 const ForgotPasswordScreen = ({ navigation }) => {
 
@@ -61,7 +62,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
+      <StatusBar backgroundColor={Colors.white} barStyle="white-content" />
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -70,7 +71,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
 
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Text style={styles.backText}>
-            <Ionicons name='arrow-back' color="#245759" size={28} />
+            <Ionicons name='arrow-back' color={Colors.themeColor} size={28} />
           </Text>
         </TouchableOpacity>
         <View style={styles.iconContainer}>
@@ -87,7 +88,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
           <TextInput
             style={styles.input}
             placeholder="Enter your email address"
-            placeholderTextColor="#999999"
+            placeholderTextColor={Colors.secondary}
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
@@ -105,7 +106,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={Colors.white} />
             ) : (
               <Text style={styles.buttonText}>Send OTP</Text>
             )}
@@ -128,7 +129,7 @@ export default ForgotPasswordScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
   },
   scrollContent: {
     flexGrow: 1,
@@ -141,20 +142,20 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 14,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
   backText: {
     fontSize: 32,
-    color: '#222222',
+    color: Colors.text,
     marginTop: -5,
   },
   iconContainer: {
     width: 90,
     height: 90,
     borderRadius: 25,
-    backgroundColor: '#EEF2FF',
+    backgroundColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
@@ -167,12 +168,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '800',
-    color: '#171717',
+    color: Colors.black,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 15,
-    color: '#777777',
+    color: Colors.secondary,
     lineHeight: 24,
     textAlign: 'center',
     marginTop: 12,
@@ -184,22 +185,22 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#333333',
+    color: Colors.text,
     marginBottom: 10,
   },
   input: {
     height: 55,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: Colors.secondary,
     borderRadius: 13,
     paddingHorizontal: 16,
     fontSize: 15,
-    color: '#222222',
-    backgroundColor: '#FAFAFA',
+    color: Colors.text,
+    backgroundColor: Colors.white,
   },
   button: {
     height: 55,
-    backgroundColor: '#245759',
+    backgroundColor: Colors.themeColor,
     borderRadius: 13,
     alignItems: 'center',
     justifyContent: 'center',
@@ -209,7 +210,7 @@ const styles = StyleSheet.create({
     opacity: 0.65,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: Colors.white,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -219,11 +220,11 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
   footerText: {
-    color: '#777777',
+    color: Colors.text,
     fontSize: 14,
   },
   loginText: {
-    color: '#245759',
+    color: Colors.themeColor,
     fontWeight: '700',
     fontSize: 14,
   },

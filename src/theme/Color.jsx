@@ -1,6 +1,6 @@
 
 const Colors = {
-    themeColor: '#2563EB', 
+    themeColor: '#245759', 
     // #319B7D
     // #2563EB
     // #245759
