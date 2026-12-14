@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     logo: {
         fontSize: 22,
         fontWeight: '800',
-        color: '#245759',
+        color: '#319B7D',
     },
 
     logoHighlight: {
@@ -190,6 +190,8 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '600',
         color: '#777777',
+        marginTop:35,
+        paddingRight:20,
     },
 
     slide: {
@@ -262,7 +264,7 @@ const styles = StyleSheet.create({
     highlight: {
         fontSize: 34,
         fontWeight: '800',
-        color: '#245759',
+        color: '#319B7D',
         textAlign: 'center',
         marginTop: 3,
     },
@@ -298,13 +300,13 @@ const styles = StyleSheet.create({
 
     activeDot: {
         width: 28,
-        backgroundColor: '#245759',
+        backgroundColor: '#319B7D',
     },
 
     nextButton: {
         height: 58,
         borderRadius: 30,
-        backgroundColor: '#245759',
+        backgroundColor: '#319B7D',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',

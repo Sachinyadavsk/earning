@@ -40,6 +40,7 @@ import OnboardingScreen from '../screens/OnboardingScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import ResetPasswordScreen from '../screens/auth/ResetPasswordScreen';
 import VerifyOptScreen from '../screens/auth/VerifyOptScreen';
+import EmailVerificationScreen from '../screens/auth/EmailVerificationScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -167,6 +168,8 @@ const AppStack = () => {
                     <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
                     <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
                     <Stack.Screen name="VerifyOpt" component={VerifyOptScreen} />
+                    <Stack.Screen name="EmailVerification" component={EmailVerificationScreen} />
+
 
 
                 </>

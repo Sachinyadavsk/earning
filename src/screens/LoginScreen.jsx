@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuth } from '../context/AuthContext';
 import { validateLogin } from '../utils/validation';
+import Colors from '../theme/Color';
 
 const LoginScreen = () => {
 
@@ -100,68 +101,37 @@ const LoginScreen = () => {
                     {/* Header */}
 
                     <View style={styles.header}>
-
                         <View style={styles.headerTop}>
-
                             <View style={styles.headerIcon}>
-                                <Ionicons
-                                    name="person-outline"
-                                    size={25}
-                                    color="#FFFFFF"
-                                />
+                                <Ionicons name="person-outline" size={25} color={Colors.white} />
                             </View>
-
                             <View>
-                                <Text style={styles.headerTitle}>
-                                    Sign In
-                                </Text>
-
+                                <Text style={styles.headerTitle}>Sign In</Text>
                                 <Text style={styles.headerSubtitle}>
                                     Welcome back to your account
                                 </Text>
                             </View>
-
                         </View>
-
                     </View>
 
-                    {/* Login Card */}
-
                     <View style={styles.card}>
-
                         {/* Welcome */}
-
                         <View style={styles.welcomeSection}>
-
-                            <Text style={styles.title}>
-                                Welcome Back!
-                            </Text>
-
+                            <Text style={styles.title}> Welcome Back!</Text>
                             <Text style={styles.subtitle}>
                                 To keep connected with us please login
                                 with your personal information.
                             </Text>
-
                         </View>
 
                         {/* Email */}
-
-                        <Text style={styles.label}>
-                            Email Address
-                        </Text>
-
+                        <Text style={styles.label}>Email Address</Text>
                         <View style={styles.inputContainer}>
-
-                            <Ionicons
-                                name="mail-outline"
-                                size={20}
-                                color="#245759"
-                            />
-
+                            <Ionicons name="mail-outline" size={20} color={Colors.themeColor} />
                             <TextInput
                                 style={styles.input}
                                 placeholder="Enter your email"
-                                placeholderTextColor="#94A3A5"
+                                placeholderTextColor={Colors.secondary}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
                                 autoCorrect={false}
@@ -174,23 +144,13 @@ const LoginScreen = () => {
                         </View>
 
                         {/* Password */}
-
-                        <Text style={styles.label}>
-                            Password
-                        </Text>
-
+                        <Text style={styles.label}>Password</Text>
                         <View style={styles.inputContainer}>
-
-                            <Ionicons
-                                name="lock-closed-outline"
-                                size={20}
-                                color="#245759"
-                            />
-
+                            <Ionicons name="lock-closed-outline" size={20} color={Colors.themeColor} />
                             <TextInput
                                 style={styles.input}
                                 placeholder="Enter your password"
-                                placeholderTextColor="#94A3A5"
+                                placeholderTextColor={Colors.secondary}
                                 secureTextEntry={!showPassword}
                                 value={password}
                                 onChangeText={setPassword}
@@ -211,10 +171,9 @@ const LoginScreen = () => {
                                             : 'eye-outline'
                                     }
                                     size={21}
-                                    color="#64748B"
+                                    color={Colors.secondary}
                                 />
                             </TouchableOpacity>
-
                         </View>
 
                         {/* Forgot Password */}
@@ -225,9 +184,7 @@ const LoginScreen = () => {
                             disabled={loading}
                             activeOpacity={0.7}
                         >
-                            <Text style={styles.forgotText}>
-                                Forgot Password?
-                            </Text>
+                            <Text style={styles.forgotText}>Forgot Password?</Text>
                         </TouchableOpacity>
 
                         {/* Login Button */}
@@ -243,37 +200,21 @@ const LoginScreen = () => {
                         >
 
                             {loading ? (
-
                                 <ActivityIndicator color="#FFFFFF" />
-
                             ) : (
-
                                 <View style={styles.buttonContent}>
-
-                                    <Text style={styles.loginButtonText}>
-                                        Sign In
-                                    </Text>
-
-                                    <Ionicons
-                                        name="arrow-forward"
-                                        size={19}
-                                        color="#FFFFFF"
-                                    />
-
+                                    <Text style={styles.loginButtonText}>Sign In</Text>
+                                    <Ionicons name="arrow-forward"size={19}color="#FFFFFF"/>
                                 </View>
-
                             )}
 
                         </TouchableOpacity>
 
                         {/* Register */}
-
                         <View style={styles.registerRow}>
-
                             <Text style={styles.registerText}>
                                 Don't have an account?
                             </Text>
-
                             <TouchableOpacity
                                 onPress={() => navigation.navigate('Register')}
                                 disabled={loading}
@@ -283,29 +224,19 @@ const LoginScreen = () => {
                                     {' '}Sign Up
                                 </Text>
                             </TouchableOpacity>
-
                         </View>
 
                         {/* Bottom */}
-
                         <View style={styles.bottomSection}>
-
                             <View style={styles.bottomLine} />
-
                             <Text style={styles.bottomText}>
                                 Secure Login
                             </Text>
-
                             <View style={styles.bottomLine} />
-
                         </View>
-
                     </View>
-
                 </ScrollView>
-
             </KeyboardAvoidingView>
-
         </SafeAreaView>
     );
 };
@@ -316,73 +247,58 @@ export default LoginScreen;
 // Styles
 
 const styles = StyleSheet.create({
-
     safeArea: {
         flex: 1,
-        backgroundColor: '#245759',
+        backgroundColor: Colors.themeColor,
     },
-
     container: {
         flex: 1,
-        backgroundColor: '#F2FAF6',
+        backgroundColor: Colors.white,
     },
-
     scrollContent: {
         flexGrow: 1,
         paddingBottom: 25,
     },
-
-    // Header
-
     header: {
         height: 235,
-        backgroundColor: '#245759',
+        backgroundColor: Colors.themeColor,
         paddingHorizontal: 25,
         paddingTop: 45,
         borderBottomLeftRadius: 35,
         borderBottomRightRadius: 35,
     },
-
     headerTop: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 15,
     },
-
     headerIcon: {
         width: 48,
         height: 48,
         borderRadius: 15,
-        backgroundColor: 'rgba(255,255,255,0.18)',
+        backgroundColor: Colors.secondary,
         alignItems: 'center',
         justifyContent: 'center',
     },
-
     headerTitle: {
         fontSize: 25,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: Colors.white,
     },
-
     headerSubtitle: {
         fontSize: 13,
-        color: '#E6FFF5',
+        color: Colors.white,
         marginTop: 4,
     },
-
-    // Login Card
-
     card: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         marginHorizontal: 20,
         marginTop: -85,
         paddingHorizontal: 23,
         paddingVertical: 30,
         borderRadius: 25,
-
         elevation: 6,
-
-        shadowColor: '#1D5B48',
+        shadowColor: Colors.themeColor,
         shadowOffset: {
             width: 0,
             height: 5,
@@ -390,83 +306,62 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.09,
         shadowRadius: 12,
     },
-
-    // Welcome
-
     welcomeSection: {
         marginBottom: 28,
     },
-
     title: {
         fontSize: 25,
         fontWeight: 'bold',
-        color: '#172B26',
+        color: Colors.text,
     },
-
     subtitle: {
         fontSize: 13,
-        color: '#82918C',
+        color: Colors.secondary,
         lineHeight: 21,
         marginTop: 8,
     },
-
-    // Labels
-
     label: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#344C43',
+        color: Colors.black,
         marginBottom: 9,
     },
-
-    // Input
-
     inputContainer: {
         height: 54,
-        backgroundColor: '#F3F6F5',
+        backgroundColor: Colors.white,
         borderRadius: 12,
         paddingHorizontal: 15,
         flexDirection: 'row',
         alignItems: 'center',
         marginBottom: 21,
         borderWidth: 1,
-        borderColor: '#EDF1EF',
+        borderColor: Colors.secondary,
     },
-
     input: {
         flex: 1,
         marginLeft: 11,
         fontSize: 14,
-        color: '#243B33',
+        color: Colors.text,
         paddingVertical: 0,
     },
-
-    // Forgot Password
-
     forgot: {
         alignSelf: 'flex-end',
         marginTop: -5,
         marginBottom: 27,
     },
-
     forgotText: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#245759',
+        color: Colors.themeColor,
     },
-
-    // Login Button
-
     loginButton: {
         height: 54,
-        backgroundColor: '#245759',
+        backgroundColor: Colors.themeColor,
         borderRadius: 12,
         alignItems: 'center',
         justifyContent: 'center',
-
         elevation: 3,
-
-        shadowColor: '#245759',
+        shadowColor: Colors.themeColor,
         shadowOffset: {
             width: 0,
             height: 3,
@@ -474,46 +369,35 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.2,
         shadowRadius: 5,
     },
-
     disabledButton: {
         opacity: 0.65,
     },
-
     buttonContent: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         gap: 10,
     },
-
     loginButtonText: {
-        color: '#FFFFFF',
+        color: Colors.white,
         fontSize: 16,
         fontWeight: 'bold',
     },
-
-    // Register
-
     registerRow: {
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
         marginTop: 28,
     },
-
     registerText: {
         fontSize: 13,
-        color: '#82918C',
+        color: Colors.secondary,
     },
-
     registerLink: {
         fontSize: 14,
-        color: '#245759',
+        color: Colors.themeColor,
         fontWeight: 'bold',
     },
-
-    // Bottom
-
     bottomSection: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -521,17 +405,14 @@ const styles = StyleSheet.create({
         marginTop: 35,
         gap: 12,
     },
-
     bottomLine: {
         flex: 1,
         height: 1,
-        backgroundColor: '#E8EFEB',
+        backgroundColor: Colors.secondary,
     },
-
     bottomText: {
         fontSize: 11,
-        color: '#A0ADA7',
+        color: Colors.secondary,
         fontWeight: '500',
     },
-
 });
