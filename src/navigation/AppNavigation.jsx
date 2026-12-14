@@ -51,7 +51,7 @@ const TabNavigation = () => {
         <Tab.Navigator
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: Colors.primary,
+                tabBarActiveTintColor: Colors.success,
                 tabBarInactiveTintColor: "#080b0f",
                 tabBarLabelStyle: {
                     fontSize: 11,

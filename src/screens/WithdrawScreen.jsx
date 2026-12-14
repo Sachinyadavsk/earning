@@ -24,14 +24,9 @@ import { useAuth } from '../context/AuthContext';
 import { useFocusEffect } from '@react-navigation/native';
 import { appLog } from '../services/appLog';
 
-const CURRENCY_API =
-  'https://reapbucks.com/api/v1/currency-format.php';
-
-const WITHDRAW_API =
-  'https://reapbucks.com/api/v1/withdrawal-cash.php';
-
+const CURRENCY_API = 'https://reapbucks.com/api/v1/currency-format.php';
+const WITHDRAW_API = 'https://reapbucks.com/api/v1/withdrawal-cash.php';
 const EXCHANGE_RATE = 86;
-
 const WithdrawScreen = () => {
 
   const {
@@ -43,7 +38,6 @@ const WithdrawScreen = () => {
   } = useAuth();
 
   const [amount, setAmount] = useState('');
-
   const [currency, setCurrency] = useState({
     name: 'inr',
     symbol: '₹',
@@ -63,7 +57,6 @@ const WithdrawScreen = () => {
 
   // Currency formatting
   const formatAmount = useCallback((value) => {
-
     return Number(value || 0).toLocaleString(
       currency.locale,
       {
@@ -71,18 +64,15 @@ const WithdrawScreen = () => {
         maximumFractionDigits: 2
       }
     );
-
   }, [currency.locale]);
 
   // Fetch currency from API
   const getCurrency = useCallback(async () => {
-
     if (!token || !isAuthenticated) {
       return null;
     }
 
     try {
-
       const response = await fetch(
         `${CURRENCY_API}?_t=${Date.now()}`,
         {
@@ -90,29 +80,13 @@ const WithdrawScreen = () => {
           headers: getHeaders()
         }
       );
-
       const result = await response.json();
-
-      if (
-        !response.ok ||
-        !result?.status ||
-        !result?.data
-      ) {
-        throw new Error(
-          result?.message || 'Unable to fetch currency.'
-        );
+      if (!response.ok || !result?.status || !result?.data) {
+        throw new Error(result?.message || 'Unable to fetch currency.');
       }
 
-      const currencyName = String(
-        result.data.currency_name || 'inr'
-      ).toLowerCase().trim();
-
-      const isUSD = [
-        'usd',
-        'dollar',
-        'doller'
-      ].includes(currencyName);
-
+      const currencyName = String(result.data.currency_name || 'inr').toLowerCase().trim();
+      const isUSD = ['usd', 'dollar', 'doller'].includes(currencyName);
       const nextCurrency = isUSD
         ? {
           name: 'usd',
@@ -128,64 +102,38 @@ const WithdrawScreen = () => {
         };
 
       setCurrency(previous => {
-
-        if (
-          previous.name === nextCurrency.name &&
-          previous.symbol === nextCurrency.symbol
-        ) {
+        if (previous.name === nextCurrency.name && previous.symbol === nextCurrency.symbol) {
           return previous;
         }
 
         // Clear old-currency input when currency changes.
         setAmount('');
-
         return nextCurrency;
       });
-
       return nextCurrency;
-
     } catch (error) {
-
-      console.log(
-        'Currency API Error:',
-        error.message
-      );
-
+      console.log('Currency API Error:', error.message);
       return null;
     }
-
   }, [token, isAuthenticated, getHeaders]);
 
   // Balance automatically changes when profile or currency changes.
-  const balance =
-    (Number(user?.balance) || 0) / currency.divisor;
-
+  const balance = (Number(user?.balance) || 0) / currency.divisor;
   // Minimum withdrawal
-  const minimumWithdraw =
-    currency.name === 'usd'
-      ? 200 / EXCHANGE_RATE
-      : 200;
-
+  const minimumWithdraw = currency.name === 'usd' ? 200 / EXCHANGE_RATE : 200;
   // Quick amounts
   const quickAmounts =
-    currency.name === 'usd'
-      ? [2, 5, 10, 20]
-      : [100, 200, 500, 1000];
-
+    currency.name === 'usd' ? [2, 5, 10, 20] : [100, 200, 500, 1000];
   // Refresh currency and profile whenever screen gets focus.
   useFocusEffect(
     useCallback(() => {
-
       if (authLoading || !isAuthenticated || !token) {
         return undefined;
       }
 
       let active = true;
-
       const refreshData = async () => {
-
         if (!active) return;
-
         await Promise.all([
           getCurrency(),
           fetchProfile()
@@ -193,9 +141,7 @@ const WithdrawScreen = () => {
       };
 
       const initialLoad = async () => {
-
         setLoading(true);
-
         try {
           await refreshData();
         } finally {
@@ -226,11 +172,7 @@ const WithdrawScreen = () => {
         AppState.addEventListener(
           'change',
           nextState => {
-
-            if (
-              nextState === 'active' &&
-              active
-            ) {
+            if (nextState === 'active' && active) {
               getCurrency();
               fetchProfile();
             }
@@ -240,10 +182,8 @@ const WithdrawScreen = () => {
       return () => {
 
         active = false;
-
         clearInterval(currencyInterval);
         clearInterval(balanceInterval);
-
         appStateSubscription.remove();
       };
 
@@ -258,13 +198,9 @@ const WithdrawScreen = () => {
 
   // Submit withdrawal
   const submitWithdrawal = async () => {
-
     if (submitting) return;
-
     try {
-
       setSubmitting(true);
-
       const response = await fetch(
         WITHDRAW_API,
         {
@@ -277,15 +213,8 @@ const WithdrawScreen = () => {
       );
 
       const result = await response.json();
-
       if (!response.ok || !result.status) {
-
-        Alert.alert(
-          'Withdrawal Failed',
-          result.message ||
-          'Unable to process withdrawal.'
-        );
-
+        Alert.alert('Withdrawal Failed', result.message || 'Unable to process withdrawal.');
         return;
       }
 
@@ -298,71 +227,33 @@ const WithdrawScreen = () => {
         description: `Your UPI withdrawal request was submitted successfully. Amount: ${currency.symbol}${amount}`
       });
 
-      Alert.alert(
-        'Success',
-        result.message ||
-        'Your UPI withdrawal request was submitted successfully.'
-      );
-
+      Alert.alert('Success', result.message || 'Your UPI withdrawal request was submitted successfully.');
       setAmount('');
-
       // Immediately refresh latest balance.
       await fetchProfile();
-
     } catch (error) {
-
-      console.log(
-        'Withdrawal Error:',
-        error
-      );
-
-      Alert.alert(
-        'Error',
-        'Something went wrong. Please try again.'
-      );
-
+      console.log('Withdrawal Error:', error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
     } finally {
-
       setSubmitting(false);
     }
   };
 
   // Validate withdrawal
   const handleWithdraw = () => {
-
     const value = Number(amount);
-
-    if (
-      !amount ||
-      !Number.isFinite(value) ||
-      value <= 0
-    ) {
-
-      Alert.alert(
-        'Invalid Amount',
-        'Please enter a valid withdrawal amount.'
-      );
-
+    if (!amount || !Number.isFinite(value) || value <= 0) {
+      Alert.alert('Invalid Amount', 'Please enter a valid withdrawal amount.');
       return;
     }
 
     if (value < minimumWithdraw) {
-
-      Alert.alert(
-        'Invalid Amount',
-        `Minimum withdrawal is ${currency.symbol}${formatAmount(minimumWithdraw)}`
-      );
-
+      Alert.alert('Invalid Amount', `Minimum withdrawal is ${currency.symbol}${formatAmount(minimumWithdraw)}`);
       return;
     }
 
     if (value > balance) {
-
-      Alert.alert(
-        'Insufficient Balance',
-        'Your withdrawal amount exceeds your available balance.'
-      );
-
+      Alert.alert('Insufficient Balance', 'Your withdrawal amount exceeds your available balance.');
       return;
     }
 
@@ -384,54 +275,34 @@ const WithdrawScreen = () => {
 
   // Loading
   if (authLoading || loading) {
-
     return (
       <View style={styles.loadingContainer}>
-
-        <ActivityIndicator
-          size="large"
-          color="#6C63FF"
-        />
-
-        <Text style={styles.loadingText}>
-          Loading withdrawal details...
-        </Text>
-
+        <ActivityIndicator size="large" color="#6C63FF" />
+        <Text style={styles.loadingText}>Loading withdrawal details...</Text>
       </View>
     );
   }
 
   // Authentication
   if (!isAuthenticated || !token) {
-
     return (
       <View style={styles.loadingContainer}>
-
-        <Ionicons
-          name="lock-closed-outline"
-          size={40}
-          color="#6C63FF"
-        />
-
+        <Ionicons name="lock-closed-outline" size={40} color="#6C63FF" />
         <Text style={styles.loadingText}>
           Please login to withdraw your earnings.
         </Text>
-
       </View>
     );
   }
 
   return (
-
     <View style={styles.container}>
-
       <BackHeader
         title="Withdraw Cash"
         subtitle="Manage and track your Withdraw Cash"
       />
-
       <StatusBar
-        barStyle="dark-content"
+        barStyle="white-content"
         backgroundColor="#F5F7FB"
       />
 
@@ -442,62 +313,31 @@ const WithdrawScreen = () => {
 
         {/* Balance Card */}
         <View style={styles.balanceCard}>
-
           <View style={styles.balanceTop}>
-
             <View>
-
-              <Text style={styles.balanceLabel}>
-                Available Balance
-              </Text>
-
+              <Text style={styles.balanceLabel}>Available Balance</Text>
               <Text style={styles.balanceAmount}>
                 {currency.symbol}{formatAmount(balance)}
               </Text>
-
             </View>
-
             <View style={styles.walletIcon}>
-
-              <Ionicons
-                name="wallet-outline"
-                size={28}
-                color="#FFFFFF"
-              />
-
+              <Ionicons name="wallet-outline" size={28} color="#FFFFFF" />
             </View>
-
           </View>
 
           <View style={styles.balanceBottom}>
-
-            <Ionicons
-              name="shield-checkmark-outline"
-              size={16}
-              color="#DCEAFE"
-            />
-
+            <Ionicons name="shield-checkmark-outline" size={16} color="#DCEAFE" />
             <Text style={styles.balanceNote}>
               Your earnings are ready to withdraw
             </Text>
-
           </View>
-
         </View>
 
         {/* Amount Section */}
         <View style={styles.section}>
-
-          <Text style={styles.sectionTitle}>
-            Enter Withdrawal Amount
-          </Text>
-
+          <Text style={styles.sectionTitle}>Enter Withdrawal Amount</Text>
           <View style={styles.amountBox}>
-
-            <Text style={styles.rupee}>
-              {currency.symbol}
-            </Text>
-
+            <Text style={styles.rupee}>{currency.symbol}</Text>
             <TextInput
               style={styles.amountInput}
               placeholder="0"
@@ -514,18 +354,8 @@ const WithdrawScreen = () => {
               maxLength={10}
             />
 
-            <TouchableOpacity
-              onPress={() => {
-                setAmount(
-                  String(Number(balance.toFixed(2)))
-                );
-              }}
-            >
-
-              <Text style={styles.maxText}>
-                MAX
-              </Text>
-
+            <TouchableOpacity onPress={() => { setAmount(String(Number(balance.toFixed(2)))); }}>
+              <Text style={styles.maxText}>MAX</Text>
             </TouchableOpacity>
 
           </View>
@@ -537,14 +367,9 @@ const WithdrawScreen = () => {
             {formatAmount(balance)}
           </Text>
 
-          <Text style={styles.quickTitle}>
-            Quick Select
-          </Text>
-
+          <Text style={styles.quickTitle}>Quick Select</Text>
           <View style={styles.quickAmounts}>
-
             {quickAmounts.map(item => (
-
               <TouchableOpacity
                 key={item}
                 style={[
@@ -564,81 +389,38 @@ const WithdrawScreen = () => {
                 >
                   {currency.symbol}{item}
                 </Text>
-
               </TouchableOpacity>
 
             ))}
-
           </View>
-
         </View>
 
         {/* Withdrawal Method */}
         <View style={styles.section}>
-
-          <Text style={styles.sectionTitle}>
-            Withdrawal Method
-          </Text>
-
-          <View style={[
-            styles.methodCard,
-            styles.methodActive
-          ]}>
-
+          <Text style={styles.sectionTitle}>Withdrawal Method</Text>
+          <View style={[styles.methodCard, styles.methodActive]}>
             <View style={styles.methodIcon}>
-
-              <Ionicons
-                name="phone-portrait-outline"
-                size={25}
-                color="#7C3AED"
-              />
-
+              <Ionicons name="phone-portrait-outline" size={25} color="#7C3AED" />
             </View>
 
             <View style={styles.methodInfo}>
-
-              <Text style={styles.methodName}>
-                UPI Transfer
-              </Text>
-
-              <Text style={styles.methodDescription}>
-                Instant or within a few hours
-              </Text>
-
+              <Text style={styles.methodName}>UPI Transfer</Text>
+              <Text style={styles.methodDescription}>Instant or within a few hours</Text>
             </View>
-
-            <Ionicons
-              name="checkmark-circle"
-              size={23}
-              color="#6C63FF"
-            />
-
+            <Ionicons name="checkmark-circle" size={23} color="#6C63FF" />
           </View>
-
         </View>
 
         {/* Information */}
         <View style={styles.infoCard}>
-
-          <Ionicons
-            name="information-circle-outline"
-            size={21}
-            color="#6C63FF"
-          />
-
+          <Ionicons name="information-circle-outline" size={21} color="#6C63FF" />
           <View style={{ flex: 1 }}>
-
-            <Text style={styles.infoTitle}>
-              Withdrawal Information
-            </Text>
-
+            <Text style={styles.infoTitle}>Withdrawal Information</Text>
             <Text style={styles.infoText}>
               Make sure your UPI ID is added and verified
               before requesting a withdrawal.
             </Text>
-
           </View>
-
         </View>
 
         {/* Withdraw Button */}
@@ -661,38 +443,21 @@ const WithdrawScreen = () => {
         >
 
           {submitting ? (
-
             <ActivityIndicator color="#FFFFFF" />
-
           ) : (
-
             <>
-              <Text style={styles.withdrawButtonText}>
-                Withdraw Cash
-              </Text>
-
-              <Ionicons
-                name="arrow-forward"
-                size={20}
-                color="#FFFFFF"
-              />
+              <Text style={styles.withdrawButtonText}>Withdraw Cash</Text>
+              <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
             </>
-
           )}
 
         </TouchableOpacity>
 
         <Text style={styles.secureText}>
-          <Ionicons
-            name="lock-closed"
-            size={12}
-            color="#8A93A3"
-          />
+          <Ionicons name="lock-closed" size={12} color="#8A93A3" />
           {' '}Secure and protected transaction
         </Text>
-
       </ScrollView>
-
     </View>
   );
 };
