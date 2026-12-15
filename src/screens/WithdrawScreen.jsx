@@ -23,6 +23,7 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { useAuth } from '../context/AuthContext';
 import { useFocusEffect } from '@react-navigation/native';
 import { appLog } from '../services/appLog';
+import Colors from '../theme/Color';
 
 const CURRENCY_API = 'https://reapbucks.com/api/v1/currency-format.php';
 const WITHDRAW_API = 'https://reapbucks.com/api/v1/withdrawal-cash.php';
@@ -490,7 +491,7 @@ const styles = StyleSheet.create({
   },
 
   balanceCard: {
-    backgroundColor: "#2563EB",
+    backgroundColor: Colors.themeColor,
     borderRadius: 20,
     padding: 22,
     marginTop: 12

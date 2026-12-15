@@ -2,6 +2,7 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import BackHeader from '../components/BackHeader';
 import { useAuth } from '../context/AuthContext';
+import Colors from '../theme/Color';
 
 const ReferScreen = () => {
     const { user } = useAuth();
@@ -86,28 +87,28 @@ export default ReferScreen
 
 const styles = StyleSheet.create({
     page: { flex: 1, backgroundColor: '#F4F4FA' },
-    banner: { margin: 14, backgroundColor: '#20B991', borderRadius: 16, padding: 20, alignItems: 'center', elevation: 3 },
+    banner: { margin: 14, backgroundColor: Colors.themeColor, borderRadius: 16, padding: 20, alignItems: 'center', elevation: 3 },
     people: { fontSize: 30, marginBottom: 12 },
     bannerTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '900' },
     bannerText: { color: '#DDFBF2', fontSize: 10, textAlign: 'center', lineHeight: 16, marginTop: 8 },
     codeCard: { backgroundColor: '#FFFFFF', borderRadius: 14, marginHorizontal: 14, padding: 16, alignItems: 'center' },
     label: { color: '#77748D', fontSize: 11, fontWeight: '700' },
     codeBox: { width: '100%', backgroundColor: '#F0EDFF', borderWidth: 1, borderColor: '#DED8FF', borderRadius: 10, padding: 14, marginTop: 12, alignItems: 'center' },
-    code: { color: '#2563EB', fontSize: 22, letterSpacing: 3, fontWeight: '900' },
+    code: { color: Colors.themeColor, fontSize: 22, letterSpacing: 3, fontWeight: '900' },
     buttons: { flexDirection: 'row', marginTop: 12, width: '100%' },
-    copy: { flex: 1, borderWidth: 1, borderColor: '#2563EB', borderRadius: 9, padding: 11, alignItems: 'center', marginRight: 8 },
-    copyText: { color: '#2563EB', fontSize: 11, fontWeight: '800' },
-    share: { flex: 1, backgroundColor: '#2563EB', borderRadius: 9, padding: 11, alignItems: 'center' },
+    copy: { flex: 1, borderWidth: 1, borderColor: Colors.themeColor, borderRadius: 9, padding: 11, alignItems: 'center', marginRight: 8 },
+    copyText: { color: Colors.themeColor, fontSize: 11, fontWeight: '800' },
+    share: { flex: 1, backgroundColor: Colors.themeColor, borderRadius: 9, padding: 11, alignItems: 'center' },
     shareText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
     stats: { margin: 14, padding: 17, backgroundColor: '#FFFFFF', borderRadius: 14, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' },
-    statNumber: { color: '#2563EB', fontSize: 20, fontWeight: '900', textAlign: 'center' },
+    statNumber: { color: Colors.themeColor, fontSize: 20, fontWeight: '900', textAlign: 'center' },
     statPoints: { color: '#E9AC00', fontSize: 14, fontWeight: '900' },
     statLabel: { color: '#9290A5', fontSize: 10, marginTop: 4, textAlign: 'center' },
     vertical: { height: 35, width: 1, backgroundColor: '#EEEAF7' },
     how: { backgroundColor: '#FFFFFF', marginHorizontal: 14, marginBottom: 18, borderRadius: 14, padding: 16 },
     howTitle: { color: '#282541', fontSize: 14, fontWeight: '900', marginBottom: 14 },
     step: { flexDirection: 'row', alignItems: 'center', marginBottom: 13 },
-    number: { width: 27, height: 27, borderRadius: 14, backgroundColor: '#2563EB', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+    number: { width: 27, height: 27, borderRadius: 14, backgroundColor: Colors.themeColor, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
     numberText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
     stepTitle: { color: '#302D49', fontSize: 11, fontWeight: '800' },
     stepDetail: { color: '#9693A7', fontSize: 9, marginTop: 3 },

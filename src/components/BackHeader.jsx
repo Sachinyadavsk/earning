@@ -12,6 +12,7 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { userApi } from '../api/userApi';
 import { useAuth } from '../context/AuthContext';
+import Colors from '../theme/Color';
 
 const BackHeader = ({
     title,
@@ -78,7 +79,7 @@ const BackHeader = ({
         <View style={styles.header}>
             {/* Back Button */}
             <TouchableOpacity style={styles.backButton} onPress={handleBack} activeOpacity={0.7}>
-                <Ionicons name="arrow-back" size={21} color="#2563EB" />
+                <Ionicons name="arrow-back" size={21} color={Colors.themeColor} />
             </TouchableOpacity>
 
             {/* Header Title */}
@@ -91,7 +92,7 @@ const BackHeader = ({
 
             {/* Notification Button */}
             <TouchableOpacity style={styles.notificationButton} onPress={handleNotification} activeOpacity={0.7} >
-                <Ionicons name="notifications-outline" size={23} color="#2563EB" />
+                <Ionicons name="notifications-outline" size={23} color={Colors.themeColor} />
                 {/* Notification Badge */}
                 {notificationsTotal > 0 && (
                     <View style={styles.notificationBadge}>
@@ -114,7 +115,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingHorizontal: 18,
         paddingVertical: 12,
-        backgroundColor: '#2563EB',
+        backgroundColor: Colors.themeColor,
         borderBottomWidth: 1,
         borderBottomColor: '#F0F3F1',
         elevation: 2,
@@ -135,13 +136,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginRight: 13,
-        marginTop:40,
+        marginTop: 40,
     },
     // Header Text
     headerText: {
         flex: 1,
         justifyContent: 'center',
-        marginTop:40
+        marginTop: 40
     },
     title: {
         color: '#FFFFFF',
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginLeft: 10,
-        marginTop:40,
+        marginTop: 40,
     },
     // Notification Badge
     notificationBadge: {

@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Colors from '../theme/Color';
 const { width, height } = Dimensions.get('window');
 const onboardingData = [
     {
@@ -68,7 +69,6 @@ const OnboardingScreen = ({ onComplete, navigation }) => {
                 <View style={styles.circleBackground}>
                     <Text style={styles.mainEmoji}>{item.emoji}</Text>
                 </View>
-
                 <Text style={styles.coin}>🪙</Text>
                 <Text style={styles.gift}>🎁</Text>
                 <Text style={styles.star}>✨</Text>
@@ -77,14 +77,8 @@ const OnboardingScreen = ({ onComplete, navigation }) => {
             {/* Heading */}
             <View style={styles.content}>
                 <Text style={styles.title}>{item.title}</Text>
-
-                <Text style={styles.highlight}>
-                    {item.highlight}
-                </Text>
-
-                <Text style={styles.description}>
-                    {item.description}
-                </Text>
+                <Text style={styles.highlight}>{item.highlight}</Text>
+                <Text style={styles.description}>{item.description}</Text>
             </View>
         </View>
     );
@@ -92,7 +86,7 @@ const OnboardingScreen = ({ onComplete, navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar
-                backgroundColor="#FFFFFF"
+                backgroundColor={Colors.white}
                 barStyle="dark-content"
             />
 
@@ -101,7 +95,6 @@ const OnboardingScreen = ({ onComplete, navigation }) => {
                 <Text style={styles.logo}>
                     Reap<Text style={styles.logoHighlight}>Bucks</Text>
                 </Text>
-
                 <TouchableOpacity onPress={handleSkip}>
                     <Text style={styles.skip}>Skip</Text>
                 </TouchableOpacity>
@@ -165,9 +158,8 @@ export default OnboardingScreen;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
     },
-
     header: {
         height: 60,
         paddingHorizontal: 24,
@@ -175,25 +167,21 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
     },
-
     logo: {
         fontSize: 22,
         fontWeight: '800',
-        color: '#319B7D',
+        color: Colors.themeColor,
     },
-
     logoHighlight: {
-        color: '#183B2A',
+        color: Colors.text,
     },
-
     skip: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#777777',
-        marginTop:35,
-        paddingRight:20,
+        color: Colors.secondary,
+        marginTop: 35,
+        paddingRight: 20,
     },
-
     slide: {
         width: width,
         flex: 1,
@@ -201,7 +189,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         paddingHorizontal: 25,
     },
-
     illustrationContainer: {
         width: width * 0.75,
         height: height * 0.36,
@@ -210,124 +197,107 @@ const styles = StyleSheet.create({
         position: 'relative',
         marginBottom: 30,
     },
-
     circleBackground: {
         width: width * 0.62,
         height: width * 0.62,
         maxHeight: 260,
         maxWidth: 260,
         borderRadius: 150,
-        backgroundColor: '#E1F9E9',
+        backgroundColor: Colors.backgroundLight,
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 2,
-        borderColor: '#B9EFCB',
+        borderColor: Colors.border,
     },
-
     mainEmoji: {
         fontSize: 115,
     },
-
     coin: {
         position: 'absolute',
         top: 25,
         left: 15,
         fontSize: 42,
     },
-
     gift: {
         position: 'absolute',
         bottom: 30,
         right: 15,
         fontSize: 42,
     },
-
     star: {
         position: 'absolute',
         top: 55,
         right: 20,
         fontSize: 32,
     },
-
     content: {
         alignItems: 'center',
         paddingHorizontal: 10,
     },
-
     title: {
         fontSize: 34,
         fontWeight: '800',
-        color: '#172B22',
+        color: Colors.text,
         textAlign: 'center',
     },
-
     highlight: {
         fontSize: 34,
         fontWeight: '800',
-        color: '#319B7D',
+        color: Colors.themeColor,
         textAlign: 'center',
         marginTop: 3,
     },
-
     description: {
         fontSize: 17,
-        color: '#586579',
+        color: Colors.text,
         lineHeight: 27,
         textAlign: 'center',
         marginTop: 20,
         paddingHorizontal: 15,
     },
-
     bottomContainer: {
         paddingHorizontal: 25,
         paddingBottom: 20,
     },
-
     pagination: {
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
         marginBottom: 30,
     },
-
     dot: {
         width: 9,
         height: 9,
         borderRadius: 10,
-        backgroundColor: '#D4DCE2',
+        backgroundColor: Colors.secondary,
         marginHorizontal: 5,
     },
-
     activeDot: {
         width: 28,
-        backgroundColor: '#319B7D',
+        backgroundColor: Colors.themeColor,
     },
-
     nextButton: {
         height: 58,
         borderRadius: 30,
-        backgroundColor: '#319B7D',
+        backgroundColor: Colors.themeColor,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         elevation: 4,
     },
-
     nextButtonText: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: Colors.white,
     },
-
     arrow: {
         fontSize: 23,
-        color: '#FFFFFF',
+        color: Colors.white,
         marginLeft: 10,
     },
-
     footerText: {
         fontSize: 13,
-        color: '#89938D',
+        color: Colors.secondary,
         textAlign: 'center',
         marginTop: 18,
     },

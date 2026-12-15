@@ -16,11 +16,11 @@ import BackHeader from "../components/BackHeader";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { userApi } from "../api/userApi";
 import { useAuth } from "../context/AuthContext";
+import Colors from '../theme/Color';
 
 const PaymentMethodsScreen = () => {
 
     const { token, isAuthenticated } = useAuth();
-
     const [activeTab, setActiveTab] = useState("1");
 
     // Payment values
@@ -115,11 +115,8 @@ const PaymentMethodsScreen = () => {
         }
 
         let paymentValue = "";
-
         if (activeTab === "1") {
-
             paymentValue = upiId.trim();
-
             if (!/^[\w.-]+@[\w.-]+$/.test(paymentValue)) {
                 Alert.alert(
                     "Invalid UPI ID",
@@ -129,7 +126,6 @@ const PaymentMethodsScreen = () => {
             }
 
         } else if (activeTab === "2") {
-
             paymentValue = paypalEmail.trim();
 
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paymentValue)) {
@@ -422,34 +418,19 @@ const PaymentMethodsScreen = () => {
                         {activeTab === "2" && (
 
                             <View style={styles.formCard}>
-
                                 <View style={styles.formHeading}>
-
-                                    <Ionicons
-                                        name="logo-paypal"
-                                        size={25}
-                                        color="#2563EB"
-                                    />
-
+                                    <Ionicons name="logo-paypal" size={25} color={Colors.themeColor} />
                                     <View>
-                                        <Text style={styles.formTitle}>
-                                            PayPal Details
-                                        </Text>
-
+                                        <Text style={styles.formTitle}>PayPal Details</Text>
                                         <Text style={styles.formSubtitle}>
                                             Enter your PayPal email
                                         </Text>
                                     </View>
-
                                 </View>
 
                                 {/* PAYPAL INPUT */}
                                 <View style={styles.field}>
-
-                                    <Text style={styles.fieldLabel}>
-                                        PayPal Email
-                                    </Text>
-
+                                    <Text style={styles.fieldLabel}>PayPal Email</Text>
                                     <TextInput
                                         style={styles.input}
                                         placeholder="example@gmail.com"
@@ -461,36 +442,21 @@ const PaymentMethodsScreen = () => {
                                         keyboardType="email-address"
                                         editable={!saving}
                                     />
-
                                 </View>
-
                             </View>
-
                         )}
 
                         {/* COUPON FORM */}
                         {activeTab === "3" && (
-
                             <View style={styles.formCard}>
-
                                 <View style={styles.formHeading}>
-
-                                    <Ionicons
-                                        name="ticket-outline"
-                                        size={25}
-                                        color="#2563EB"
-                                    />
-
+                                    <Ionicons name="ticket-outline"size={25}color={Colors.themeColor}/>
                                     <View>
-                                        <Text style={styles.formTitle}>
-                                            Coupon Code
-                                        </Text>
-
+                                        <Text style={styles.formTitle}>Coupon Code</Text>
                                         <Text style={styles.formSubtitle}>
                                             Enter your Coupon Code
                                         </Text>
                                     </View>
-
                                 </View>
 
                                 {/* COUPON INPUT */}

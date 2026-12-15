@@ -243,11 +243,7 @@ const OfferScreen = () => {
                             resizeMode="contain"
                         />
                     ) : (
-                        <Ionicons
-                            name="gift-outline"
-                            size={27}
-                            color={BLUE}
-                        />
+                        <Ionicons name="gift-outline" size={27} color={BLUE} />
                     )}
                 </View>
 
@@ -265,7 +261,7 @@ const OfferScreen = () => {
                     onPress={() => openOfferModal(offer)}
                     activeOpacity={0.8}
                 >
-                    <Ionicons name="star" size={12} color="#FFFFFF" />
+                    <Ionicons name="star" size={12} color={Colors.white} />
                     <Text style={styles.earnText}>{offer.points} pts</Text>
                 </TouchableOpacity>
             </View>
@@ -345,7 +341,7 @@ const OfferScreen = () => {
                     {/* ERROR */}
                     {!!error && !loading && (
                         <View style={styles.errorContainer}>
-                            <Ionicons name="alert-circle-outline" size={30} color="#EF4444" />
+                            <Ionicons name="alert-circle-outline" size={30} color={Colors.danger} />
                             <Text style={styles.error}>{error}</Text>
                             <TouchableOpacity style={styles.retryButton} onPress={getOffers}>
                                 <Text style={styles.retryText}>Try Again</Text>
@@ -417,7 +413,7 @@ const OfferScreen = () => {
                             onPress={closeOfferModal}
                             disabled={applying}
                         >
-                            <Ionicons name="close-circle" size={28} color="#777" />
+                            <Ionicons name="close-circle" size={28} color={Colors.secondary} />
                         </TouchableOpacity>
 
                         {/* Offer Icon */}
@@ -441,7 +437,7 @@ const OfferScreen = () => {
                         <Text style={styles.modalCategory}>{selectedOffer?.category}</Text>
                         {/* Points */}
                         <View style={styles.pointsBadge}>
-                            <Ionicons name="star" size={18} color="#FFB900" />
+                            <Ionicons name="star" size={18} color={Colors.warning} />
                             <Text style={styles.pointsText}>
                                 {selectedOffer?.points} Points
                             </Text>
@@ -479,11 +475,11 @@ const OfferScreen = () => {
                             >
 
                                 {applying ? (
-                                    <ActivityIndicator color="#FFFFFF" />
+                                    <ActivityIndicator color={Colors.white} />
                                 ) : (
                                     <>
                                         <Text style={styles.startButtonText}> Start Now</Text>
-                                        <Ionicons name="arrow-forward" size={17} color="#FFFFFF" />
+                                        <Ionicons name="arrow-forward" size={17} color={Colors.white} />
                                     </>
                                 )}
                             </TouchableOpacity>
@@ -500,38 +496,31 @@ export default OfferScreen;
 
 // STYLES
 const styles = StyleSheet.create({
-
     container: {
         flex: 1,
-        backgroundColor: '#F4F4FA',
+        backgroundColor: Colors.backgroundLight,
     },
-
     content: {
         flexGrow: 1,
-        backgroundColor: '#F4F4FA',
+        backgroundColor: Colors.backgroundLight,
         paddingBottom: 20,
     },
-
     body: {
         paddingHorizontal: 14,
     },
-
     section: {
-        color: '#24213D',
+        color: Colors.text,
         fontSize: 17,
         fontWeight: '800',
         marginTop: 20,
         marginBottom: 10,
     },
-
-    // CATEGORY TABS
     tabContainer: {
         flexDirection: 'row',
         alignItems: 'center',
         paddingVertical: 12,
         gap: 9,
     },
-
     tab: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -539,38 +528,31 @@ const styles = StyleSheet.create({
         paddingHorizontal: 17,
         paddingVertical: 10,
         borderRadius: 25,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         borderWidth: 1,
-        borderColor: '#E8E6F0',
+        borderColor: Colors.backgroundLight,
     },
-
     activeTab: {
         backgroundColor: BLUE,
         borderColor: BLUE,
     },
-
     tabText: {
-        color: '#77758A',
+        color: Colors.secondary,
         fontSize: 12,
         fontWeight: '700',
     },
-
     activeTabText: {
-        color: '#FFFFFF',
+        color: Colors.white,
     },
-
     tabCount: {
-        color: '#77758A',
+        color: Colors.secondary,
         fontSize: 10,
         fontWeight: '800',
         marginLeft: 6,
     },
-
     activeTabCount: {
-        color: '#FFFFFF',
+        color: Colors.white,
     },
-
-    // RESULT HEADER
     resultHeader: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -580,27 +562,24 @@ const styles = StyleSheet.create({
     },
 
     resultText: {
-        color: '#24213D',
+        color: Colors.text,
         fontSize: 14,
         fontWeight: '800',
     },
-
     resultCount: {
-        color: '#9996AA',
+        color: Colors.secondary,
         fontSize: 11,
         fontWeight: '600',
     },
-
-    // OFFER CARD
     offer: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         borderRadius: 13,
         padding: 11,
         marginBottom: 10,
         elevation: 2,
-        shadowColor: '#000',
+        shadowColor: Colors.black,
         shadowOpacity: 0.05,
         shadowRadius: 4,
         shadowOffset: {
@@ -608,56 +587,48 @@ const styles = StyleSheet.create({
             height: 2,
         },
     },
-
     offerIcon: {
         width: 48,
         height: 48,
         borderRadius: 11,
-        backgroundColor: '#F4F2FF',
+        backgroundColor: Colors.backgroundLight,
         alignItems: 'center',
         justifyContent: 'center',
         marginRight: 10,
     },
-
     iconImage: {
         width: 42,
         height: 42,
         borderRadius: 10,
     },
-
     offerContent: {
         flex: 1,
     },
-
     category: {
         color: BLUE,
         fontSize: 10,
         fontWeight: '700',
         marginBottom: 3,
     },
-
     offerName: {
-        color: '#27243F',
+        color: Colors.text,
         fontWeight: '800',
         fontSize: 12,
     },
-
     offerDesc: {
-        color: '#9996AA',
+        color: Colors.text,
         fontSize: 10,
         marginTop: 3,
         lineHeight: 15,
     },
-
     pointStatus: {
-        color: '#9996AA',
+        color: Colors.secondary,
         fontSize: 9,
         marginTop: 4,
     },
-
     earn: {
         flexDirection: 'row',
-        backgroundColor: '#FFBF00',
+        backgroundColor: Colors.warning,
         paddingHorizontal: 10,
         paddingVertical: 9,
         borderRadius: 8,
@@ -666,71 +637,58 @@ const styles = StyleSheet.create({
         marginLeft: 5,
         gap: 4,
     },
-
     earnText: {
-        color: '#FFFFFF',
+        color: Colors.white,
         fontSize: 12,
         fontWeight: '800',
     },
-
-    // LOADING
     loader: {
         alignItems: 'center',
         justifyContent: 'center',
         paddingVertical: 50,
     },
-
     loadingText: {
-        color: '#9996AA',
+        color: Colors.secondary,
         marginTop: 10,
         fontSize: 12,
     },
-
-    // EMPTY
     emptyContainer: {
         alignItems: 'center',
         paddingVertical: 45,
     },
-
     emptyIconBox: {
         width: 85,
         height: 85,
         borderRadius: 45,
-        backgroundColor: '#F0EDFF',
+        backgroundColor: Colors.white,
         alignItems: 'center',
         justifyContent: 'center',
         marginBottom: 15,
     },
-
     emptyTitle: {
-        color: '#27243F',
+        color: Colors.text,
         fontSize: 15,
         fontWeight: '800',
     },
-
     emptyText: {
-        color: '#9996AA',
+        color: Colors.secondary,
         fontSize: 12,
         marginTop: 6,
         textAlign: 'center',
     },
-
-    // ERROR
     errorContainer: {
         alignItems: 'center',
         padding: 20,
-        backgroundColor: '#FFFFFF',
+        backgroundColor:Colors.white,
         borderRadius: 12,
         marginTop: 10,
     },
-
     error: {
-        color: '#EF4444',
+        color: Colors.danger,
         fontSize: 13,
         textAlign: 'center',
         marginTop: 10,
     },
-
     retryButton: {
         backgroundColor: BLUE,
         paddingHorizontal: 25,
@@ -739,7 +697,6 @@ const styles = StyleSheet.create({
         marginTop: 12,
         alignItems: 'center',
     },
-
     retryText: {
         color: '#FFFFFF',
         fontWeight: '700',

@@ -16,6 +16,7 @@ import { useNavigation } from "@react-navigation/native";
 import BackHeader from "../components/BackHeader";
 import Card from "../components/ui/Card";
 import { useAuth } from "../context/AuthContext";
+import Colors from '../theme/Color';
 
 const API_URL = "https://reapbucks.com/api/v1/withdrawal.php";
 
@@ -166,7 +167,7 @@ const PaymentsScreen = () => {
                 }
             >
                 {/* TOTAL WITHDRAWAL */}
-                <Card backgroundColor="#2563EB" radius={22} padding={18}>
+                <Card backgroundColor={Colors.themeColor} radius={22} padding={18}>
                     <Text style={s.heroLabel}>Total Withdrawals</Text>
                     <Text style={s.heroAmount}>{formatAmount(totalWithdrawal)}</Text>
                     <View style={s.heroFooter}>
