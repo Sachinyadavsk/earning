@@ -1,4 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import Colors from '../theme/Color';
 
 const SplashScreen = () => {
     return (
@@ -14,11 +15,11 @@ const SplashScreen = () => {
 
             <ActivityIndicator
                 size="small"
-                color="#ffffff"
+                color={Colors.white}
                 style={styles.loader}
             />
 
-            <Text style={styles.footer}>Version 1.0.0</Text>
+            <Text style={styles.footer}>Version 5.3.0</Text>
         </View>
     )
 }
@@ -28,7 +29,7 @@ export default SplashScreen
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#317871",
+        backgroundColor: Colors.themeColor,
         alignItems: "center",
         justifyContent: "center",
     },
@@ -36,7 +37,7 @@ const styles = StyleSheet.create({
         width: 90,
         height: 90,
         borderRadius: 25,
-        backgroundColor: "#ffffff",
+        backgroundColor: Colors.white,
         alignItems: "center",
         justifyContent: "center",
         marginBottom: 20,
@@ -44,16 +45,16 @@ const styles = StyleSheet.create({
     logoText: {
         fontSize: 48,
         fontWeight: "bold",
-        color: "#317871",
+        color: Colors.themeColor,
     },
     title: {
         fontSize: 28,
         fontWeight: "bold",
-        color: "#ffffff",
+        color: Colors.white,
     },
     subtitle: {
         fontSize: 15,
-        color: "#dbeafe",
+        color: Colors.textSecondary,
         marginTop: 8,
     },
     loader: {
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
     footer: {
         position: "absolute",
         bottom: 35,
-        color: "#dbeafe",
+        color: Colors.textSecondary,
         fontSize: 12,
     },
 });

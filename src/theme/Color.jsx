@@ -1,8 +1,10 @@
 const Colors = {
     // Brand Colors
-   themeColor: '#2563EB', 
+   themeColor: '#5F259F', 
     // #319B7D
     // #2563EB
+    // #5F259F
+    // #022a72
 
     primary: '#6C63FF',
     secondary: '#85899B',
