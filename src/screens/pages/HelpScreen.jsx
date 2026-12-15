@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackHeader from '../../components/BackHeader';
+import Colors from '../../theme/Color';
 
 
 const HelpScreen = () => {
@@ -19,10 +20,10 @@ const HelpScreen = () => {
   const [expanded, setExpanded] = useState(null);
 
   const categories = [
-    { icon: 'person-outline', title: 'Account & Profile', color: '#2563EB' },
-    { icon: 'wallet-outline', title: 'Payments & Balance', color: '#16A34A' },
-    { icon: 'shield-checkmark-outline', title: 'Security & Privacy', color: '#9333EA' },
-    { icon: 'settings-outline', title: 'App Settings', color: '#EA580C' },
+    { icon: 'person-outline', title: 'Account & Profile', color: Colors.themeColor },
+    { icon: 'wallet-outline', title: 'Payments & Balance', color: Colors.themeColor },
+    { icon: 'shield-checkmark-outline', title: 'Security & Privacy', color: Colors.themeColor },
+    { icon: 'settings-outline', title: 'App Settings', color: Colors.themeColor },
   ];
 
   const faqs = [
@@ -58,7 +59,7 @@ const HelpScreen = () => {
         title="Help & Support"
         subtitle="Find answers to your questions"
       />
-      <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
+      <StatusBar backgroundColor={Colors.white} barStyle="white-content" />
       <ScrollView showsVerticalScrollIndicator={false}>
 
         {/* Help Banner */}
@@ -73,42 +74,22 @@ const HelpScreen = () => {
               onPress={() => Linking.openURL('mailto:support@example.com')}
             >
               <Text style={styles.bannerButtonText}>Get Support</Text>
-              <Ionicons name="arrow-forward" size={16} color="#2563EB" />
+              <Ionicons name="arrow-forward" size={16} color={Colors.themeColor} />
             </TouchableOpacity>
           </View>
-          <Ionicons
-            name="help-circle-outline"
-            size={75}
-            color="#FFFFFF"
-          />
+          <Ionicons name="help-circle-outline" size={75} color={Colors.white} />
         </View>
 
         {/* Help Categories */}
         <Text style={styles.sectionTitle}>Browse Help Topics</Text>
-
         <View style={styles.categoryGrid}>
           {categories.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              activeOpacity={0.7}
-              style={styles.categoryCard}
-            >
-              <View style={[
-                styles.categoryIcon,
-                { backgroundColor: item.color + '15' }
-              ]}>
-                <Ionicons
-                  name={item.icon}
-                  size={25}
-                  color={item.color}
-                />
+            <TouchableOpacity key={index} activeOpacity={0.7} style={styles.categoryCard}>
+              <View style={[styles.categoryIcon, { backgroundColor: item.color + '15' }]}>
+                <Ionicons name={item.icon} size={25} color={item.color} />
               </View>
               <Text style={styles.categoryTitle}>{item.title}</Text>
-              <Ionicons
-                name="chevron-forward"
-                size={16}
-                color="#9CA3AF"
-              />
+              <Ionicons name="chevron-forward" size={16} color={Colors.secondary} />
             </TouchableOpacity>
           ))}
         </View>
@@ -121,7 +102,7 @@ const HelpScreen = () => {
               Quick answers to common questions
             </Text>
           </View>
-          <Ionicons name="chatbubbles-outline" size={25} color="#2563EB" />
+          <Ionicons name="chatbubbles-outline" size={25} color={Colors.themeColor} />
         </View>
 
         {faqs.map((item, index) => (
@@ -134,20 +115,15 @@ const HelpScreen = () => {
             }
           >
             <View style={styles.faqQuestion}>
-              <Text style={styles.questionText}>
-                {item.question}
-              </Text>
+              <Text style={styles.questionText}>{item.question}</Text>
               <Ionicons
                 name={expanded === index ? 'remove-circle-outline' : 'add-circle-outline'}
                 size={22}
-                color="#2563EB"
+                color={Colors.themeColor}
               />
             </View>
-
             {expanded === index && (
-              <Text style={styles.answerText}>
-                {item.answer}
-              </Text>
+              <Text style={styles.answerText}>{item.answer}</Text>
             )}
           </TouchableOpacity>
         ))}
@@ -155,43 +131,27 @@ const HelpScreen = () => {
         {/* Contact Support */}
         <View style={styles.supportCard}>
           <View style={styles.supportIcon}>
-            <Ionicons
-              name="headset-outline"
-              size={30}
-              color="#2563EB"
-            />
+            <Ionicons name="headset-outline" size={30} color={Colors.themeColor} />
           </View>
-
-          <Text style={styles.supportTitle}>
-            Still need help?
-          </Text>
-
+          <Text style={styles.supportTitle}>Still need help?</Text>
           <Text style={styles.supportText}>
             Can't find the answer you're looking for?
             Our support team is ready to assist you.
           </Text>
-
           <TouchableOpacity
             style={styles.supportButton}
             onPress={() => Linking.openURL('mailto:support@example.com')}
           >
-            <Ionicons name="mail-outline" size={18} color="#FFFFFF" />
-            <Text style={styles.supportButtonText}>
-              Contact Support
-            </Text>
+            <Ionicons name="mail-outline" size={18} color={Colors.white} />
+            <Text style={styles.supportButtonText}>Contact Support</Text>
           </TouchableOpacity>
         </View>
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            We're always here to help you!
-          </Text>
-          <Text style={styles.footerVersion}>
-            Help Center • Version 1.0.0
-          </Text>
+          <Text style={styles.footerText}>We're always here to help you!</Text>
+          <Text style={styles.footerVersion}>Help Center • Version 5.3.0</Text>
         </View>
-
       </ScrollView>
     </View>
   );
@@ -202,16 +162,16 @@ export default HelpScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.white,
   },
   banner: {
     marginHorizontal: 18,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.themeColor,
     borderRadius: 18,
     padding: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop:10
+    marginTop: 10
   },
   bannerContent: {
     flex: 1,
@@ -220,16 +180,16 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: 19,
     fontWeight: '800',
-    color: '#FFFFFF',
+    color: Colors.white,
   },
   bannerText: {
     fontSize: 12,
-    color: '#DBEAFE',
+    color: Colors.white,
     lineHeight: 19,
     marginTop: 8,
   },
   bannerButton: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 9,
     paddingHorizontal: 13,
     paddingVertical: 10,
@@ -240,14 +200,14 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   bannerButtonText: {
-    color: '#2563EB',
+    color: Colors.themeColor,
     fontSize: 12,
     fontWeight: '700',
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#111827',
+    color: Colors.text,
     marginHorizontal: 20,
     marginTop: 27,
     marginBottom: 14,
@@ -259,14 +219,14 @@ const styles = StyleSheet.create({
   },
   categoryCard: {
     width: '46%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     margin: '2%',
     borderRadius: 14,
     padding: 13,
     minHeight: 112,
     justifyContent: 'space-between',
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOpacity: 0.04,
     shadowRadius: 4,
   },
@@ -280,7 +240,7 @@ const styles = StyleSheet.create({
   categoryTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#374151',
+    color: Colors.secondary,
     marginTop: 10,
     flex: 1,
   },
@@ -292,19 +252,19 @@ const styles = StyleSheet.create({
   },
   faqSubtitle: {
     fontSize: 12,
-    color: '#9CA3AF',
+    color: Colors.secondary,
     marginLeft: 20,
     marginTop: -7,
     marginBottom: 14,
   },
   faqCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     marginHorizontal: 18,
     marginBottom: 10,
     padding: 16,
     borderRadius: 13,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOpacity: 0.03,
     shadowRadius: 4,
   },
@@ -317,20 +277,20 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     fontWeight: '700',
-    color: '#1F2937',
+    color: Colors.text,
     marginRight: 12,
   },
   answerText: {
     fontSize: 13,
-    color: '#6B7280',
+    color: Colors.secondary,
     lineHeight: 21,
     marginTop: 13,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: Colors.border,
   },
   supportCard: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: Colors.white,
     margin: 18,
     marginTop: 25,
     borderRadius: 18,
@@ -340,7 +300,7 @@ const styles = StyleSheet.create({
   supportIcon: {
     width: 58,
     height: 58,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
@@ -348,18 +308,18 @@ const styles = StyleSheet.create({
   supportTitle: {
     fontSize: 19,
     fontWeight: '800',
-    color: '#111827',
+    color: Colors.text,
     marginTop: 13,
   },
   supportText: {
     textAlign: 'center',
     fontSize: 13,
-    color: '#64748B',
+    color: Colors.secondary,
     lineHeight: 21,
     marginTop: 8,
   },
   supportButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.themeColor,
     borderRadius: 11,
     paddingHorizontal: 22,
     paddingVertical: 13,
@@ -369,7 +329,7 @@ const styles = StyleSheet.create({
     marginTop: 18,
   },
   supportButtonText: {
-    color: '#FFFFFF',
+    color: Colors.white,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -380,12 +340,12 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 13,
-    color: '#64748B',
+    color: Colors.secondary,
     fontWeight: '600',
   },
   footerVersion: {
     fontSize: 11,
-    color: '#9CA3AF',
+    color: Colors.secondary,
     marginTop: 7,
   },
 });

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackHeader from '../../components/BackHeader';
+import Colors from '../../theme/Color';
 
 
 const PrivacyPolicyScreen = () => {
@@ -68,7 +69,7 @@ const PrivacyPolicyScreen = () => {
         title="Privacy Policy"
         subtitle="manage your personal information."
       />
-      <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
+      <StatusBar backgroundColor={Colors.white} barStyle="white-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -78,17 +79,11 @@ const PrivacyPolicyScreen = () => {
         {/* Privacy Notice */}
         <View style={styles.noticeCard}>
           <View style={styles.noticeIcon}>
-            <Ionicons
-              name="shield-checkmark"
-              size={24}
-              color="#16A34A"
-            />
+            <Ionicons name="shield-checkmark" size={24} color={Colors.success} />
           </View>
 
           <View style={styles.noticeContent}>
-            <Text style={styles.noticeTitle}>
-              Your Data, Your Control
-            </Text>
+            <Text style={styles.noticeTitle}>Your Data, Your Control</Text>
             <Text style={styles.noticeText}>
               We are committed to respecting your privacy
               and handling your personal information responsibly.
@@ -97,54 +92,29 @@ const PrivacyPolicyScreen = () => {
         </View>
 
         {/* Policy Sections */}
-        <Text style={styles.sectionHeading}>
-          Privacy Information
-        </Text>
-
+        <Text style={styles.sectionHeading}>Privacy Information</Text>
         {policySections.map((section, index) => (
           <View key={index} style={styles.policyCard}>
             <View style={styles.policyHeader}>
               <View style={styles.policyIcon}>
-                <Ionicons
-                  name={section.icon}
-                  size={21}
-                  color="#2563EB"
-                />
+                <Ionicons name={section.icon} size={21} color={Colors.themeColor} />
               </View>
-
-              <Text style={styles.policyTitle}>
-                {section.title}
-              </Text>
+              <Text style={styles.policyTitle}>{section.title}</Text>
             </View>
-
-            <Text style={styles.policyContent}>
-              {section.content}
-            </Text>
+            <Text style={styles.policyContent}>{section.content}</Text>
           </View>
         ))}
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Ionicons
-            name="heart"
-            size={19}
-            color="#EF4444"
-          />
-
-          <Text style={styles.footerTitle}>
-            Thank You for Trusting Us
-          </Text>
-
+          <Ionicons name="heart" size={19} color={Colors.dangerDark} />
+          <Text style={styles.footerTitle}>Thank You for Trusting Us</Text>
           <Text style={styles.footerText}>
             We value your privacy and appreciate your
             continued trust in our services.
           </Text>
-
-          <Text style={styles.footerVersion}>
-            Privacy Policy • Version 1.0.0
-          </Text>
+          <Text style={styles.footerVersion}>Privacy Policy • Version 5.3.0</Text>
         </View>
-
       </ScrollView>
     </View>
   );
@@ -155,13 +125,13 @@ export default PrivacyPolicyScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.backgroundLight,
   },
   scrollContent: {
     paddingBottom: 20,
   },
   noticeCard: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: Colors.white,
     marginHorizontal: 18,
     marginTop: 18,
     borderRadius: 15,
@@ -173,7 +143,7 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 13,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 13,
@@ -184,30 +154,30 @@ const styles = StyleSheet.create({
   noticeTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#166534',
+    color: Colors.success,
   },
   noticeText: {
     fontSize: 12,
-    color: '#4B7C59',
+    color: Colors.success,
     lineHeight: 19,
     marginTop: 4,
   },
   sectionHeading: {
     fontSize: 19,
     fontWeight: '800',
-    color: '#111827',
+    color: Colors.text,
     marginHorizontal: 20,
     marginTop: 27,
     marginBottom: 13,
   },
   policyCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     marginHorizontal: 18,
     marginBottom: 12,
     padding: 17,
     borderRadius: 15,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOpacity: 0.04,
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 2 },
@@ -220,7 +190,7 @@ const styles = StyleSheet.create({
   policyIcon: {
     width: 40,
     height: 40,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: Colors.white,
     borderRadius: 11,
     justifyContent: 'center',
     alignItems: 'center',
@@ -230,11 +200,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '700',
-    color: '#1F2937',
+    color: Colors.text,
   },
   policyContent: {
     fontSize: 13,
-    color: '#64748B',
+    color: Colors.secondary,
     lineHeight: 22,
   },
   footer: {
@@ -246,19 +216,19 @@ const styles = StyleSheet.create({
   footerTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#111827',
-    marginTop: 10,
+    color: Colors.text,
+    marginTop: 5,
   },
   footerText: {
     fontSize: 12,
-    color: '#9CA3AF',
+    color: Colors.secondary,
     textAlign: 'center',
     lineHeight: 20,
     marginTop: 7,
   },
   footerVersion: {
     fontSize: 11,
-    color: '#9CA3AF',
-    marginTop: 14,
+    color: Colors.secondary,
+    marginTop: 8,
   },
 });

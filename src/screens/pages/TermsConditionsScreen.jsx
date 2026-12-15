@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackHeader from '../../components/BackHeader';
+import Colors from '../../theme/Color';
 
 
 const TermsConditionsScreen = () => {
@@ -83,8 +84,7 @@ const TermsConditionsScreen = () => {
         title="Terms & Conditions"
         subtitle="Please read these terms carefully"
       />
-      <StatusBar backgroundColor="#FFFFFF" barStyle="white-content" />
-
+      <StatusBar backgroundColor={Colors.white} barStyle="white-content" />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
@@ -95,15 +95,12 @@ const TermsConditionsScreen = () => {
             <Ionicons
               name="information-circle-outline"
               size={25}
-              color="#2563EB"
+              color={Colors.themeColor}
             />
           </View>
 
           <View style={styles.noticeContent}>
-            <Text style={styles.noticeTitle}>
-              Important Information
-            </Text>
-
+            <Text style={styles.noticeTitle}>Important Information</Text>
             <Text style={styles.noticeText}>
               By continuing to use this application, you
               acknowledge that you have read and understood
@@ -113,54 +110,31 @@ const TermsConditionsScreen = () => {
         </View>
 
         {/* Terms Sections */}
-        <Text style={styles.sectionHeading}>
-          Terms of Service
-        </Text>
-
+        <Text style={styles.sectionHeading}>Terms of Service</Text>
         {termsSections.map((section, index) => (
           <View key={index} style={styles.termCard}>
             <View style={styles.termHeader}>
               <View style={styles.termIcon}>
-                <Ionicons
-                  name={section.icon}
-                  size={21}
-                  color="#2563EB"
-                />
+                <Ionicons name={section.icon} size={21} color={Colors.themeColor} />
               </View>
-
-              <Text style={styles.termTitle}>
-                {section.title}
-              </Text>
+              <Text style={styles.termTitle}>{section.title}</Text>
             </View>
-
-            <Text style={styles.termContent}>
-              {section.content}
-            </Text>
+            <Text style={styles.termContent}>{section.content}</Text>
           </View>
         ))}
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Ionicons
-            name="checkmark-circle"
-            size={23}
-            color="#16A34A"
-          />
-
-          <Text style={styles.footerTitle}>
-            Thank You for Choosing Us
-          </Text>
-
+          <Ionicons name="checkmark-circle" size={23} color={Colors.success} />
+          <Text style={styles.footerTitle}>Thank You for Choosing Us</Text>
           <Text style={styles.footerText}>
             We appreciate your trust and cooperation.
             Please use our services responsibly.
           </Text>
-
           <Text style={styles.footerVersion}>
-            Terms & Conditions • Version 1.0.0
+            Terms & Conditions • Version 5.3.0
           </Text>
         </View>
-
       </ScrollView>
     </View>
   );
@@ -171,13 +145,13 @@ export default TermsConditionsScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.white,
   },
   scrollContent: {
     paddingBottom: 20,
   },
   noticeCard: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: Colors.backgroundLight,
     marginHorizontal: 18,
     marginTop: 18,
     borderRadius: 15,
@@ -189,7 +163,7 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 13,
-    backgroundColor: '#DBEAFE',
+    backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 13,
@@ -200,30 +174,30 @@ const styles = StyleSheet.create({
   noticeTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: Colors.themeColor,
   },
   noticeText: {
     fontSize: 12,
-    color: '#475569',
+    color: Colors.text,
     lineHeight: 19,
     marginTop: 4,
   },
   sectionHeading: {
     fontSize: 19,
     fontWeight: '800',
-    color: '#111827',
+    color: Colors.text,
     marginHorizontal: 20,
     marginTop: 27,
     marginBottom: 13,
   },
   termCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     marginHorizontal: 18,
     marginBottom: 12,
     padding: 17,
     borderRadius: 15,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOpacity: 0.04,
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 2 },
@@ -236,7 +210,7 @@ const styles = StyleSheet.create({
   termIcon: {
     width: 40,
     height: 40,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: Colors.white,
     borderRadius: 11,
     justifyContent: 'center',
     alignItems: 'center',
@@ -246,11 +220,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '700',
-    color: '#1F2937',
+    color: Colors.text,
   },
   termContent: {
     fontSize: 13,
-    color: '#64748B',
+    color: Colors.secondary,
     lineHeight: 22,
   },
   footer: {
@@ -262,19 +236,19 @@ const styles = StyleSheet.create({
   footerTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#111827',
-    marginTop: 10,
+    color: Colors.text,
+    marginTop: 5,
   },
   footerText: {
     fontSize: 12,
-    color: '#9CA3AF',
+    color: Colors.secondary,
     textAlign: 'center',
     lineHeight: 20,
     marginTop: 7,
   },
   footerVersion: {
     fontSize: 11,
-    color: '#9CA3AF',
-    marginTop: 14,
+    color: Colors.secondary,
+    marginTop: 8,
   },
 });
