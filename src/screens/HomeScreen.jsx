@@ -363,18 +363,19 @@ const HomeScreen = () => {
                 </View>
             </View>
 
-            <ScrollView
-                showsVerticalScrollIndicator={false}
-                refreshing={refreshing}
-                onRefresh={() => {
-                    setRefreshing(true);
-                    fetchProfile();
-                    getOffers();
-                    getCurrency();
-                }}
-            >
-                <View style={styles.body}>
-                    <Text style={styles.section}>Earn points</Text>
+
+            <View style={styles.body}>
+                <Text style={styles.section}>Earn points</Text>
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    refreshing={refreshing}
+                    onRefresh={() => {
+                        setRefreshing(true);
+                        fetchProfile();
+                        getOffers();
+                        getCurrency();
+                    }}
+                >
 
                     {!!error && !loading && (
                         <Card padding={15}>
@@ -422,8 +423,9 @@ const HomeScreen = () => {
                             )}
                         />
                     )}
-                </View>
-            </ScrollView>
+                </ScrollView>
+            </View>
+
 
             <Modal
                 visible={modalVisible}

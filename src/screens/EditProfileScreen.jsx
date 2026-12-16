@@ -40,6 +40,11 @@ const EditProfileScreen = ({ navigation, route }) => {
     const accountIP = profile.ip || '';
     const joinedOn = profile.timestamp || '';
     const status = profile.status;
+    const lastDatelogin = profile.last_login || '';
+    const lastloginip = profile.last_login_ip || '';
+    const lastlogincountry = profile.last_login_country || '';
+    const lastloginstate = profile.last_login_state || '';
+    const lastlogincity = profile.last_login_city || '';
 
     // Get initials
     const getInitials = (value) => {
@@ -352,6 +357,28 @@ const EditProfileScreen = ({ navigation, route }) => {
                         <InfoRow label="Account IP" value={accountIP} icon="wifi-outline" />
                         <View style={styles.rowDivider} />
                         <InfoRow label="Joined On" value={formatDate(joinedOn)} icon="calendar-outline" />
+                        <View style={styles.rowDivider} />
+                        <InfoRow
+                            label="Account Status"
+                            value={status == '1' ? 'Active' : 'Inactive'}
+                            icon="checkmark-circle-outline"
+                        />
+                    </View>
+                    {/* last Login Information */}
+                    <View style={styles.section}>
+                        <View style={styles.sectionHeader}>
+                            <Ionicons name="shield-checkmark-outline" size={20} color={Colors.primary} />
+                            <Text style={styles.sectionTitle}>last Login Information</Text>
+                        </View>
+                        <InfoRow label="Country ISO" value={lastlogincountry} icon="globe-outline" />
+                        <View style={styles.rowDivider} />
+                         <InfoRow label="State" value={lastloginstate} icon="map-outline" />
+                        <View style={styles.rowDivider} />
+                         <InfoRow label="City" value={lastlogincity} icon="location-outline" />
+                        <View style={styles.rowDivider} />
+                        <InfoRow label="Account IP" value={lastloginip} icon="wifi-outline" />
+                        <View style={styles.rowDivider} />
+                        <InfoRow label="Joined On" value={formatDate(lastDatelogin)} icon="calendar-outline" />
                         <View style={styles.rowDivider} />
                         <InfoRow
                             label="Account Status"

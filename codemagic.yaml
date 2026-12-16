@@ -1,0 +1,43 @@
+
+workflows:
+  ios-ipa:
+    name: React Native iOS IPA
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: apple_credentials
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.yourcompany.earning
+
+      vars:
+        XCODE_WORKSPACE: "earning.xcworkspace"
+        XCODE_SCHEME: "earning"
+
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm ci
+
+      - name: Install iOS pods
+        script: |
+          cd ios
+          pod install
+          cd ..
+
+      - name: Configure code signing
+        script: |
+          xcode-project use-profiles
+
+      - name: Build iOS IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace "ios/$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
