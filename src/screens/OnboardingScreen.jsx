@@ -50,9 +50,9 @@ const OnboardingScreen = ({ onComplete, navigation }) => {
         }
     };
 
-    const handleSkip = () => {
-        navigation.replace('Login')
-    };
+    // const handleSkip = () => {
+    //     navigation.replace('Login')
+    // };
 
     const handleScroll = (event) => {
         const index = Math.round(
@@ -95,9 +95,9 @@ const OnboardingScreen = ({ onComplete, navigation }) => {
                 <Text style={styles.logo}>
                     Reap<Text style={styles.logoHighlight}>Bucks</Text>
                 </Text>
-                <TouchableOpacity onPress={handleSkip}>
+                {/* <TouchableOpacity onPress={handleSkip}>
                     <Text style={styles.skip}>Skip</Text>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
             </View>
 
             {/* Onboarding Pages */}

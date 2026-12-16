@@ -159,14 +159,14 @@ const WithdrawScreen = () => {
         if (active) {
           getCurrency();
         }
-      }, 10000);
+      }, 1000);
 
       // Refresh balance every 5 seconds.
       const balanceInterval = setInterval(() => {
         if (active) {
           fetchProfile();
         }
-      }, 5000);
+      }, 1000);
 
       // Refresh when app returns to foreground.
       const appStateSubscription =

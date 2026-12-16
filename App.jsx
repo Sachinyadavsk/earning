@@ -29,7 +29,7 @@ const AppContent = () => {
 
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2200);
+    }, 1000);
 
     return () => clearTimeout(timer);
   }, [authLoading]);
