@@ -343,8 +343,8 @@ const HomeScreen = () => {
         <View style={styles.page}>
             <View style={styles.hero}>
                 <Text style={styles.hello}>Hey, {user?.name || 'User'} 👋</Text>
-                <Text style={styles.heading}>Start Earning Today</Text>
-                <Text style={styles.muted}>Your Balance</Text>
+                {/* <Text style={styles.heading}>Start Earning Today</Text> */}
+                {/* <Text style={styles.muted}>Your Balance</Text> */}
 
                 <View style={styles.balanceRow}>
                     <Text style={styles.coin}>✹</Text>
@@ -365,7 +365,7 @@ const HomeScreen = () => {
 
 
             <View style={styles.body}>
-                <Text style={styles.section}>Earn points</Text>
+                {/* <Text style={styles.section}>Earn points</Text> */}
                 <ScrollView
                     showsVerticalScrollIndicator={false}
                     refreshing={refreshing}
