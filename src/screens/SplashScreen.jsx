@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     },
     subtitle: {
         fontSize: 15,
-        color: Colors.textSecondary,
+        color: Colors.white,
         marginTop: 8,
     },
     loader: {
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     footer: {
         position: "absolute",
         bottom: 35,
-        color: Colors.textSecondary,
+        color: Colors.white,
         fontSize: 12,
     },
 });
