@@ -244,8 +244,8 @@ const s = StyleSheet.create({
     version: { textAlign: "center", color: "#94A3B8", fontSize: 11, marginTop: 18 },
     loader: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff', },
     loadingText: { marginTop: 12, color: '#64748b', },
-    profileSection: { alignItems: 'center', paddingVertical: 20, marginBottom: 15, },
-    avatarContainer: { marginBottom: 14, },
+    profileSection: { alignItems: 'center', marginBottom: 2, },
+    avatarContainer: { marginBottom: 8, },
     avatar: {
         width: 112,
         height: 112,

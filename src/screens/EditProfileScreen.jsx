@@ -448,12 +448,11 @@ const styles = StyleSheet.create({
 
     profileSection: {
         alignItems: 'center',
-        paddingVertical: 20,
-        marginBottom: 15,
+        marginBottom: 8,
     },
 
     avatarContainer: {
-        marginBottom: 14,
+        marginBottom: 8,
     },
 
     avatar: {

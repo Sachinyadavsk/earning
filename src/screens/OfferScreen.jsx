@@ -290,7 +290,7 @@ const OfferScreen = () => {
                     subtitle="View your Offers List"
                 />
                 <View style={styles.body}>
-                    <Text style={styles.section}>Earn points</Text>
+                    {/* <Text style={styles.section}>Earn points</Text> */}
                     {/* CATEGORY TABS */}
                     {!loading && categories.length > 1 && (
                         <ScrollView
