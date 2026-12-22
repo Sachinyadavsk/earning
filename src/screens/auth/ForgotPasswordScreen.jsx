@@ -17,9 +17,10 @@ import {
 import { forgotPasswordApi } from '../../services/passwordApi';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import Colors from '../../theme/Color';
+import { useNavigation } from '@react-navigation/native';
 
-const ForgotPasswordScreen = ({ navigation }) => {
-
+const ForgotPasswordScreen = () => {
+ const navigation = useNavigation();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
 

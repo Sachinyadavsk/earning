@@ -167,7 +167,7 @@ const AppStack = () => {
                     <Stack.Screen name="Onboarding" component={OnboardingScreen} />
                     <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
                     <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
-                    <Stack.Screen name="VerifyOpt" component={VerifyOptScreen} />
+                    <Stack.Screen name="VerifyOtp" component={VerifyOptScreen} />
                     <Stack.Screen name="EmailVerification" component={EmailVerificationScreen} />
 
 

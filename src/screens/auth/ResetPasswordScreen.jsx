@@ -15,9 +15,10 @@ import {
   StatusBar,
 } from 'react-native';
 
-import { resetPasswordApi } from '../services/passwordApi';
+
 import Ionicons from '@react-native-vector-icons/ionicons';
 import Colors from '../../theme/Color';
+import { resetPasswordApi } from '../../services/passwordApi';
 
 const ResetPasswordScreen = ({ navigation, route }) => {
 
@@ -48,7 +49,7 @@ const ResetPasswordScreen = ({ navigation, route }) => {
     try {
       setLoading(true);
       const response = await resetPasswordApi(email, otp, password);
-      if (response.success === true) {
+      if (response.status === true) {
         Alert.alert('Success', 'Your password has been reset successfully.',
           [
             {

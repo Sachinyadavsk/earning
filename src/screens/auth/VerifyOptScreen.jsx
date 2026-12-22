@@ -15,14 +15,14 @@ import {
     StatusBar,
 } from 'react-native';
 
-import {
-    verifyOtpApi,
-    forgotPasswordApi,
-} from '../services/passwordApi';
+
 import Ionicons from '@react-native-vector-icons/ionicons';
 import Colors from '../../theme/Color';
+import { forgotPasswordApi, verifyOtpApi } from '../../services/passwordApi';
+import { useNavigation } from '@react-navigation/native';
 
-const VerifyOtpScreen = ({ navigation, route }) => {
+const VerifyOtpScreen = ({ route }) => {
+    const navigation = useNavigation();
 
     const { email } = route.params || {};
     const [otp, setOtp] = useState('');
@@ -39,7 +39,7 @@ const VerifyOtpScreen = ({ navigation, route }) => {
         try {
             setLoading(true);
             const response = await verifyOtpApi(email, otp);
-            if (response.success === true) {
+            if (response.status === true) {
                 navigation.navigate('ResetPassword', { email, otp });
             } else {
                 Alert.alert('Verification Failed', response.message || 'Invalid or expired OTP.');
